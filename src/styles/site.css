@@ -2901,6 +2901,9 @@ body:before {
   .team-card-caption p {
     font-size: 14px;
   }
+  .team-card-caption p + p {
+    margin-top: 18px;
+  }
   .team-bottom {
     flex-direction: column;
     align-items: flex-start;
