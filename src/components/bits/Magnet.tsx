@@ -1,5 +1,6 @@
-// Adapted from React Bits Magnet (https://reactbits.dev/animations/magnet), MIT + Commons Clause, see ./LICENSE.md.
-// Changes: renders spans so it can sit inside a button, and stays still on touch, coarse pointers and reduced motion.
+// Adapted from React Bits Magnet (https://reactbits.dev/animations/magnet), MIT + Commons Clause, see /public/licenses/react-bits.md.
+// Changes: renders spans so it can sit inside a button, and stays still on touch, coarse pointers and reduced motion
+// (re-checked when those preferences change).
 import { useEffect, useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from 'react'
 
 export type MagnetAxis = 'both' | 'x' | 'y'
@@ -112,11 +113,13 @@ const attach = () => {
   }
   window.addEventListener('pointermove', onPointerMove, { passive: true })
   window.addEventListener('scroll', arbitrate, { passive: true, capture: true })
+  window.addEventListener('resize', arbitrate, { passive: true })
   document.documentElement.addEventListener('pointerleave', onLeave)
   window.addEventListener('blur', onLeave)
   return () => {
     window.removeEventListener('pointermove', onPointerMove)
     window.removeEventListener('scroll', arbitrate, { capture: true })
+    window.removeEventListener('resize', arbitrate)
     document.documentElement.removeEventListener('pointerleave', onLeave)
     window.removeEventListener('blur', onLeave)
   }
@@ -136,6 +139,7 @@ const Magnet = ({
   onActiveChange,
   wrapperClassName = '',
   innerClassName = '',
+  className = '',
   style,
   ...props
 }: MagnetProps) => {
@@ -166,8 +170,7 @@ const Magnet = ({
     const inner = innerRef.current
     if (!wrapper || !inner) return undefined
 
-    const reduce = !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
-      .matches
+    const query = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     const current: Motion = { x: 0, y: 0, tiltX: 0, tiltY: 0, scale: 1 }
     const velocity: Motion = { x: 0, y: 0, tiltX: 0, tiltY: 0, scale: 0 }
     let active = false
@@ -190,7 +193,7 @@ const Magnet = ({
     const measure = () => {
       const s = settingsRef.current
       const target: Motion = { x: 0, y: 0, tiltX: 0, tiltY: 0, scale: 1 }
-      if (s.disabled || reduce || !field.pointer) return { target, engaged: false }
+      if (s.disabled || entry.reduce || !field.pointer) return { target, engaged: false }
       if (s.exclusive && field.owner !== entry) return { target, engaged: false }
       const rect = wrapper.getBoundingClientRect()
       const { dx, dy, outside } = reach(rect, field.pointer)
@@ -257,7 +260,13 @@ const Magnet = ({
       if (!raf) raf = requestAnimationFrame(frame)
     }
 
-    const entry: Entry = { wrapper, settings: settingsRef, reduce, wake, active: false }
+    const entry: Entry = { wrapper, settings: settingsRef, reduce: !query.matches, wake, active: false }
+    const onQueryChange = () => {
+      entry.reduce = !query.matches
+      arbitrate()
+      wake()
+    }
+    query.addEventListener('change', onQueryChange)
     registry.add(entry)
     if (!detach) detach = attach()
     wakeRef.current = () => {
@@ -267,6 +276,7 @@ const Magnet = ({
 
     return () => {
       cancelAnimationFrame(raf)
+      query.removeEventListener('change', onQueryChange)
       wakeRef.current = null
       registry.delete(entry)
       if (field.owner === entry) field.owner = null
@@ -284,7 +294,7 @@ const Magnet = ({
   return (
     <span
       ref={wrapperRef}
-      className={wrapperClassName}
+      className={[wrapperClassName, className].filter(Boolean).join(' ') || undefined}
       style={{ position: 'relative', display: 'inline-block', ...style }}
       {...props}
     >

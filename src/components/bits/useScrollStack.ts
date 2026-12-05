@@ -1,4 +1,4 @@
-// Adapted from React Bits ScrollStack (https://reactbits.dev/components/scroll-stack), MIT + Commons Clause, see ./LICENSE.md.
+// Adapted from React Bits ScrollStack (https://reactbits.dev/components/scroll-stack), MIT + Commons Clause, see /public/licenses/react-bits.md.
 // Keeps the site's native position: sticky stack and borrows ScrollStack's depth model: as the next card
 // slides over a pinned card, the pinned card scales back and dims. Layout is measured on resize only, so
 // scrolling does no layout reads, and only the transform-only `scale` and an overlay opacity are written.

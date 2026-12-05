@@ -1,6 +1,7 @@
-// Adapted from React Bits SplitText (https://reactbits.dev/text-animations/split-text), MIT + Commons Clause, see ./LICENSE.md.
+// Adapted from React Bits SplitText (https://reactbits.dev/text-animations/split-text), MIT + Commons Clause, see /public/licenses/react-bits.md.
 // Masked line rise for section headings. Accepts markup (line breaks, serif spans) instead of a plain string,
 // reveals once when it scrolls into view, then reverts the split so the heading at rest is the original DOM.
+// The content is expected to be static: GSAP takes over the child nodes while the heading is split.
 import { gsap } from 'gsap'
 import { SplitText as GSAPSplitText } from 'gsap/SplitText'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
@@ -28,7 +29,7 @@ export function SplitText({
   children,
   duration = 1.05,
   stagger = 0.09,
-  rootMargin = '0px 0px -12% 0px',
+  rootMargin = '0px 0px -64px 0px',
 }: SplitTextProps) {
   const ref = useRef<HTMLHeadingElement>(null)
 
@@ -57,6 +58,18 @@ export function SplitText({
 
     const run = () => {
       if (cancelled) return
+      try {
+        start()
+      } catch {
+        tween?.kill()
+        split?.revert()
+        split = null
+        el.removeAttribute('aria-label')
+        el.dataset.splitState = 'done'
+      }
+    }
+
+    const start = () => {
       split = new GSAPSplitText(el, {
         type: 'lines',
         mask: 'lines',

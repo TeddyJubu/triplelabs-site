@@ -1,4 +1,4 @@
-// Adapted from React Bits TiltedCard (https://reactbits.dev/components/tilted-card), MIT + Commons Clause, see ./LICENSE.md.
+// Adapted from React Bits TiltedCard (https://reactbits.dev/components/tilted-card), MIT + Commons Clause, see /public/licenses/react-bits.md.
 // Uses TiltedCard's damped-spring tilt, lift and glare on existing cards instead of wrapping them, so the
 // grid, the reveal and the markup stay as they are. Mouse and trackpad only; touch and reduced motion get none.
 import { useEffect, type RefObject } from 'react'
@@ -76,6 +76,9 @@ export function useTiltedCards(
           if (!pointer.inside) {
             card.removeAttribute('data-tilting')
             card.style.removeProperty('transform')
+            card.style.removeProperty('--tilt-gx')
+            card.style.removeProperty('--tilt-gy')
+            card.style.removeProperty('--tilt-glare')
           }
         }
 
@@ -106,6 +109,9 @@ export function useTiltedCards(
           card.removeEventListener('pointerleave', onLeave)
           card.removeAttribute('data-tilting')
           card.style.removeProperty('transform')
+          card.style.removeProperty('--tilt-gx')
+          card.style.removeProperty('--tilt-gy')
+          card.style.removeProperty('--tilt-glare')
         })
       })
     }

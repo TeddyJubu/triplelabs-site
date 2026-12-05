@@ -24,7 +24,3 @@ function bezier(x1: number, y1: number, x2: number, y2: number) {
 }
 
 export const houseEase = bezier(0.22, 1, 0.36, 1)
-
-export function canHover() {
-  return window.matchMedia('(hover: hover) and (pointer: fine)').matches
-}
