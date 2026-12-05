@@ -26,7 +26,8 @@ export async function writeClipboard(text: string): Promise<void> {
   // Off screen but rendered (iOS will not select inside an invisible or pointer-less node), at the current scroll
   // position so nothing jumps, and 16px so iOS never zooms.
   area.style.cssText = `position:absolute;left:-9999px;top:${window.scrollY || document.documentElement.scrollTop}px;width:1px;height:1px;font-size:16px;border:0;padding:0;margin:0;`;
-  document.body.appendChild(area);
+  // Inside an open modal dialog, so its focus trap does not pull focus away before select() runs.
+  (active?.closest<HTMLElement>('[role="dialog"]') ?? document.body).appendChild(area);
   // iOS Safari ignores select() on a textarea, so it gets a range selection over an editable node instead; while the
   // node is editable only for this instant, the keyboard never opens. Other browsers take select() as usual.
   area.contentEditable = "true";

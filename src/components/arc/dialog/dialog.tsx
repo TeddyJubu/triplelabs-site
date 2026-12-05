@@ -66,13 +66,13 @@ export function DialogContent({ title, description, children, className, onPoint
     event.preventDefault();
     titleRef.current?.focus();
   };
-  // Without a DialogTrigger, focus goes back to whatever opened the dialog, if it is still on the page.
+  // Focus goes back to whatever opened the dialog if it is still on the page; otherwise Radix returns it to the trigger.
   const returnFocus = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => { if (open !== false && document.activeElement instanceof HTMLElement) returnFocus.current = document.activeElement; }, [open]);
   const closeAutoFocus: DialogContentProps["onCloseAutoFocus"] = event => {
     onCloseAutoFocus?.(event);
     const target = returnFocus.current;
-    if (event.defaultPrevented || !target?.isConnected) return;
+    if (event.defaultPrevented || !target?.isConnected || target === document.body) return;
     event.preventDefault();
     target.focus();
   };

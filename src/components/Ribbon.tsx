@@ -15,7 +15,6 @@ export function Ribbon() {
             className="loop-toggle"
             type="button"
             aria-label={paused ? 'Play text animation' : 'Pause text animation'}
-            aria-pressed={paused}
             onClick={() => setPaused(!paused)}
           >
             <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>

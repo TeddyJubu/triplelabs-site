@@ -125,7 +125,7 @@ export function TabsContent({ className, value, forceMount, children, bare = fal
     const node = panel.current;
     if (!node || forceMount) return;
     // Outgoing: the tab root may have changed size around it, so pin the panel to where it was while it fades.
-    if (!selected) { const before = leavingRectRef.current; const now = node.getBoundingClientRect(); if (before) node.style.translate = `${before.left - now.left}px ${before.top - now.top}px`; node.inert = true; return; }
+    if (!selected) { const before = leavingRectRef.current; leavingRectRef.current = null; const now = node.getBoundingClientRect(); if (before) node.style.translate = `${before.left - now.left}px ${before.top - now.top}px`; node.inert = true; return; }
     node.style.translate = ""; node.inert = false;
     const from = panelHeightRef.current;
     const to = node.offsetHeight;

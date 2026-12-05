@@ -7,7 +7,8 @@ import {
   ShieldCheckIcon,
   type Icon,
 } from '@phosphor-icons/react'
-import { useState, useSyncExternalStore } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './arc/tabs/tabs'
 
 interface PickerStep {
@@ -63,14 +64,22 @@ function subscribeStacked(onChange: () => void) {
 
 export function Picker({ onStart }: { onStart: () => void }) {
   const [active, setActive] = useState(0)
+  const rootRef = useRef<HTMLDivElement>(null)
   const stacked = useSyncExternalStore(
     subscribeStacked,
     () => window.matchMedia(STACKED_QUERY).matches,
     () => false,
   )
 
+  function showStep(index: number) {
+    flushSync(() => setActive(index))
+    rootRef.current
+      ?.querySelector<HTMLElement>('[role="tabpanel"]:not([inert])')
+      ?.focus({ preventScroll: true })
+  }
+
   return (
-    <div className="getting-started">
+    <div className="getting-started" ref={rootRef}>
       <p className="journey-intro">Three steps. No jargon.</p>
       <Tabs
         value={String(active)}
@@ -106,7 +115,7 @@ export function Picker({ onStart }: { onStart: () => void }) {
                 <button
                   type="button"
                   className="button button-dark journey-next"
-                  onClick={() => (index < 2 ? setActive(index + 1) : onStart())}
+                  onClick={() => (index < 2 ? showStep(index + 1) : onStart())}
                 >
                   {index < 2 ? 'See the next step' : 'Start my brief'}
                   <ArrowRightIcon size={20} aria-hidden="true" />

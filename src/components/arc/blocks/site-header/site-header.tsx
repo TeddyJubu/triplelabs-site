@@ -496,7 +496,7 @@ export const SiteHeader = forwardRef<HTMLElement, SiteHeaderProps>(function Site
                     <AnimatePresence initial={false}>
                       {isExpanded && <motion.div key="group" id={`${id}-group-${item.value}`} className={styles.sheetGroup} initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }} animate={reduced ? { opacity: 1 } : { height: "auto", opacity: 1 }} exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }} transition={reduced ? { duration: 0 } : { height: motionTokens.spring.smooth, opacity: { duration: motionTokens.duration.fast } }}>
                         <ul>{item.links!.map(link => <li key={link.label}>
-                          <Destination link={link} className={styles.sheetLink} onChoose={() => choose({ label: link.label, href: link.href, section: item.value }, item.value)}>
+                          <Destination link={link} className={styles.sheetLink} onChoose={event => { deferHash(event, link.href); choose({ label: link.label, href: link.href, section: item.value }, item.value); }}>
                             {link.icon}<span>{link.label}</span>
                           </Destination>
                         </li>)}</ul>

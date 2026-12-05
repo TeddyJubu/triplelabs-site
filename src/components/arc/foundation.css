@@ -39,7 +39,7 @@
   /* Slider fills. Same as --control-on except neutral dark, where a mid grey keeps the white thumb distinct. */
   --control-fill: var(--control-on);
   /* Pointer focus draws no ring (product decision). --focus-ring is the halo a few fields drew for any input method, so it stays transparent.
-     Keyboard focus uses the outline at the end of this file; tune it with --focus-outline, --focus-outline-width and --focus-outline-offset. */
+     Keyboard focus outlines come from the site's own :focus-visible rules (see the note at the end of this file). */
   --focus-ring: transparent;
   /* Categorical palette: one cool pastel family for tags, method labels, chart series and status. Light values are deepened so text
      reads at AA on a soft tint of itself; dark values are the bright pastels. Tint them with color-mix(in oklab, …), never oklch. */
@@ -102,5 +102,5 @@
 /* Trimmed for Triple Labs: the density, dark theme, accent and chart palettes are not used by the site. */
 
 /* Focus, scoped for Triple Labs: the site keeps its own :focus-visible outlines (orange on links and buttons, sage on form fields).
-   Only targets that receive focus from script, such as a dialog heading, drop the ring. */
-[tabindex="-1"]:focus { outline: none !important; }
+   Only a dialog heading, which receives focus from script when the dialog opens or changes step, drops the ring. */
+[role="dialog"] h2[tabindex="-1"]:focus { outline: none; }

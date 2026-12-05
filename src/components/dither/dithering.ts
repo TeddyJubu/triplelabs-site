@@ -181,7 +181,7 @@ export const diffuse = (
     }
   }
 
-  const steps = levels - 1
+  const steps = Math.max(2, Math.round(levels)) - 1
   const output = new Uint8Array(width * height * 4)
   for (let y = 0; y < height; y++) {
     const dir = y & 1 ? -1 : 1

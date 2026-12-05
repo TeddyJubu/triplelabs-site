@@ -1,39 +1,4 @@
 :root {
-  --modal-open-dur: 0.25s;
-  --modal-close-dur: 0.15s;
-  --modal-scale: 0.96;
-  --modal-scale-close: 0.96;
-  --modal-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-.t-modal {
-  transform-origin: center;
-  transform: scale(var(--modal-scale));
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform var(--modal-open-dur) var(--modal-ease),
-    opacity var(--modal-open-dur) var(--modal-ease);
-  will-change: transform, opacity;
-}
-.t-modal.is-open {
-  transform: scale(1);
-  opacity: 1;
-  pointer-events: auto;
-}
-.t-modal.is-closing {
-  transform: scale(var(--modal-scale-close));
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform var(--modal-close-dur) var(--modal-ease),
-    opacity var(--modal-close-dur) var(--modal-ease);
-}
-@media (prefers-reduced-motion: reduce) {
-  .t-modal {
-    transition: none !important;
-  }
-}
-:root {
   --stagger-dur: 0.5s;
   --stagger-distance: 12px;
   --stagger-stagger: 40ms;
@@ -59,104 +24,8 @@
   transform: translateY(0);
   filter: blur(0);
 }
-.t-stagger.is-hiding .t-stagger-line {
-  opacity: 0;
-  transform: translateY(0);
-  filter: blur(0);
-  transition:
-    opacity 0.2s ease,
-    transform 0s linear,
-    filter 0s linear;
-  transition-delay: 0s;
-}
 @media (prefers-reduced-motion: reduce) {
   .t-stagger-line {
-    transition: none !important;
-  }
-}
-:root {
-  --acc-expand: 0.25s;
-  --acc-collapse: 0.25s;
-  --acc-chevron: 0.25s;
-  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-.t-acc-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--acc-collapse) var(--acc-ease);
-}
-.t-acc[data-open="true"] .t-acc-panel {
-  grid-template-rows: 1fr;
-  transition: grid-template-rows var(--acc-expand) var(--acc-ease);
-}
-.t-acc-panel-inner {
-  overflow: hidden;
-  opacity: 0;
-  filter: blur(2px);
-  transition:
-    opacity var(--acc-collapse) var(--acc-ease),
-    filter var(--acc-collapse) var(--acc-ease);
-}
-.t-acc[data-open="true"] .t-acc-panel-inner {
-  opacity: 1;
-  filter: blur(0);
-  transition:
-    opacity var(--acc-expand) var(--acc-ease),
-    filter var(--acc-expand) var(--acc-ease);
-}
-.t-acc-chevron {
-  display: inline-flex;
-  transform: scaleY(1);
-  transform-origin: center;
-  transition: transform var(--acc-chevron) var(--acc-ease);
-}
-.t-acc-chevron path {
-  vector-effect: non-scaling-stroke;
-}
-.t-acc[data-open="true"] .t-acc-chevron {
-  transform: scaleY(-1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .t-acc-panel,
-  .t-acc-panel-inner,
-  .t-acc-chevron {
-    transition: none !important;
-  }
-}
-:root {
-  --learn-shift: 2px;
-  --learn-spread: 8deg;
-  --learn-in: 0.35s;
-  --learn-out: 0.35s;
-  --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-.t-learn-chevron {
-  display: inline-flex;
-  transform: translate(0);
-  transition: transform var(--learn-out) var(--learn-ease);
-}
-.t-learn-arm {
-  transform-box: view-box;
-  transform-origin: 10px 8px;
-  vector-effect: non-scaling-stroke;
-  transition: transform var(--learn-out) var(--learn-ease);
-}
-.t-learn:hover .t-learn-chevron {
-  transform: translate(var(--learn-shift));
-  transition-duration: var(--learn-in);
-}
-.t-learn:hover .t-learn-arm {
-  transition-duration: var(--learn-in);
-}
-.t-learn:hover .t-learn-arm-top {
-  transform: rotate(var(--learn-spread));
-}
-.t-learn:hover .t-learn-arm-bot {
-  transform: rotate(calc(var(--learn-spread) * -1));
-}
-@media (prefers-reduced-motion: reduce) {
-  .t-learn-chevron,
-  .t-learn-arm {
     transition: none !important;
   }
 }
@@ -171,42 +40,6 @@
 .t-stagger.is-shown .t-stagger-line {
   will-change: auto;
 }
-.t-acc-panel-inner {
-  min-height: 0;
-}
-.modal::backdrop {
-  animation: backdrop-in var(--modal-open-dur) var(--modal-ease) both;
-}
-.modal.is-closing::backdrop {
-  animation: backdrop-out var(--modal-close-dur) var(--modal-ease) both;
-}
-@keyframes backdrop-in {
-  0% {
-    background-color: #18201600;
-  }
-  to {
-    background-color: #18201690;
-  }
-}
-@keyframes backdrop-out {
-  0% {
-    background-color: #18201690;
-  }
-  to {
-    background-color: #18201600;
-  }
-}
-.t-learn-chevron {
-  width: 20px;
-  height: 20px;
-}
-.t-learn-chevron svg {
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-}
 @media (hover: hover) and (pointer: fine) {
   .t-stagger.is-shown .team-card:hover {
     transform: translateY(-7px);
@@ -219,12 +52,7 @@
     filter: none;
     transition-delay: 0s;
   }
-  .modal::backdrop {
-    animation: none;
-  }
-  .t-stagger.is-shown .team-card:hover,
-  .t-learn:hover .t-learn-chevron,
-  .t-learn:hover .t-learn-arm {
+  .t-stagger.is-shown .team-card:hover {
     transform: none;
   }
 }
