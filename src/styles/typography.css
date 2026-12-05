@@ -1,0 +1,28 @@
+:root {
+  font-weight: 300;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+.hero-centered h1 {
+  font-family: var(--font-wordmark);
+  letter-spacing: -0.01em;
+}
+.text-loop-text {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+p,
+li,
+.journey-step-copy span {
+  text-wrap: pretty;
+}
