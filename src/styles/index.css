@@ -8,6 +8,8 @@
 @import "./hero-effects.css";
 @import "./motion.css";
 @import "./typography.css";
+@import "../components/arc/foundation.css";
+@import "./arc-theme.css";
 
 @theme {
   --font-sans: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

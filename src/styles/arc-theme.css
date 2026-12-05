@@ -1,0 +1,24 @@
+:root {
+  --font-display: Lora, Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --background: var(--paper);
+  --surface: #fdfdf8;
+  --surface-raised: var(--paper);
+  --surface-muted: #e7e8df;
+  --foreground: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: #71746a;
+  --border: var(--line);
+  --border-subtle: var(--line);
+  --border-strong: #c8cebd;
+  --accent: var(--ink);
+  --accent-strong: var(--orange);
+  --accent-subtle: #b9462820;
+  --danger: #a3311c;
+  --success: #536136;
+  --radius-control: 4px;
+  --radius-panel: 12px;
+  --radius-surface: 16px;
+  --tracking-body: 0;
+  --tracking-display: -0.02em;
+}

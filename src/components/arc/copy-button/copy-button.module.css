@@ -1,0 +1,15 @@
+/* Restyled for Triple Labs: the button wears the site's .button classes, so these rules only lay out the glyph and the label. */
+.button { display: inline-flex; max-width: 100%; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.button:disabled { cursor: wait; opacity: .6; }
+/* Only the glyph takes the state color; the label stays in the foreground color. */
+.glyph { position: relative; display: grid; flex: none; place-items: center; color: inherit; }
+.glyphLayer { display: grid; grid-area: 1 / 1; place-items: center; }
+.glyphLayer svg { display: block; overflow: visible; }
+/* Every word sits in one grid cell: invisible sizers hold the longest word's width, the visible word crossfades centered on top. */
+.label { display: inline-grid; min-width: 0; align-items: center; justify-items: start; white-space: nowrap; }
+.sizer, .word { grid-area: 1 / 1; white-space: nowrap; }
+.sizer { visibility: hidden; }
+.word { display: block; }
+.iconOnly { padding: 0; }
+.plain { border-color: transparent; background: transparent; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }

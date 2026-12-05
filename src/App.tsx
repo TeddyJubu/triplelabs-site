@@ -28,6 +28,7 @@ export default function App() {
     () => new URLSearchParams(window.location.search).get('enquiry') === 'submitted',
   )
   const [briefOpen, setBriefOpen] = useState(false)
+  const [briefSession, setBriefSession] = useState(0)
   const [example, setExample] = useState<SystemExample | null>(null)
   const briefController = useRef<BriefController>(null)
 
@@ -36,6 +37,11 @@ export default function App() {
   function startBrief() {
     setExample(null)
     setSubmitted(false)
+    openBrief()
+  }
+
+  function openBrief() {
+    if (!briefOpen) setBriefSession((session) => session + 1)
     setBriefOpen(true)
   }
 
@@ -46,7 +52,7 @@ export default function App() {
 
   useWebMcpTools({
     navigate(section) {
-      if (document.querySelector('dialog[open]'))
+      if (document.querySelector('dialog[open], [role="dialog"][data-state="open"]'))
         throw new Error('Close the open dialog before navigating to a page section.')
       const target = document.getElementById(section)
       if (!target || target.hidden) throw new Error('This section is currently unavailable.')
@@ -88,20 +94,23 @@ export default function App() {
       </main>
       <Footer />
       <QuestionsWidget onStartBrief={startBrief} />
-      {briefOpen && <BriefModal controller={briefController} onClose={() => setBriefOpen(false)} />}
-      {submitted && (
-        <Modal title="Check your submission." onClose={closeSubmitted}>
-          <p className="modal-description">
-            If you completed FormSubmit’s verification, your enquiry has been submitted to the provider. This page
-            can’t confirm email delivery. For help, email <a href={MAILTO}>{CONTACT_EMAIL}</a>.
-          </p>
-          <button className="button button-orange" onClick={closeSubmitted}>
-            Back to Triple Labs
-          </button>
-        </Modal>
-      )}
+      <BriefModal
+        key={briefSession}
+        open={briefOpen}
+        controller={briefController}
+        onClose={() => setBriefOpen(false)}
+      />
+      <Modal open={submitted} title="Check your submission." onClose={closeSubmitted}>
+        <p className="modal-description">
+          If you completed FormSubmit’s verification, your enquiry has been submitted to the provider. This page
+          can’t confirm email delivery. For help, email <a href={MAILTO}>{CONTACT_EMAIL}</a>.
+        </p>
+        <button className="button button-orange" onClick={closeSubmitted}>
+          Back to Triple Labs
+        </button>
+      </Modal>
       {example && (
-        <Modal title={example.detail} onClose={() => setExample(null)}>
+        <Modal open title={example.detail} onClose={() => setExample(null)}>
           <p className="modal-description">{example.body}</p>
           <ol className="project-steps">
             {example.steps.map((step, index) => (
@@ -119,7 +128,7 @@ export default function App() {
             className="button button-dark mt-6"
             onClick={() => {
               setExample(null)
-              setBriefOpen(true)
+              openBrief()
             }}
           >
             Build a system like this <ArrowUpRightIcon />

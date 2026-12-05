@@ -1037,6 +1037,13 @@ a:focus-visible {
   color: #707967;
   flex-shrink: 0;
 }
+.faq-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.faq-chevron path {
+  vector-effect: non-scaling-stroke;
+}
 .faq-item p {
   color: var(--muted);
   max-width: 90%;

@@ -7,7 +7,8 @@ import {
   ShieldCheckIcon,
   type Icon,
 } from '@phosphor-icons/react'
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './arc/tabs/tabs'
 
 interface PickerStep {
   title: string
@@ -52,64 +53,84 @@ const STEPS: PickerStep[] = [
   },
 ]
 
+const STACKED_QUERY = '(max-width: 767px)'
+
+function subscribeStacked(onChange: () => void) {
+  const query = window.matchMedia(STACKED_QUERY)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
 export function Picker({ onStart }: { onStart: () => void }) {
   const [active, setActive] = useState(0)
-  const step = STEPS[active]
+  const stacked = useSyncExternalStore(
+    subscribeStacked,
+    () => window.matchMedia(STACKED_QUERY).matches,
+    () => false,
+  )
 
   return (
     <div className="getting-started">
       <p className="journey-intro">Three steps. No jargon.</p>
-      <div className="journey-steps" role="group" aria-label="Explore how we get started">
-        {STEPS.map((item, index) => (
-          <button
-            key={item.title}
-            type="button"
-            className={`journey-step ${active === index ? 'is-active' : ''}`}
-            aria-pressed={active === index}
-            aria-controls="journey-detail"
-            onClick={() => setActive(index)}
-          >
-            <span className="journey-number">0{index + 1}</span>
-            <span className="journey-step-copy">
-              <strong>{item.title}</strong>
-              <span>{item.hint}</span>
-            </span>
-            <item.icon size={26} aria-hidden="true" />
-          </button>
-        ))}
-      </div>
-      <div id="journey-detail" className="journey-detail" aria-live="polite" aria-atomic="true">
-        <div className="journey-panel">
-          <div className="journey-explanation">
-            <span className="journey-eyebrow">STEP {active + 1} OF 3</span>
-            <h3>{step.title}</h3>
-            <p>{step.description}</p>
-            <button
-              type="button"
-              className="button button-dark journey-next"
-              onClick={() => (active < 2 ? setActive(active + 1) : onStart())}
+      <Tabs
+        value={String(active)}
+        onValueChange={(value) => setActive(Number(value))}
+        orientation={stacked ? 'vertical' : 'horizontal'}
+      >
+        <TabsList bare className="journey-steps" aria-label="Explore how we get started">
+          {STEPS.map((item, index) => (
+            <TabsTrigger
+              bare
+              key={item.title}
+              value={String(index)}
+              className="journey-step"
+              selectionClassName="journey-step-selection"
+              labelClassName="journey-step-label"
             >
-              {active < 2 ? 'See the next step' : 'Start my brief'}
-              <ArrowRightIcon size={20} aria-hidden="true" />
-            </button>
-          </div>
-          <div className="journey-example">
-            <span className="journey-example-icon">
-              <step.icon size={32} aria-hidden="true" />
-            </span>
-            <h4>{step.exampleTitle}</h4>
-            <p>{step.example}</p>
-            <ul>
-              {step.notes.map((note) => (
-                <li key={note}>
-                  <CheckIcon size={17} weight="bold" aria-hidden="true" />
-                  {note}
-                </li>
-              ))}
-            </ul>
-          </div>
+              <span className="journey-number">0{index + 1}</span>
+              <span className="journey-step-copy">
+                <strong>{item.title}</strong>
+                <span>{item.hint}</span>
+              </span>
+              <item.icon size={26} aria-hidden="true" />
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <div className="journey-detail">
+          {STEPS.map((step, index) => (
+            <TabsContent bare key={step.title} value={String(index)} className="journey-panel">
+              <div className="journey-explanation">
+                <span className="journey-eyebrow">STEP {index + 1} OF 3</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <button
+                  type="button"
+                  className="button button-dark journey-next"
+                  onClick={() => (index < 2 ? setActive(index + 1) : onStart())}
+                >
+                  {index < 2 ? 'See the next step' : 'Start my brief'}
+                  <ArrowRightIcon size={20} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="journey-example">
+                <span className="journey-example-icon">
+                  <step.icon size={32} aria-hidden="true" />
+                </span>
+                <h4>{step.exampleTitle}</h4>
+                <p>{step.example}</p>
+                <ul>
+                  {step.notes.map((note) => (
+                    <li key={note}>
+                      <CheckIcon size={17} weight="bold" aria-hidden="true" />
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </TabsContent>
+          ))}
         </div>
-      </div>
+      </Tabs>
       <div className="journey-control">
         <ShieldCheckIcon size={32} aria-hidden="true" />
         <div>

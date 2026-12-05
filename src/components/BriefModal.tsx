@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, CopyIcon } from '@phosphor-icons/react'
+import { ArrowLeftIcon, ArrowRightIcon, CopyIcon } from '@phosphor-icons/react'
 import { useEffect, useImperativeHandle, useRef, useState, type FormEvent, type Ref } from 'react'
 import {
   DEFAULT_SERVICE,
@@ -9,6 +9,9 @@ import {
 } from '../content'
 import { BriefInputError, formatBrief, validateBrief, type Brief, type BriefField } from '../lib/brief'
 import type { BriefDraft, BriefStatus } from '../lib/webmcp'
+import { CopyButton } from './arc/copy-button/copy-button'
+import { Input } from './arc/input/input'
+import { Textarea } from './arc/textarea/textarea'
 import { Modal } from './Modal'
 
 export interface BriefController {
@@ -30,14 +33,17 @@ const EMPTY_FIELDS: BriefFields = {
   website: '',
 }
 
-const FIELD_ERROR_ID = 'brief-field-error'
+interface BriefModalProps {
+  open: boolean
+  onClose: () => void
+  controller: Ref<BriefController>
+}
 
-export function BriefModal({ onClose, controller }: { onClose: () => void; controller: Ref<BriefController> }) {
+export function BriefModal({ open, onClose, controller }: BriefModalProps) {
   const [brief, setBrief] = useState('')
   const [fields, setFields] = useState<BriefFields>(EMPTY_FIELDS)
-  const [copied, setCopied] = useState(false)
   const [error, setError] = useState('')
-  const [errorField, setErrorField] = useState<BriefField | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<BriefField, string>>>({})
   const [sendStatus, setSendStatus] = useState<SendStatus>('ready')
   const [requestId, setRequestId] = useState('')
   const sendingRef = useRef(false)
@@ -84,9 +90,8 @@ export function BriefModal({ onClose, controller }: { onClose: () => void; contr
     setFields(next)
     setRequestId(crypto.randomUUID())
     setError('')
-    setErrorField(null)
+    setFieldErrors({})
     setSendStatus('ready')
-    setCopied(false)
     setBrief(formatBrief(next))
   }
 
@@ -103,12 +108,11 @@ export function BriefModal({ onClose, controller }: { onClose: () => void; contr
       showReview({ ...valid, website: String(data.get('website') ?? '') })
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : 'Please check your enquiry details.'
-      setError(message)
       if (caught instanceof BriefInputError) {
-        setErrorField(caught.field)
-        const input = event.currentTarget.elements.namedItem(caught.field) as HTMLInputElement
-        input.setCustomValidity(message)
-        input.reportValidity()
+        setFieldErrors({ [caught.field]: message })
+        ;(event.currentTarget.elements.namedItem(caught.field) as HTMLElement | null)?.focus()
+      } else {
+        setError(message)
       }
     }
   }
@@ -143,20 +147,15 @@ export function BriefModal({ onClose, controller }: { onClose: () => void; contr
     }
   }
 
-  async function copyBrief() {
-    try {
-      await navigator.clipboard.writeText(brief)
-      setCopied(true)
-    } catch {
-      setError('Clipboard access is unavailable. Select and copy the brief below.')
-    }
+  function clearFieldError(field: BriefField) {
+    setError('')
+    setFieldErrors((current) => (current[field] ? { ...current, [field]: undefined } : current))
   }
 
   const sending = sendStatus === 'sending'
-  const describedBy = (field: BriefField) => (errorField === field ? FIELD_ERROR_ID : undefined)
 
   return (
-    <Modal title={brief ? 'Review your enquiry.' : 'Start with the problem.'} onClose={onClose} busy={sending}>
+    <Modal open={open} title={brief ? 'Review your enquiry.' : 'Start with the problem.'} onClose={onClose} busy={sending}>
       {brief ? (
         <div className="brief-result" aria-busy={sending}>
           <p role="status" aria-live="polite">
@@ -185,10 +184,15 @@ export function BriefModal({ onClose, controller }: { onClose: () => void; contr
                 </button>
               </form>
             )}
-            <button className="button button-dark" onClick={copyBrief} disabled={sending}>
-              {copied ? <CheckIcon /> : <CopyIcon />}
-              {copied ? 'Copied to clipboard' : 'Copy brief'}
-            </button>
+            <CopyButton
+              value={brief}
+              label="Copy brief"
+              className="button button-dark"
+              icon={<CopyIcon size={18} />}
+              size={18}
+              disabled={sending}
+              onError={() => setError('Clipboard access is unavailable. Select and copy the brief below.')}
+            />
           </div>
           {error && (
             <p className="brief-error" role="alert">
@@ -233,40 +237,33 @@ export function BriefModal({ onClose, controller }: { onClose: () => void; contr
             ref={editFormRef}
             onSubmit={review}
             className="brief-form"
+            noValidate
             onInput={(event) => {
-              const target = event.target as HTMLInputElement
-              target.setCustomValidity?.('')
-              setError('')
-              setErrorField(null)
+              const name = (event.target as HTMLInputElement).name as BriefField
+              clearFieldError(name)
             }}
           >
             <div className="grid gap-5 sm:grid-cols-2">
-              <label>
-                Your name (optional)
-                <input
-                  name="name"
-                  aria-invalid={errorField === 'name'}
-                  aria-describedby={describedBy('name')}
-                  autoComplete="name"
-                  placeholder="Your name"
-                  maxLength={100}
-                  defaultValue={fields.name}
-                />
-              </label>
-              <label>
-                Email address
-                <input
-                  name="email"
-                  aria-invalid={errorField === 'email'}
-                  aria-describedby={describedBy('email')}
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@company.com"
-                  maxLength={254}
-                  required
-                  defaultValue={fields.email}
-                />
-              </label>
+              <Input
+                name="name"
+                label="Your name (optional)"
+                error={fieldErrors.name}
+                autoComplete="name"
+                placeholder="Your name"
+                maxLength={100}
+                defaultValue={fields.name}
+              />
+              <Input
+                name="email"
+                label="Email address"
+                error={fieldErrors.email}
+                type="email"
+                autoComplete="email"
+                placeholder="you@company.com"
+                maxLength={254}
+                required
+                defaultValue={fields.email}
+              />
             </div>
             <div className="brief-honeypot" aria-hidden="true">
               <label>
@@ -278,8 +275,8 @@ export function BriefModal({ onClose, controller }: { onClose: () => void; contr
               What can we help with?
               <select
                 name="service"
-                aria-invalid={errorField === 'service'}
-                aria-describedby={describedBy('service')}
+                aria-invalid={fieldErrors.service ? true : undefined}
+                aria-describedby={fieldErrors.service ? 'brief-service-error' : undefined}
                 defaultValue={fields.service}
               >
                 <option>{DEFAULT_SERVICE}</option>
@@ -288,26 +285,24 @@ export function BriefModal({ onClose, controller }: { onClose: () => void; contr
                 ))}
               </select>
             </label>
-            <label>
-              What would you like to improve?
-              <textarea
-                name="description"
-                rows={4}
-                placeholder="Which task takes too much time? What tools do you use, and what would a better result look like?"
-                required
-                minLength={10}
-                maxLength={5000}
-                defaultValue={fields.description}
-                aria-describedby={describedBy('description')}
-                aria-invalid={errorField === 'description'}
-                onInput={(event) => {
-                  event.currentTarget.setCustomValidity('')
-                  setError('')
-                }}
-              />
-            </label>
+            {fieldErrors.service && (
+              <p id="brief-service-error" className="brief-error" role="alert">
+                {fieldErrors.service}
+              </p>
+            )}
+            <Textarea
+              name="description"
+              label="What would you like to improve?"
+              error={fieldErrors.description}
+              rows={4}
+              placeholder="Which task takes too much time? What tools do you use, and what would a better result look like?"
+              required
+              minLength={10}
+              maxLength={5000}
+              defaultValue={fields.description}
+            />
             {error && (
-              <p id={FIELD_ERROR_ID} className="brief-error" role="alert">
+              <p className="brief-error" role="alert">
                 {error}
               </p>
             )}
