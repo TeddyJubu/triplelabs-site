@@ -62,6 +62,7 @@ interface TextLoopProps {
   ribbonWidth?: number
   pauseOnHover?: boolean
   paused?: boolean
+  scrollVelocity?: number
   className?: string
   style?: CSSProperties
 }
@@ -84,6 +85,7 @@ export function TextLoop({
   ribbonWidth = 86,
   pauseOnHover = true,
   paused = false,
+  scrollVelocity = 0,
   className = '',
   style = {},
 }: TextLoopProps) {
@@ -176,7 +178,30 @@ export function TextLoop({
       root.addEventListener('pointerenter', pause)
       root.addEventListener('pointerleave', resume)
     }
+
+    let lastY = window.scrollY
+    let lastTime = performance.now()
+    const onScroll = () => {
+      const now = performance.now()
+      const velocity = (Math.abs(window.scrollY - lastY) / Math.max(16, now - lastTime)) * 1000
+      lastY = window.scrollY
+      lastTime = now
+      const boost = Math.min(3, (velocity / 900) * scrollVelocity)
+      gsap.to(tween, {
+        timeScale: 1 + boost,
+        duration: 0.25,
+        ease: 'power2.out',
+        overwrite: true,
+        onComplete: () => {
+          gsap.to(tween, { timeScale: 1, duration: 1.1, ease: 'power2.out' })
+        },
+      })
+    }
+    if (scrollVelocity > 0) window.addEventListener('scroll', onScroll, { passive: true })
+
     return () => {
+      window.removeEventListener('scroll', onScroll)
+      gsap.killTweensOf(tween)
       tween.kill()
       tweenRef.current = null
       if (pauseOnHover && root) {
@@ -184,7 +209,7 @@ export function TextLoop({
         root.removeEventListener('pointerleave', resume)
       }
     }
-  }, [metrics, speed, direction, pauseOnHover, reduceMotion])
+  }, [metrics, speed, direction, pauseOnHover, reduceMotion, scrollVelocity])
 
   const repeated = unit.repeat(metrics.reps)
   const textLength = metrics.length || undefined

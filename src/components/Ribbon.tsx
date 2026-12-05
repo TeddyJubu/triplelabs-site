@@ -37,6 +37,7 @@ export function Ribbon() {
           ribbonWidth={76}
           pauseOnHover={false}
           paused={paused}
+          scrollVelocity={1}
           className="studio-text-ribbon"
         />
       </section>
