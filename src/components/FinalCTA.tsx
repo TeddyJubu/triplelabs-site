@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL, MAILTO } from '../content'
+import Magnet from './bits/Magnet'
 import { SplitText } from './bits/SplitText'
 
 export function FinalCTA({ onStartBrief }: { onStartBrief: () => void }) {
@@ -19,7 +20,9 @@ export function FinalCTA({ onStartBrief }: { onStartBrief: () => void }) {
         </div>
         <button onClick={onStartBrief} className="contact-button" type="button">
           <span className="contact-emblem" aria-hidden="true">
-            <img src="/images/triple-labs-logo.svg?v=4" alt="" width={1040} height={820} loading="lazy" decoding="async" />
+            <Magnet padding={120} magnetStrength={5} maxOffset={14} className="contact-emblem-magnet" style={{ display: 'block' }}>
+              <img src="/images/triple-labs-logo.svg?v=4" alt="" width={1040} height={820} loading="lazy" decoding="async" />
+            </Magnet>
           </span>
           <span className="contact-button-label">Start a brief</span>
         </button>

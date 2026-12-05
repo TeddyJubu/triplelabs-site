@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon, SparkleIcon } from '@phosphor-icons/react'
 import { BlurText } from './BlurText'
+import Magnet from './bits/Magnet'
 import { CursorGrid } from './CursorGrid'
 import { DitherVeil } from './DitherVeil'
 
@@ -51,9 +52,11 @@ export function Hero({ onStartBrief }: { onStartBrief: () => void }) {
           your team spends its day on work that matters. Start with one problem.
         </p>
         <div className="hero-actions">
-          <button className="button button-dark" onClick={onStartBrief}>
-            Tell us what’s slowing you down <ArrowUpRightIcon size={19} />
-          </button>
+          <Magnet padding={70} magnetStrength={7} maxOffset={7}>
+            <button className="button button-dark" onClick={onStartBrief}>
+              Tell us what’s slowing you down <ArrowUpRightIcon size={19} />
+            </button>
+          </Magnet>
         </div>
         <div className="hero-footnote">
           <SparkleIcon className="tiny-cross" size={15} /> Takes two minutes. We reply within one business day.

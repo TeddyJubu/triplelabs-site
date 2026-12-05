@@ -1102,6 +1102,11 @@ a:focus-visible {
   display: block;
   overflow: visible;
 }
+.contact-emblem-magnet,
+.contact-emblem-magnet > span {
+  width: 100%;
+  height: 100%;
+}
 .contact-emblem img {
   object-fit: contain;
   width: 100%;
