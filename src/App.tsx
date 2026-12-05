@@ -2,6 +2,7 @@ import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { BriefModal, type BriefController } from './components/BriefModal'
+import { Noise } from './components/bits/Noise'
 import { FAQ } from './components/FAQ'
 import { FinalCTA } from './components/FinalCTA'
 import { Footer } from './components/Footer'
@@ -81,6 +82,7 @@ export default function App() {
         Skip to content
       </a>
       <Header onStartBrief={startBrief} />
+      <Noise />
       <main id="main">
         <Hero onStartBrief={startBrief} />
         <Ribbon />
