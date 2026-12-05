@@ -13,6 +13,11 @@ export function useRevealOnScroll() {
       })
     })
 
+    if (typeof IntersectionObserver === 'undefined') {
+      targets.forEach((target) => target.classList.add('revealed', 'is-shown'))
+      return
+    }
+
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {

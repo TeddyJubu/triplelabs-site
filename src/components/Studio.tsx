@@ -1,5 +1,5 @@
 import { CubeIcon } from '@phosphor-icons/react'
-import { PRODUCT_STATUS, STUDIO_SUMMARY } from '../content'
+import { PRODUCT_STATUS, STUDIO_PROMISE, STUDIO_SUMMARY } from '../content'
 
 export function Studio() {
   return (
@@ -26,10 +26,7 @@ export function Studio() {
           </h2>
           <p>{STUDIO_SUMMARY}</p>
           <p>{PRODUCT_STATUS}</p>
-          <p>
-            No account managers and no hand-offs. You talk to the people building your project, from the first
-            call to launch day.
-          </p>
+          <p>{STUDIO_PROMISE}</p>
         </div>
       </div>
     </section>

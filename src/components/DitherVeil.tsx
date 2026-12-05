@@ -120,7 +120,10 @@ export function DitherVeil({
     } catch {
       return
     }
-    if (!renderer.isWebgl2) return
+    if (!renderer.isWebgl2) {
+      renderer.gl.getExtension('WEBGL_lose_context')?.loseContext()
+      return
+    }
     const gl = renderer.gl as WebGL2RenderingContext & Renderer['gl']
     const canvas = gl.canvas
     canvas.style.display = 'block'
@@ -251,6 +254,7 @@ export function DitherVeil({
         settings.contrast,
         settings.brightness,
         settings.fit,
+        cell,
         cols,
         rows,
         canvas.width,

@@ -8,6 +8,8 @@ export const STUDIO_SUMMARY =
   'Triple Labs is an independent studio of three: product, design-and-build, and growth. We work with founders, ecommerce brands and agencies on AI, automation and custom software.'
 export const PRODUCT_STATUS =
   'We also build our own products, so we know what it’s like to be on your side of the table.'
+export const STUDIO_PROMISE =
+  'No account managers and no hand-offs. You talk to the people building your project, from the first call to launch day.'
 
 export const SERVICE_NAMES = [
   'AI harness development',
@@ -243,7 +245,7 @@ export const FAQS: Faq[] = [
   ],
   [
     'How do I start a conversation?',
-    'Email hello@triplelabs.dev or fill in the brief on this page. Tell us the task, the tools you use, and the result you want.',
+    `Email ${CONTACT_EMAIL} or fill in the brief on this page. Tell us the task, the tools you use, and the result you want.`,
   ],
   [
     'How much does a project cost?',

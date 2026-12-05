@@ -45,8 +45,8 @@ export function Ribbon() {
         <div className="shell">
           <span>WE BUILD</span>
           <div>
-            AI agents <span>↗</span> Workflow automation <span>↗</span> Internal tools <span>↗</span> Shopify ops{' '}
-            <span>↗</span> Websites
+            AI agents <span aria-hidden="true">↗</span> Workflow automation <span aria-hidden="true">↗</span> Internal tools{' '}
+            <span aria-hidden="true">↗</span> Shopify ops <span aria-hidden="true">↗</span> Websites
           </div>
         </div>
       </section>

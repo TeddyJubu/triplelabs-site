@@ -20,7 +20,11 @@ export function Process() {
           <article key={title} className="process-step reveal">
             <div className="step-top">
               <span>0{index + 1}</span>
-              {index < PROCESS_STEPS.length - 1 ? <ArrowRightIcon size={21} /> : <CheckIcon size={21} />}
+              {index < PROCESS_STEPS.length - 1 ? (
+                <ArrowRightIcon size={21} aria-hidden="true" />
+              ) : (
+                <CheckIcon size={21} aria-hidden="true" />
+              )}
             </div>
             <h3>{title}</h3>
             <p>{text}</p>

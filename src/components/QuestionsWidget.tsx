@@ -2,8 +2,18 @@ import { ChatCircleTextIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { CONTACT_EMAIL, FAQS, MAILTO, QUESTIONS_WIDGET_FAQS } from '../content'
 
-export function QuestionsWidget({ onStartBrief }: { onStartBrief: () => void }) {
+interface QuestionsWidgetProps {
+  onStartBrief: () => void
+  briefOpen: boolean
+}
+
+export function QuestionsWidget({ onStartBrief, briefOpen }: QuestionsWidgetProps) {
   const [open, setOpen] = useState(false)
+  const [shownWithBrief, setShownWithBrief] = useState(briefOpen)
+  if (shownWithBrief !== briefOpen) {
+    setShownWithBrief(briefOpen)
+    if (briefOpen) setOpen(false)
+  }
   const dialogRef = useRef<HTMLDialogElement>(null)
   const launcherRef = useRef<HTMLButtonElement>(null)
 

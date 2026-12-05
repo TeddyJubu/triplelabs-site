@@ -2,9 +2,9 @@
 .listShell { position: relative; display: inline-flex; max-width: 100%; min-width: 0; align-items: center; isolation: isolate; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-muted); }
 .viewport { min-width: 0; overflow-x: auto; border-radius: inherit; scrollbar-width: none; }
 .viewport::-webkit-scrollbar { display: none; }
-.listShell[data-left="true"] .viewport { mask-image: linear-gradient(to right, transparent, black 35px, black); }
-.listShell[data-right="true"] .viewport { mask-image: linear-gradient(to right, black, black calc(100% - 35px), transparent); }
-.listShell[data-left="true"][data-right="true"] .viewport { mask-image: linear-gradient(to right, transparent, black 35px, black calc(100% - 35px), transparent); }
+.listShell[data-left="true"] .viewport { -webkit-mask-image: linear-gradient(to right, transparent, black 35px, black); mask-image: linear-gradient(to right, transparent, black 35px, black); }
+.listShell[data-right="true"] .viewport { -webkit-mask-image: linear-gradient(to right, black, black calc(100% - 35px), transparent); mask-image: linear-gradient(to right, black, black calc(100% - 35px), transparent); }
+.listShell[data-left="true"][data-right="true"] .viewport { -webkit-mask-image: linear-gradient(to right, transparent, black 35px, black calc(100% - 35px), transparent); mask-image: linear-gradient(to right, transparent, black 35px, black calc(100% - 35px), transparent); }
 /* The list owns the stacking context so the gliding highlight passes under every label, not over earlier ones. */
 .list { isolation: isolate; display: inline-flex; width: max-content; align-items: center; gap: var(--space-1); padding: var(--space-1); }
 .scrollButton { position: absolute; z-index: 2; top: 0; bottom: 0; display: grid; width: 33px; place-items: center; border: 0; background: var(--surface-muted); color: var(--foreground); }

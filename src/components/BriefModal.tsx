@@ -33,6 +33,15 @@ const EMPTY_FIELDS: BriefFields = {
   website: '',
 }
 
+function newRequestId() {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
 interface BriefModalProps {
   open: boolean
   onClose: () => void
@@ -88,7 +97,7 @@ export function BriefModal({ open, onClose, controller }: BriefModalProps) {
 
   function showReview(next: BriefFields) {
     setFields(next)
-    setRequestId(crypto.randomUUID())
+    setRequestId(newRequestId())
     setError('')
     setFieldErrors({})
     setSendStatus('ready')
@@ -138,12 +147,11 @@ export function BriefModal({ open, onClose, controller }: BriefModalProps) {
     try {
       sendFormRef.current?.submit()
     } catch {
+      sendingRef.current = false
       setSendStatus('error')
       setError(
         'The sending page could not be opened. Your enquiry has not been sent. Please try again or use the contact link below.',
       )
-    } finally {
-      sendingRef.current = false
     }
   }
 

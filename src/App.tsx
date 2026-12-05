@@ -93,7 +93,7 @@ export default function App() {
         <FinalCTA onStartBrief={startBrief} />
       </main>
       <Footer />
-      <QuestionsWidget onStartBrief={startBrief} />
+      <QuestionsWidget onStartBrief={startBrief} briefOpen={briefOpen} />
       <BriefModal
         key={briefSession}
         open={briefOpen}

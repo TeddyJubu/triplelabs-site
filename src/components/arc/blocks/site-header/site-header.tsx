@@ -344,7 +344,7 @@ export const SiteHeader = forwardRef<HTMLElement, SiteHeaderProps>(function Site
     unique[next]?.focus();
   }
 
-  // Growing carries a little life; shrinking settles without overshoot.
+  // Both directions settle without overshoot; `grow` records which way the height last moved.
   const onHeight = useCallback((height: number) => setPanel(previous => previous.height === height ? previous : { height, grow: previous.height === null || height > previous.height }), []);
 
   const actionNode = (action: SiteHeaderAction, kind: "secondary" | "primary", extra = "", inSheet = false) => {
@@ -422,7 +422,7 @@ export const SiteHeader = forwardRef<HTMLElement, SiteHeaderProps>(function Site
         <div className={styles.actions}>
           {secondaryAction && actionNode(secondaryAction, "secondary", styles.wideOnly)}
           {primaryAction && actionNode(primaryAction, "primary")}
-          <button ref={menuButtonRef} type="button" className={[styles.menuButton, menuButtonClassName].filter(Boolean).join(" ")} aria-expanded={menuOpen} aria-controls={`${id}-sheet`} aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => { if (menuOpen) closeMenu(); else setMenuOpen(true); }}>
+          <button ref={menuButtonRef} type="button" className={[styles.menuButton, menuButtonClassName].filter(Boolean).join(" ")} aria-expanded={menuOpen} aria-controls={menuOpen ? `${id}-sheet` : undefined} aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => { if (menuOpen) closeMenu(); else setMenuOpen(true); }}>
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span key={menuOpen ? "close" : "open"} className={styles.menuIcon} initial={reduced ? { opacity: 0 } : { opacity: 0, rotate: menuOpen ? -45 : 45, scale: .8 }} animate={{ opacity: 1, rotate: 0, scale: 1 }} exit={reduced ? { opacity: 0 } : { opacity: 0, rotate: menuOpen ? 45 : -45, scale: .8 }} transition={reduced ? { duration: 0 } : { ...motionTokens.spring.snappy, opacity: { duration: motionTokens.duration.instant } }}>
                 {menuOpen ? closeIcon ?? <X size={20} strokeWidth={1.75} aria-hidden="true" /> : menuIcon ?? <Menu size={20} strokeWidth={1.75} aria-hidden="true" />}

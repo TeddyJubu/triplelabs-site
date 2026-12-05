@@ -28,3 +28,5 @@ npm run lint       # oxlint
 ## Project brief form
 
 The brief modal validates on the client, shows a review step, then posts the enquiry to [FormSubmit](https://formsubmit.co/) at `hello@triplelabs.dev`. FormSubmit shows its own verification page and redirects back to `/?enquiry=submitted`. The review step also offers copying the brief and opening it as an email.
+
+FormSubmit needs a one-time activation: the first submission sends a confirmation email to `hello@triplelabs.dev`, and enquiries are not delivered until someone clicks its activation link.

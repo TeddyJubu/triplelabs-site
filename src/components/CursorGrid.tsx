@@ -178,7 +178,7 @@ export function CursorGrid({
       for (let p = pulses.length - 1; p >= 0; p--) {
         const pulse = pulses[p]
         const ring = ((time - pulse.t0) / 1000) * s.pulseSpeed
-        if (ring > Math.hypot(width, height)) {
+        if (s.pulseSpeed <= 0 || ring > Math.hypot(width, height)) {
           pulses.splice(p, 1)
           continue
         }
