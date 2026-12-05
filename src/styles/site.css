@@ -2849,6 +2849,23 @@ body:before {
     flex-basis: calc(33.3333% - 13.3333px);
   }
 }
+.team-card-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    farthest-corner circle at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+    rgb(255 253 246 / calc(var(--tilt-glare, 0) * 1)) 0%,
+    rgb(255 253 246 / calc(var(--tilt-glare, 0) * 0.55)) 22%,
+    rgb(255 253 246 / 0) 58%
+  );
+}
+.team-card[data-tilting] {
+  transition: box-shadow 0.4s;
+  will-change: transform;
+}
 @media (hover: hover) {
   .team-card:hover {
     transform: translateY(-7px);
