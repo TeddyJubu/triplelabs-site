@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { SERVICE_BANDS } from '../content'
 import { BlurText } from './BlurText'
 import { Picker } from './Picker'
+import { useScrollStack } from './bits/useScrollStack'
 import { SplitText } from './bits/SplitText'
 
 function useStickyStack() {
@@ -25,6 +26,8 @@ function useStickyStack() {
       window.removeEventListener('resize', update)
     }
   }, [])
+
+  useScrollStack(ref)
 
   return ref
 }
