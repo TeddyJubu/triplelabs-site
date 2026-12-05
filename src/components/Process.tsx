@@ -1,5 +1,6 @@
 import { ArrowRightIcon, CheckIcon } from '@phosphor-icons/react'
 import { PROCESS_STEPS } from '../content'
+import { SplitText } from './bits/SplitText'
 
 export function Process() {
   return (
@@ -7,11 +8,11 @@ export function Process() {
       <div className="section-heading reveal">
         <span className="eyebrow">02 / HOW WE WORK</span>
         <div>
-          <h2>
+          <SplitText>
             From “what if”
             <br />
             to <span className="serif">“it works.”</span>
-          </h2>
+          </SplitText>
           <p>One useful version first. Scope, milestones and cost agreed before we build.</p>
         </div>
       </div>

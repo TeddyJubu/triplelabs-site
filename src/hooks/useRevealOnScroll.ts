@@ -6,11 +6,24 @@ export function useRevealOnScroll() {
     targets.forEach((target) => {
       if (target.hasAttribute('data-reveal-whole')) return
       target.classList.add('t-stagger')
-      Array.from(target.children).forEach((child, index) => {
-        if (child.hasAttribute('data-blur-text')) return
-        child.classList.add('t-stagger-line')
-        ;(child as HTMLElement).style.setProperty('--motion-order', String(Math.min(index, 4)))
-      })
+      let order = 0
+      const stagger = (parent: Element) =>
+        Array.from(parent.children).forEach((child) => {
+          if (child.hasAttribute('data-blur-text') || child.hasAttribute('data-split-text')) {
+            order++
+            return
+          }
+          if (child.querySelector(':scope > [data-split-text]')) {
+            Array.from(child.children).forEach((nested) => {
+              if (getComputedStyle(nested).display === 'inline') (nested as HTMLElement).style.display = 'inline-block'
+            })
+            stagger(child)
+            return
+          }
+          child.classList.add('t-stagger-line')
+          ;(child as HTMLElement).style.setProperty('--motion-order', String(Math.min(order++, 4)))
+        })
+      stagger(target)
     })
 
     if (typeof IntersectionObserver === 'undefined') {

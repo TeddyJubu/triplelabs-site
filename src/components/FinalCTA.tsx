@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL, MAILTO } from '../content'
+import { SplitText } from './bits/SplitText'
 
 export function FinalCTA({ onStartBrief }: { onStartBrief: () => void }) {
   return (
@@ -6,11 +7,11 @@ export function FinalCTA({ onStartBrief }: { onStartBrief: () => void }) {
       <div className="shell contact-inner reveal">
         <div>
           <span className="eyebrow">ONE PROBLEM IS ENOUGH</span>
-          <h2>
+          <SplitText>
             What’s slowing you down?
             <br />
             <span className="serif">Let’s work on it.</span>
-          </h2>
+          </SplitText>
           <p className="contact-note">
             Tell us the task, the tools and the result you want. We’ll reply within one business day. Or email{' '}
             <a href={MAILTO}>{CONTACT_EMAIL}</a>.

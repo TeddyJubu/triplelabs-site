@@ -1,4 +1,5 @@
 import { TEAM } from '../content'
+import { SplitText } from './bits/SplitText'
 
 export function People() {
   return (
@@ -12,9 +13,9 @@ export function People() {
             Every project.
           </p>
         </div>
-        <h2 id="team-title" className="team-title">
+        <SplitText id="team-title" className="team-title">
           People
-        </h2>
+        </SplitText>
         <div className="team-grid">
           {TEAM.map((member, index) => (
             <article key={member.name} className="team-card team-card--initials">

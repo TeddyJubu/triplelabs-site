@@ -1,5 +1,6 @@
 import { CubeIcon } from '@phosphor-icons/react'
 import { PRODUCT_STATUS, STUDIO_PROMISE, STUDIO_SUMMARY } from '../content'
+import { SplitText } from './bits/SplitText'
 
 export function Studio() {
   return (
@@ -19,11 +20,11 @@ export function Studio() {
         </div>
         <div className="studio-copy reveal">
           <span className="eyebrow">03 / THE STUDIO</span>
-          <h2>
+          <SplitText>
             Small by design.
             <br />
             <span className="serif">Invested by nature.</span>
-          </h2>
+          </SplitText>
           <p>{STUDIO_SUMMARY}</p>
           <p>{PRODUCT_STATUS}</p>
           <p>{STUDIO_PROMISE}</p>
