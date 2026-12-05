@@ -31,6 +31,18 @@ const ACCEPTED_FIELDS: BriefField[] = ['name', 'email', 'service', 'description'
 const EMAIL_PATTERN =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/
 
+// Converts an internationalized domain to its ASCII (IDNA) form, so sales@bücher.de checks and sends as sales@xn--bcher-kva.de.
+function asciiEmail(email: string) {
+  const at = email.lastIndexOf('@')
+  const domain = email.slice(at + 1)
+  if (at < 1 || !/[^\x00-\x7f]/.test(domain) || /[\s/?#\\:@[\]%]/.test(domain)) return email
+  try {
+    return `${email.slice(0, at)}@${new URL(`http://${domain}`).hostname}`
+  } catch {
+    return email
+  }
+}
+
 export function validateBrief(input: unknown): Brief {
   if (!input || typeof input !== 'object' || Array.isArray(input))
     throw new Error(
@@ -57,6 +69,7 @@ export function validateBrief(input: unknown): Brief {
 
   if (brief.name.length > 100 || /[\r\n\x00-\x1f]/.test(brief.name))
     throw new BriefInputError('name', 'Use a name of at most 100 characters, without line breaks.')
+  brief.email = asciiEmail(brief.email)
   if (brief.email.length > 254 || !EMAIL_PATTERN.test(brief.email))
     throw new BriefInputError('email', 'Enter a valid email address of at most 254 characters.')
   if (!BRIEF_SERVICES.includes(brief.service))
