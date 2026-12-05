@@ -86,6 +86,10 @@ export function SplitText({
         paused: true,
         onComplete: finish,
       })
+      if (typeof IntersectionObserver === 'undefined') {
+        tween.progress(1)
+        return
+      }
       observer = new IntersectionObserver(
         (entries) => {
           if (!entries.some((entry) => entry.isIntersecting)) return
