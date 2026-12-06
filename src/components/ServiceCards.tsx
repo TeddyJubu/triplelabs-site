@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react'
 import { SERVICE_BANDS } from '../content'
 import { BlurText } from './BlurText'
 import { Picker } from './Picker'
+import { useScrollStack } from './bits/useScrollStack'
+import { SplitText } from './bits/SplitText'
 
 function useStickyStack() {
   const ref = useRef<HTMLDivElement>(null)
@@ -24,6 +26,8 @@ function useStickyStack() {
       window.removeEventListener('resize', update)
     }
   }, [])
+
+  useScrollStack(ref)
 
   return ref
 }
@@ -51,7 +55,7 @@ export function ServiceCards({ onStartBrief }: { onStartBrief: () => void }) {
       </header>
       <section aria-labelledby="services-explained-title">
         <div className="services-section-heading">
-          <h2 id="services-explained-title">What we build</h2>
+          <SplitText id="services-explained-title">What we build</SplitText>
           <p>Seven things we do often. Every project is scoped with you before we write a line of code.</p>
         </div>
         <div className="service-bands" ref={bandsRef}>
@@ -85,11 +89,11 @@ export function ServiceCards({ onStartBrief }: { onStartBrief: () => void }) {
         </div>
       </section>
       <section className="services-start" aria-labelledby="getting-started-title">
-        <h2 id="getting-started-title">Pick one thing that takes too long.</h2>
+        <SplitText id="getting-started-title">Pick one thing that takes too long.</SplitText>
         <Picker onStart={onStartBrief} />
         <div className="services-next">
           <div>
-            <h2>What should we take off your plate?</h2>
+            <SplitText>What should we take off your plate?</SplitText>
             <p>A few sentences is enough. No need to pick a service.</p>
           </div>
           <button className="button button-dark" onClick={onStartBrief}>

@@ -1,0 +1,13 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-split-text]:not([data-split-state]) {
+    visibility: hidden;
+  }
+}
+
+[data-split-text] .split-line-mask {
+  overflow-clip-margin: 0.2em;
+}
+
+[data-split-text] .split-line {
+  will-change: transform;
+}

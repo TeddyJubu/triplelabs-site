@@ -210,6 +210,16 @@
   --card-tilt: 0.4deg;
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .service-band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: #141a16;
+    opacity: var(--stack-dim, 0);
+  }
   .service-band {
     position: sticky;
     top: var(--card-sticky-top, 110px);

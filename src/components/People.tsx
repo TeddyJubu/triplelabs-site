@@ -1,6 +1,12 @@
 import { TEAM } from '../content'
+import { useRef } from 'react'
+import { SplitText } from './bits/SplitText'
+import { useTiltedCards } from './bits/useTiltedCards'
 
 export function People() {
+  const gridRef = useRef<HTMLDivElement>(null)
+  useTiltedCards(gridRef, '.team-card')
+
   return (
     <section id="team" className="team-section" aria-labelledby="team-title">
       <div className="shell team-shell">
@@ -12,10 +18,10 @@ export function People() {
             Every project.
           </p>
         </div>
-        <h2 id="team-title" className="team-title">
+        <SplitText id="team-title" className="team-title">
           People
-        </h2>
-        <div className="team-grid">
+        </SplitText>
+        <div className="team-grid" ref={gridRef}>
           {TEAM.map((member, index) => (
             <article key={member.name} className="team-card team-card--initials">
               {member.portrait ? (
@@ -37,6 +43,7 @@ export function People() {
                   {member.initial}
                 </div>
               )}
+              <span className="team-card-glare" aria-hidden="true" />
               <div className="team-card-top">
                 <span className="team-card-index">0{index + 1}</span>
               </div>

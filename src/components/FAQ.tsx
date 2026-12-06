@@ -1,5 +1,6 @@
 import { FAQS } from '../content'
 import { Accordion } from './arc/accordion/accordion'
+import { SplitText } from './bits/SplitText'
 
 const ITEMS = FAQS.map(([title, answer]) => ({ title, content: <p>{answer}</p> }))
 
@@ -8,11 +9,11 @@ export function FAQ() {
     <section id="faq" className="section shell faq-section">
       <div className="reveal">
         <span className="eyebrow">05 / A FEW GOOD QUESTIONS</span>
-        <h2>
+        <SplitText>
           Before we
           <br />
           <span className="serif">begin.</span>
-        </h2>
+        </SplitText>
         <p>Straight answers.</p>
       </div>
       <Accordion
