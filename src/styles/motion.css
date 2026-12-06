@@ -1,0 +1,69 @@
+:root {
+  --stagger-dur: 0.5s;
+  --stagger-distance: 12px;
+  --stagger-stagger: 40ms;
+  --stagger-blur: 3px;
+  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.t-stagger-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(var(--stagger-distance));
+  filter: blur(var(--stagger-blur));
+  transition:
+    opacity var(--stagger-dur) var(--stagger-ease),
+    transform var(--stagger-dur) var(--stagger-ease),
+    filter var(--stagger-dur) var(--stagger-ease);
+  will-change: transform, opacity, filter;
+}
+.t-stagger-line--2 {
+  transition-delay: var(--stagger-stagger);
+}
+.t-stagger.is-shown .t-stagger-line {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-stagger-line {
+    transition: none !important;
+  }
+}
+.reveal.t-stagger {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.t-stagger-line {
+  transition-delay: calc(var(--stagger-stagger) * var(--motion-order, 0));
+}
+.t-stagger.is-shown .t-stagger-line {
+  will-change: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .t-stagger.is-shown .team-card:hover {
+    transform: translateY(-7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-stagger-line {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition-delay: 0s;
+  }
+  .t-stagger.is-shown .team-card:hover {
+    transform: none;
+  }
+}
+.hero-actions.t-stagger-line,
+.hero-footnote.t-stagger-line,
+.service-name.t-stagger-line,
+.step-top.t-stagger-line,
+.studio-signoff.t-stagger-line {
+  display: flex;
+}
+.service-arrow.t-stagger-line,
+.contact-button.t-stagger-line {
+  display: inline-flex;
+}

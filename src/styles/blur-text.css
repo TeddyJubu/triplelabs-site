@@ -1,0 +1,13 @@
+.blur-text-segment {
+  display: inline-block;
+}
+.blur-text-accent {
+  color: var(--orange);
+}
+@media (prefers-reduced-motion: reduce) {
+  .blur-text-segment {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
