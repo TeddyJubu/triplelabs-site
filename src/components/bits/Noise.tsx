@@ -1,7 +1,7 @@
 // Adapted from React Bits Noise (https://reactbits.dev/animations/noise), MIT + Commons Clause, see /public/licenses/react-bits.md.
 // Trimmed to the static grain: the same seeded tile, painted once and repeated, with no animation loop,
-// dust or scratches. A fixed, pointer-transparent layer that is never repainted; the browser still composites
-// its soft-light blend while the page scrolls.
+// dust or scratches. A pointer-transparent layer that spans the whole document, so the grain scrolls with the
+// content like printed paper, and is never repainted.
 import { useEffect, useRef } from 'react'
 import './Noise.css'
 
