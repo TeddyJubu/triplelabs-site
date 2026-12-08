@@ -38,7 +38,7 @@ const paintTile = (contrast: number) => {
   return canvas
 }
 
-export function Noise({ opacity = 0.26, contrast = 0.6 }: { opacity?: number; contrast?: number }) {
+export function Noise({ opacity = 0.2, contrast = 0.6 }: { opacity?: number; contrast?: number }) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
