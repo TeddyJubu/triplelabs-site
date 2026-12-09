@@ -9,7 +9,7 @@ export function useRevealOnScroll() {
       let order = 0
       const stagger = (parent: Element) =>
         Array.from(parent.children).forEach((child) => {
-          if (child.hasAttribute('data-blur-text') || child.hasAttribute('data-split-text')) {
+          if (child.hasAttribute('data-blur-text') || child.hasAttribute('data-split-text') || child.hasAttribute('data-scroll-reveal')) {
             order++
             return
           }

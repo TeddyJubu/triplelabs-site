@@ -3,6 +3,7 @@ import { BlurText } from './BlurText'
 import Magnet from './bits/Magnet'
 import { CursorGrid } from './CursorGrid'
 import { DitherVeil } from './DitherVeil'
+import { ScrollRevealWords } from './ScrollRevealWords'
 
 function HeroArtwork() {
   return (
@@ -48,10 +49,7 @@ export function Hero({ onStartBrief }: { onStartBrief: () => void }) {
         />
         <HeroArtwork />
         <div className="hero-lower" data-stagger-children>
-          <p>
-            We connect your tools, automate the repetitive work, and build the software you’ve been missing, so
-            your team spends its day on work that matters. Start with one problem.
-          </p>
+          <ScrollRevealWords text="We connect your tools, automate the repetitive work, and build the software you’ve been missing, so your team spends its day on work that matters. Start with one problem." />
           <div className="hero-actions">
             <Magnet padding={70} magnetStrength={7} maxOffset={7}>
               <button className="button button-dark" onClick={onStartBrief}>
