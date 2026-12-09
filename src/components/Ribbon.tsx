@@ -1,3 +1,4 @@
+import { Button } from '@ui-sdk/react/button'
 import { useState } from 'react'
 import { TextLoop } from './TextLoop'
 
@@ -11,15 +12,14 @@ export function Ribbon() {
           <p>
             Small team. Real systems. <span>Shipped.</span>
           </p>
-          <button
+          <Button
             className="loop-toggle"
-            type="button"
             aria-label={paused ? 'Play text animation' : 'Pause text animation'}
             onClick={() => setPaused(!paused)}
           >
             <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>
             {paused ? 'Play' : 'Pause'}
-          </button>
+          </Button>
         </div>
         <TextLoop
           text="Human thinking. Working systems."
