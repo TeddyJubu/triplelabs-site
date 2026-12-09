@@ -240,6 +240,13 @@
   opacity: 0.7;
 }
 
+@media (max-width: 767px) {
+  .contact-button::before,
+  .contact-button::after {
+    inset: -14px -12px -10px;
+  }
+}
+
 @media (hover: hover) {
   .contact-button:hover::before {
     box-shadow:
