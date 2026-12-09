@@ -23,7 +23,7 @@ export function QuestionsWidget({ onStartBrief, briefOpen }: QuestionsWidgetProp
         <EyeTracker decorative shape="Ball" size={22} eyeScale={1.7} follow={40} within="#root" idle={touch} />
         <span>Questions?</span>
       </DialogTrigger>
-      <DialogContent className="ask-dialog">
+      <DialogContent className="ask-dialog" keepMounted>
         <div className="ask-shell">
           <header className="ask-header">
             <DialogTitle>Questions for Triple Labs</DialogTitle>
