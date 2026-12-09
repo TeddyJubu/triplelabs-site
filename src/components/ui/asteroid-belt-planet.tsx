@@ -1709,6 +1709,8 @@ export default function AsteroidBeltPlanet({
     }
     const onDown = (e: PointerEvent) => {
       if (!interactive || still || e.button > 0) return
+      // Local patch (triplelabs): touch keeps scrolling and zooming; only mouse and pen drag rocks.
+      if (e.pointerType === "touch") return
       const el = e.target as Element | null
       if (el && el.closest && el.closest(INTERACTIVE)) return
       // No text selection or native image drag while throwing things.

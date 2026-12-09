@@ -61,12 +61,7 @@ export function StudioPlanet() {
       { rootMargin: '900px 0px' },
     )
     observer.observe(el)
-    const ignoreTouch = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') event.stopPropagation()
-    }
-    el.addEventListener('pointerdown', ignoreTouch, { capture: true })
     return () => {
-      el.removeEventListener('pointerdown', ignoreTouch, { capture: true })
       observer.disconnect()
       if (idle) window.cancelIdleCallback(idle)
     }
