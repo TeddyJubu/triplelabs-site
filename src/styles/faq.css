@@ -6,7 +6,9 @@
   --acc05-open: var(--ink);
   --acc05-quiet: #55584f;
   --acc05-indent: clamp(2.75rem, 1.6rem + 3.2vw, 5.5rem);
-  --acc05-size: clamp(1.75rem, 1.193rem + 2.286vw, 3.25rem);
+  --acc05-size: clamp(1.5625rem, 1.075rem + 2vw, 2.875rem);
+  --acc05-leading: 1.04;
+  --acc05-gap: clamp(5px, 0.2rem + 0.6vw, 9px);
 }
 .faq-section .section-heading {
   margin-bottom: clamp(36px, 2rem + 2vw, 64px);
@@ -21,20 +23,21 @@
   margin: 0;
 }
 .acc05-trigger {
-  --acc05-baseline: 0.906em;
-  --acc05-cut: 0.076em;
+  --acc05-baseline: calc(var(--acc05-leading) * 0.5em + (1.006em - 0.274em) / 2);
+  --acc05-cut: calc(0.702em * 0.12);
   --acc05-peek: calc(var(--acc05-baseline) - var(--acc05-cut));
   display: grid;
   grid-template-columns: var(--acc05-indent) minmax(0, 1fr);
   align-items: start;
   width: 100%;
-  padding: max(0.2em, 12px) 0 0;
+  padding: calc(max(0.2em, 12px) + var(--acc05-gap)) 0 0;
   font-family: var(--font-display);
   font-size: var(--acc05-size);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: var(--acc05-leading);
+  letter-spacing: 0.02em;
   text-align: left;
+  text-transform: uppercase;
   text-decoration: none;
   color: var(--acc05-closed);
   transition:
@@ -43,12 +46,12 @@
 }
 @media (hover: hover) {
   .acc05-trigger:hover {
-    --acc05-peek: calc(var(--acc05-baseline) - var(--acc05-cut) + 0.05em);
+    --acc05-peek: calc(var(--acc05-baseline) - 0.702em * 0.05);
     color: var(--acc05-hover);
   }
 }
 .acc05-trigger:focus-visible {
-  --acc05-peek: calc(var(--acc05-baseline) - var(--acc05-cut) + 0.05em);
+  --acc05-peek: calc(var(--acc05-baseline) - 0.702em * 0.05);
   color: var(--acc05-hover);
   outline: 2px solid var(--orange);
   outline-offset: 2px;
@@ -59,7 +62,7 @@
   color: var(--acc05-open);
 }
 .acc05-number {
-  padding-top: calc(var(--acc05-size) * 0.24);
+  padding-top: calc(var(--acc05-size) * 0.18);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 400;
@@ -76,7 +79,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: var(--acc05-peek) 0fr;
-  max-width: 24em;
   overflow: hidden;
   mask-image: linear-gradient(to right, #000 calc(100% - 1.25em), transparent);
   transition: grid-template-rows var(--acc05-duration) var(--acc05-ease);
