@@ -197,7 +197,8 @@
   }
 }
 
-/* The final CTA is an emblem with no padding, so its glass tile sits behind it on pseudo-elements and leaves the button's box untouched. */
+/* The final CTA is an emblem with no padding, so its glass tile sits behind it on pseudo-elements and leaves the button's box untouched.
+   The tile takes pointer events, so a click anywhere inside the glass opens the brief. */
 .contact-button {
   isolation: isolate;
 }
@@ -216,6 +217,7 @@
 
 .contact-button::before {
   z-index: -1;
+  pointer-events: auto;
   background-color: rgb(253 252 247 / 0.3);
   background-image: var(--glass-sheen), var(--glass-depth);
   -webkit-backdrop-filter: blur(var(--glass-frost)) saturate(var(--glass-saturate));
