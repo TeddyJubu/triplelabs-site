@@ -23,7 +23,9 @@ export function Accordion05({ items, defaultValue, className }: Accordion05Props
               <span className="acc05-number" aria-hidden="true">
                 {item.id}
               </span>
-              <span className="acc05-title">{item.title}</span>
+              <span className="acc05-title">
+                <span className="acc05-title-text">{item.title}</span>
+              </span>
             </AccordionTrigger>
             <AccordionContent className="acc05-answer">
               <p>{item.content}</p>
