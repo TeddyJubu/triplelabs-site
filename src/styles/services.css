@@ -239,10 +239,11 @@
   margin-bottom: 36px;
 }
 .service-band-heading h3 {
-  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 400;
 }
 .service-band-heading > span {
   padding-top: 8px;
@@ -302,7 +303,7 @@
     gap: 24px;
   }
   .service-band-heading h3 {
-    font-size: clamp(2.2rem, 8.5vw, 3.5rem);
+    font-size: clamp(1.75rem, 7.4vw, 2.5rem);
   }
 }
 .service-band-icon {
