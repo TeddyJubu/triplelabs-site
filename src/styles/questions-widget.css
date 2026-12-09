@@ -34,6 +34,7 @@
 }
 .ask-dialog {
   position: fixed;
+  overflow: auto;
   inset: auto 24px 24px auto;
   margin: 0;
   padding: 0;
@@ -49,7 +50,12 @@
 .ask-dialog::backdrop {
   background: #19251d18;
 }
-.ask-dialog[open] {
+/* The widget closes at once, as it did as a native dialog. ui-sdk keeps a closing popup mounted until animations inside it
+   finish, so a hover transition on one of its buttons would otherwise hold it on screen. */
+.ask-dialog[data-ending-style] {
+  display: none;
+}
+.ask-dialog[data-open] {
   animation: ask-enter 0.2s ease both;
 }
 .ask-shell {
@@ -273,7 +279,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ask-dialog[open],
+  .ask-dialog[data-open],
   .ask-thinking span {
     animation: none;
   }

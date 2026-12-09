@@ -7,9 +7,11 @@ import {
   ShieldCheckIcon,
   type Icon,
 } from '@phosphor-icons/react'
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
+import { animate, motion, useReducedMotion } from 'motion/react'
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './arc/tabs/tabs'
+import { motionTokens } from './arc/motion-tokens'
 
 interface PickerStep {
   title: string
@@ -65,16 +67,44 @@ function subscribeStacked(onChange: () => void) {
 export function Picker({ onStart }: { onStart: () => void }) {
   const [active, setActive] = useState(0)
   const rootRef = useRef<HTMLDivElement>(null)
+  const detailRef = useRef<HTMLDivElement>(null)
+  const detailHeight = useRef<number | null>(null)
+  const reduced = useReducedMotion()
   const stacked = useSyncExternalStore(
     subscribeStacked,
     () => window.matchMedia(STACKED_QUERY).matches,
     () => false,
   )
 
+  // The incoming panel starts at the outgoing panel's height and settles at its own, so content below glides instead of jumping.
+  useLayoutEffect(() => {
+    const node = detailRef.current
+    if (!node) return
+    const from = detailHeight.current
+    const to = node.offsetHeight
+    detailHeight.current = to
+    const observer = new ResizeObserver(() => {
+      if (!node.style.height) detailHeight.current = node.offsetHeight
+    })
+    observer.observe(node)
+    if (from === null || reduced || Math.abs(from - to) <= 1) return () => observer.disconnect()
+    const controls = animate(node, { height: [from, to] }, {
+      ...motionTokens.spring.smooth,
+      onComplete: () => {
+        node.style.height = ''
+      },
+    })
+    return () => {
+      observer.disconnect()
+      controls.stop()
+      node.style.height = ''
+    }
+  }, [active, reduced])
+
   function showStep(index: number) {
     flushSync(() => setActive(index))
     rootRef.current
-      ?.querySelector<HTMLElement>('[role="tabpanel"]:not([inert])')
+      ?.querySelector<HTMLElement>('[role="tabpanel"][data-selected]')
       ?.focus({ preventScroll: true })
   }
 
@@ -82,32 +112,39 @@ export function Picker({ onStart }: { onStart: () => void }) {
     <div className="getting-started" ref={rootRef}>
       <p className="journey-intro">Three steps. No jargon.</p>
       <Tabs
+        className="journey-tabs"
         value={String(active)}
-        onValueChange={(value) => setActive(Number(value))}
+        onValueChange={(value) => {
+          if (value !== null) setActive(Number(value))
+        }}
         orientation={stacked ? 'vertical' : 'horizontal'}
       >
-        <TabsList bare className="journey-steps" aria-label="Explore how we get started">
+        <TabsList className="journey-steps" aria-label="Explore how we get started">
           {STEPS.map((item, index) => (
-            <TabsTrigger
-              bare
-              key={item.title}
-              value={String(index)}
-              className="journey-step"
-              selectionClassName="journey-step-selection"
-              labelClassName="journey-step-label"
-            >
-              <span className="journey-number">0{index + 1}</span>
-              <span className="journey-step-copy">
-                <strong>{item.title}</strong>
-                <span>{item.hint}</span>
+            <TabsTab key={item.title} value={String(index)} className="journey-step">
+              {active === index && (
+                <motion.span
+                  className="journey-step-selection"
+                  layoutId="journey-step-selection"
+                  layoutDependency={active}
+                  transition={reduced ? { duration: 0 } : motionTokens.spring.morph}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="journey-step-label">
+                <span className="journey-number">0{index + 1}</span>
+                <span className="journey-step-copy">
+                  <strong>{item.title}</strong>
+                  <span>{item.hint}</span>
+                </span>
+                <item.icon size={26} aria-hidden="true" />
               </span>
-              <item.icon size={26} aria-hidden="true" />
-            </TabsTrigger>
+            </TabsTab>
           ))}
         </TabsList>
-        <div className="journey-detail">
+        <div className="journey-detail" ref={detailRef}>
           {STEPS.map((step, index) => (
-            <TabsContent bare key={step.title} value={String(index)} className="journey-panel">
+            <TabsPanel key={step.title} value={String(index)} className="journey-panel" tabIndex={-1}>
               <div className="journey-explanation">
                 <span className="journey-eyebrow">STEP {index + 1} OF 3</span>
                 <h3>{step.title}</h3>
@@ -136,7 +173,7 @@ export function Picker({ onStart }: { onStart: () => void }) {
                   ))}
                 </ul>
               </div>
-            </TabsContent>
+            </TabsPanel>
           ))}
         </div>
       </Tabs>

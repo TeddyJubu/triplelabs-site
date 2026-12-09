@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { announce, prepareAnnouncements } from "@ui-sdk/core";
+import { Button } from "@ui-sdk/react/button";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { motionTokens } from "../lib/motion-tokens";
 import { useCopyFeedback, type CopyFeedbackState } from "../lib/use-copy-feedback";
@@ -71,12 +73,16 @@ export function CopyButton({ value, label = "Copy", className, iconOnly = false,
   const { state, copy } = useCopyFeedback(1800);
   const reduced = useReducedMotion() ?? false;
   const [pulse, setPulse] = useState(0);
+  // Some screen readers only follow a live region that exists before its text changes.
+  useEffect(() => prepareAnnouncements(document), []);
   const text = state === "copied" ? "Copied" : state === "error" ? "Failed" : label;
   async function handleCopy() {
     if (await copy(value)) {
       setPulse(count => count + 1);
+      announce(`${label}: Copied`);
       onCopied?.();
     } else {
+      announce(`${label}: Could not copy`);
       onError?.();
     }
   }
@@ -90,15 +96,16 @@ export function CopyButton({ value, label = "Copy", className, iconOnly = false,
       transition: { duration: motionTokens.duration.standard, ease, delay: .04 },
     };
 
-  return <><motion.button
-    type="button"
+  // ui-sdk's Button keeps the press pending while the clipboard write runs, so a double press copies once, and the result
+  // is announced through ui-sdk's shared polite live region.
+  return <Button
     className={[styles.button, iconOnly && styles.iconOnly, variant === "plain" && styles.plain, className].filter(Boolean).join(" ")}
-    onClick={() => void handleCopy()}
+    onClick={handleCopy}
     aria-label={label}
     data-copy-state={state}
     disabled={disabled}
-    whileTap={disabled || reduced ? undefined : { scale: .97 }}
-    transition={motionTokens.spring.snappy}
+    pendingAnnouncement=""
+    render={props => <motion.button {...(props as object)} whileTap={disabled || reduced ? undefined : { scale: .97 }} transition={motionTokens.spring.snappy} />}
   >
     <CopyGlyph state={state} pulse={pulse} reduced={reduced} icon={icon} size={size} />
     {/* The label keeps the width of its longest word, so the button never resizes and nothing around it moves. */}
@@ -108,5 +115,5 @@ export function CopyButton({ value, label = "Copy", className, iconOnly = false,
         <motion.span key={text} className={styles.word} {...words}>{text}</motion.span>
       </AnimatePresence>
     </span>}
-  </motion.button><span className={styles.srOnly} role="status" aria-live="polite">{state === "idle" ? "" : state === "error" ? `${label}: Could not copy` : `${label}: Copied${pulse % 2 ? "\u00a0" : ""}`}</span></>;
+  </Button>;
 }

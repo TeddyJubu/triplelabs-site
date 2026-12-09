@@ -20,6 +20,7 @@ npm run lint       # oxlint
 - `index.html`: metadata, social cards, JSON-LD and the no-JS fallback.
 - `src/App.tsx`: page composition, the brief/notice/system-example modals and the WebMCP tools.
 - `src/components/`: one component per section (`Header`, `Hero`, `Ribbon`, `ServiceCards`, `Picker`, `SystemExamples` (hidden), `Process`, `Studio`, `People`, `FAQ`, `FinalCTA`, `Footer`, `QuestionsWidget`, `BriefModal`) plus the effects they use (`BlurText` with Motion, `TextLoop` with GSAP, `DitherVeil` with OGL/WebGL2, `CursorGrid` with canvas 2D).
+- Interactive behaviour (the modals, Questions widget, getting-started tabs, FAQ accordion, header nav and mobile menu, copy button) comes from [ui-sdk](https://ui-sdk.dev) (`@ui-sdk/react` and `@ui-sdk/core`, pinned to an exact beta); the site's own CSS styles every part.
 - `src/content.ts`: services, FAQs, team, process steps and contact details.
 - `src/lib/brief.ts`: brief validation and formatting. `src/lib/webmcp.ts`: tools registered with `document.modelContext` when the browser supports WebMCP.
 - `src/styles/`: Tailwind v4 entry (`index.css`) and the site's hand-written CSS, split by area.

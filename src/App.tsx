@@ -53,7 +53,7 @@ export default function App() {
 
   useWebMcpTools({
     navigate(section) {
-      if (document.querySelector('dialog[open], [role="dialog"][data-state="open"]'))
+      if (document.querySelector('dialog[open], [role="dialog"][data-open]'))
         throw new Error('Close the open dialog before navigating to a page section.')
       const target = document.getElementById(section)
       if (!target || target.hidden) throw new Error('This section is currently unavailable.')
