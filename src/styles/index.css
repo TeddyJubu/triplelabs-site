@@ -12,6 +12,7 @@
 @import "./typography.css";
 @import "../components/arc/foundation.css";
 @import "./arc-theme.css";
+@import "./glass.css";
 
 @theme {
   --font-sans: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

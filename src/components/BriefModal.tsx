@@ -195,7 +195,7 @@ export function BriefModal({ open, onClose, controller }: BriefModalProps) {
             <CopyButton
               value={brief}
               label="Copy brief"
-              className="button button-dark"
+              className="button glass-clear"
               icon={<CopyIcon size={18} />}
               size={18}
               disabled={sending}
