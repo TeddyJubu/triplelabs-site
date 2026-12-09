@@ -1,23 +1,12 @@
-import { CubeIcon } from '@phosphor-icons/react'
 import { PRODUCT_STATUS, STUDIO_PROMISE, STUDIO_SUMMARY } from '../content'
 import { SplitText } from './bits/SplitText'
+import { StudioPlanet } from './StudioPlanet'
+import './Studio.css'
 
 export function Studio() {
   return (
-    <section id="studio" className="studio-section">
+    <section id="studio" className="studio-section studio-night">
       <div className="shell studio-grid">
-        <div className="studio-art reveal" data-reveal-whole aria-hidden="true">
-          <div className="studio-orbit orbit-one" />
-          <div className="studio-orbit orbit-two" />
-          <div className="studio-orbit orbit-three" />
-          <div className="studio-center">
-            <CubeIcon size={43} weight="light" />
-          </div>
-          <span className="orbit-label label-one">THINK</span>
-          <span className="orbit-label label-two">BUILD</span>
-          <span className="orbit-label label-three">CONNECT</span>
-          <span className="studio-art-note">THINK · BUILD · CONNECT. THAT’S THE WHOLE STUDIO.</span>
-        </div>
         <div className="studio-copy reveal">
           <span className="eyebrow">03 / THE STUDIO</span>
           <SplitText>
@@ -30,6 +19,7 @@ export function Studio() {
           <p>{STUDIO_PROMISE}</p>
         </div>
       </div>
+      <StudioPlanet />
     </section>
   )
 }

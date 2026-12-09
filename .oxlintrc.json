@@ -40,6 +40,16 @@
         "react/purity": "off",
         "react/refs": "off"
       }
+    },
+    {
+      "files": [
+        "src/components/ui/asteroid-belt-planet.tsx"
+      ],
+      "rules": {
+        "react/only-export-components": "off",
+        "react/refs": "off",
+        "react/set-state-in-effect": "off"
+      }
     }
   ]
 }
