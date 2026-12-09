@@ -1,0 +1,96 @@
+.faq-section {
+  --acc05-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --acc05-duration: 0.4s;
+  --acc05-closed: color-mix(in srgb, var(--ink) 55%, transparent);
+  --acc05-hover: color-mix(in srgb, var(--ink) 78%, transparent);
+  --acc05-open: var(--ink);
+  --acc05-quiet: #55584f;
+  --acc05-indent: clamp(2.75rem, 1.6rem + 3.2vw, 5.5rem);
+}
+.faq-section .section-heading {
+  margin-bottom: clamp(36px, 2rem + 2vw, 64px);
+}
+.acc05 {
+  border-top: 1px solid var(--line);
+}
+.acc05-item {
+  border-color: var(--line);
+}
+.acc05 h3 {
+  margin: 0;
+}
+.acc05-trigger {
+  display: grid;
+  grid-template-columns: var(--acc05-indent) minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  padding: 0.3em 0 0.34em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.193rem + 2.286vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-align: left;
+  text-decoration: none;
+  color: var(--acc05-closed);
+  transition:
+    color var(--acc05-duration) var(--acc05-ease),
+    padding var(--acc05-duration) var(--acc05-ease);
+}
+@media (hover: hover) {
+  .acc05-trigger:hover {
+    color: var(--acc05-hover);
+  }
+}
+.acc05-trigger[data-state="open"] {
+  padding: 0.62em 0 0.42em;
+  color: var(--acc05-open);
+}
+.acc05-trigger:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.acc05-number {
+  padding-top: 0.55em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 1.3px;
+  font-variant-numeric: tabular-nums;
+  color: var(--acc05-quiet);
+  transition: color var(--acc05-duration) var(--acc05-ease);
+}
+.acc05-trigger[data-state="open"] .acc05-number {
+  color: var(--acc05-open);
+}
+.acc05-title {
+  display: block;
+  max-width: 24em;
+  text-wrap: balance;
+}
+.acc05-answer {
+  padding: 0 0 clamp(24px, 1rem + 1.2vw, 36px) var(--acc05-indent);
+}
+.acc05-answer p {
+  max-width: 60ch;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--acc05-quiet);
+}
+@media (max-width: 767px) {
+  .acc05-answer p {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc05-trigger,
+  .acc05-number {
+    transition: none;
+  }
+}

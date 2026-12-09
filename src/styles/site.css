@@ -995,57 +995,6 @@ a:focus-visible {
   color: #a4b296;
   font-size: 7px;
 }
-.faq-section {
-  grid-template-columns: 1fr 1.55fr;
-  gap: 90px;
-  display: grid;
-}
-.faq-section h2 {
-  margin: 24px 0;
-}
-.faq-section > .reveal > p {
-  color: var(--muted);
-  font-size: 12px;
-}
-.faq-list {
-  border-top: 1px solid var(--line);
-}
-.faq-item {
-  border-bottom: 1px solid var(--line);
-}
-.faq-item h3 {
-  margin: 0;
-}
-.faq-item h3 button {
-  text-align: left;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  width: 100%;
-  padding: 22px 0;
-  font-size: 13px;
-  font-weight: 550;
-  display: flex;
-}
-.faq-item h3 svg {
-  color: #707967;
-  flex-shrink: 0;
-}
-.faq-chevron {
-  display: inline-flex;
-  flex-shrink: 0;
-}
-.faq-chevron path {
-  vector-effect: non-scaling-stroke;
-}
-.faq-item p {
-  color: var(--muted);
-  max-width: 90%;
-  margin: 0;
-  padding-bottom: 23px;
-  font-size: 12px;
-  line-height: 1.9;
-}
 .contact-section {
   background: #dce2cb;
   border-block: 1px solid #cbd3bd;
@@ -1348,9 +1297,6 @@ a:focus-visible {
   .studio-copy h2 {
     font-size: 36px;
   }
-  .faq-section {
-    gap: 55px;
-  }
 }
 @media (max-width: 767px) {
   .shell {
@@ -1584,21 +1530,6 @@ a:focus-visible {
   .studio-copy > p {
     font-size: 12px;
   }
-  .faq-section {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .faq-section h2 {
-    margin: 18px 0;
-  }
-  .faq-item h3 button {
-    padding: 20px 0;
-    font-size: 12px;
-  }
-  .faq-item p {
-    max-width: 95%;
-    font-size: 12px;
-  }
   .contact-section {
     padding-block: 50px;
   }
@@ -1693,8 +1624,7 @@ a:focus-visible {
   }
   .service-description p,
   .project > p,
-  .studio-copy > p,
-  .faq-item p {
+  .studio-copy > p {
     font-size: 13px;
   }
   .process-step p {
@@ -2910,8 +2840,6 @@ body:before {
   .project > p,
   .process-step p,
   .studio-copy > p,
-  .faq-section > div > p,
-  .faq-item p,
   .modal-description,
   .brief-result > p,
   .project-steps li {
@@ -2919,7 +2847,6 @@ body:before {
     line-height: 1.75;
   }
   .service-description h4,
-  .faq-item h3 button,
   .brief-form label {
     font-size: 1rem;
     line-height: 1.5;
