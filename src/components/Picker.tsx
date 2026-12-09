@@ -118,10 +118,17 @@ export function Picker({ onStart }: { onStart: () => void }) {
           if (value !== null) setActive(Number(value))
         }}
         orientation={stacked ? 'vertical' : 'horizontal'}
+        activation="automatic"
       >
         <TabsList className="journey-steps" aria-label="Explore how we get started">
           {STEPS.map((item, index) => (
-            <TabsTab key={item.title} value={String(index)} className="journey-step">
+            <TabsTab
+              key={item.title}
+              value={String(index)}
+              className="journey-step"
+              // ui-sdk selects on arrow keys only; a tab that takes focus any other way (a screen reader, a script) selects too.
+              onFocus={() => setActive(index)}
+            >
               {active === index && (
                 <motion.span
                   className="journey-step-selection"
