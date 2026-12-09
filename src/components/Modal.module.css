@@ -29,8 +29,11 @@
     translate var(--duration-spring) var(--ease-spring),
     scale var(--duration-spring) var(--ease-spring);
 }
-.content::backdrop {
+/* The backdrop part dims the page, so the top layer's own ::backdrop (which the site's .modal rule styles) stays clear. */
+.content.content::backdrop {
   background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .content[data-starting-style] {
   opacity: 0;
