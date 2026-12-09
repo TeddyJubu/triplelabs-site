@@ -1,0 +1,46 @@
+/* Lays out the header's structure; the site's .site-header, .shell, .brand-logo, .header-cta and .mobile-toggle classes carry its look. */
+.header { z-index: 20; }
+.inner { position: relative; }
+.bar { display: flex; height: 96px; align-items: center; justify-content: space-between; }
+.brandSlot { display: flex; flex-shrink: 0; }
+.brand { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
+
+.nav { min-width: 0; }
+/* The site's nav class sets the gap and type on the nav; the list takes the same gap. */
+.navList { display: flex; align-items: center; gap: inherit; margin: 0; padding: 0; list-style: none; }
+.navCell { display: flex; }
+.navItem { position: relative; display: inline-flex; align-items: center; gap: 4px; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; transition: color .2s; }
+.navItem:hover, .navItem[data-current] { color: var(--orange); }
+.navLabel { position: relative; }
+
+.actions { display: flex; align-items: center; }
+.action { cursor: pointer; }
+.menuButton { position: relative; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.menuIcon { display: grid; place-items: center; }
+
+/* Mobile sheet: opens in the header's flow like the site's original menu, with the page inert and its scroll locked behind it.
+   It grows from a zero-height grid track to its content and shrinks back the same way. */
+.sheet {
+  display: grid;
+  grid-template-rows: 1fr;
+  overflow: hidden;
+  transition: grid-template-rows var(--duration-spring) var(--ease-spring);
+}
+.sheet:is([data-starting-style], [data-ending-style]) { grid-template-rows: 0fr; }
+.sheetInner { display: flex; min-height: 0; flex-direction: column; border-top: 1px solid var(--line); padding: 5px 20px 20px; }
+.sheetList { margin: 0; padding: 0; list-style: none; }
+.sheetRow { display: flex; width: 100%; justify-content: space-between; border: 0; border-bottom: 1px solid var(--line); padding: 17px 5px; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sheetActions { display: block; }
+
+@media (max-width: 767px) {
+  .bar { height: 76px; }
+  .nav { display: none; }
+}
+@media (min-width: 768px) {
+  .sheet { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem { transition: none; }
+  .sheet, .sheet:is([data-starting-style], [data-ending-style]) { grid-template-rows: 1fr; transition: none; }
+}
