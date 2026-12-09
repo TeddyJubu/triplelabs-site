@@ -1,5 +1,6 @@
 import RidgelineDitherFooter, { type RidgelineColumn } from '@/components/ui/ridgeline-dither-footer'
 import { CONTACT_EMAIL, MAILTO, SERVICE_BANDS } from '../content'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
 const YEAR = new Date().getFullYear()
 
@@ -36,6 +37,8 @@ const PALETTE = {
 }
 
 export function Footer() {
+  const reducedMotion = usePrefersReducedMotion()
+
   return (
     <RidgelineDitherFooter
       className="tl-footer"
@@ -57,6 +60,7 @@ export function Footer() {
       copyright={`© ${YEAR} Triple Labs. Independent studio — Dhaka & remote, working worldwide.`}
       credit={null}
       palette={PALETTE}
+      interactive={!reducedMotion}
       altimeter={false}
       seed={3}
       fontFamily="var(--font-sans)"
