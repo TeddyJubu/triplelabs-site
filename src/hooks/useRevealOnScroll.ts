@@ -9,11 +9,11 @@ export function useRevealOnScroll() {
       let order = 0
       const stagger = (parent: Element) =>
         Array.from(parent.children).forEach((child) => {
-          if (child.hasAttribute('data-blur-text') || child.hasAttribute('data-split-text')) {
+          if (child.hasAttribute('data-blur-text') || child.hasAttribute('data-split-text') || child.hasAttribute('data-scroll-reveal')) {
             order++
             return
           }
-          if (child.querySelector(':scope > [data-split-text]')) {
+          if (child.hasAttribute('data-stagger-children') || child.querySelector(':scope > [data-split-text]')) {
             Array.from(child.children).forEach((nested) => {
               if (getComputedStyle(nested).display === 'inline') (nested as HTMLElement).style.display = 'inline-block'
             })

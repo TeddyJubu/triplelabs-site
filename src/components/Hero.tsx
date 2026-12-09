@@ -3,6 +3,7 @@ import { BlurText } from './BlurText'
 import Magnet from './bits/Magnet'
 import { CursorGrid } from './CursorGrid'
 import { DitherVeil } from './DitherVeil'
+import { ScrollRevealWords } from './ScrollRevealWords'
 
 function HeroArtwork() {
   return (
@@ -47,19 +48,18 @@ export function Hero({ onStartBrief }: { onStartBrief: () => void }) {
           direction="top"
         />
         <HeroArtwork />
-        <p>
-          We connect your tools, automate the repetitive work, and build the software you’ve been missing, so
-          your team spends its day on work that matters. Start with one problem.
-        </p>
-        <div className="hero-actions">
-          <Magnet padding={70} magnetStrength={7} maxOffset={7}>
-            <button className="button button-dark" onClick={onStartBrief}>
-              Tell us what’s slowing you down <ArrowUpRightIcon size={19} />
-            </button>
-          </Magnet>
-        </div>
-        <div className="hero-footnote">
-          <SparkleIcon className="tiny-cross" size={15} /> Takes two minutes. We reply within one business day.
+        <div className="hero-lower" data-stagger-children>
+          <ScrollRevealWords text="We connect your tools, automate the repetitive work, and build the software you’ve been missing, so your team spends its day on work that matters. Start with one problem." />
+          <div className="hero-actions">
+            <Magnet padding={70} magnetStrength={7} maxOffset={7}>
+              <button className="button button-dark" onClick={onStartBrief}>
+                Tell us what’s slowing you down <ArrowUpRightIcon size={19} />
+              </button>
+            </Magnet>
+          </div>
+          <div className="hero-footnote">
+            <SparkleIcon className="tiny-cross" size={15} /> Takes two minutes. We reply within one business day.
+          </div>
         </div>
       </div>
     </section>

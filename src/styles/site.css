@@ -3206,17 +3206,28 @@ body:before {
   font-weight: 600;
   display: block;
 }
-.hero-centered .hero-copy > p {
-  text-wrap: pretty;
-  max-width: 590px;
-  margin-inline: auto;
-  font-size: 16px;
-  line-height: 1.75;
+.hero-centered .hero-lower {
+  min-height: 85vh;
+  min-height: 85svh;
+  flex-direction: column;
+  justify-content: center;
+  display: flex;
+}
+.hero-centered .hero-lower > p {
+  font-family: var(--font-display);
+  color: var(--ink);
+  letter-spacing: calc(-0.6em / 46);
+  text-wrap: balance;
+  max-width: 23em;
+  margin: 0 auto;
+  font-size: clamp(26px, calc(17.24px + 2.247vw), 46px);
+  font-weight: 400;
+  line-height: calc(1em * 57 / 46);
 }
 .hero-centered .hero-actions {
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 24px;
+  margin-top: 48px;
 }
 .hero-centered .hero-footnote {
   justify-content: center;
@@ -3232,6 +3243,9 @@ body:before {
   }
   .hero-centered .hero-artwork {
     width: min(80%, 280px);
+  }
+  .hero-centered .hero-lower > p {
+    text-wrap: pretty;
   }
   .hero-centered .hero-footnote {
     align-items: flex-start;
