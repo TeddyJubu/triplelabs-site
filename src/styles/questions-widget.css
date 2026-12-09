@@ -19,6 +19,15 @@
     background 0.2s,
     box-shadow 0.2s;
 }
+.ask-launcher .eyt {
+  --fill-slab: var(--ink);
+  --fill-on: var(--paper);
+  width: 20px;
+  height: 20px;
+}
+.ask-launcher .eyt-ball {
+  pointer-events: none;
+}
 .ask-launcher:hover {
   background: #fffefa;
   box-shadow: 0 6px 22px #24332720;

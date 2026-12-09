@@ -1,6 +1,7 @@
-import { ChatCircleTextIcon, XIcon } from '@phosphor-icons/react'
+import { XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { CONTACT_EMAIL, FAQS, MAILTO, QUESTIONS_WIDGET_FAQS } from '../content'
+import { EyeTracker } from './EyeTracker'
 
 interface QuestionsWidgetProps {
   onStartBrief: () => void
@@ -9,6 +10,7 @@ interface QuestionsWidgetProps {
 
 export function QuestionsWidget({ onStartBrief, briefOpen }: QuestionsWidgetProps) {
   const [open, setOpen] = useState(false)
+  const [touch] = useState(() => window.matchMedia('(hover: none)').matches)
   const [shownWithBrief, setShownWithBrief] = useState(briefOpen)
   if (shownWithBrief !== briefOpen) {
     setShownWithBrief(briefOpen)
@@ -44,7 +46,7 @@ export function QuestionsWidget({ onStartBrief, briefOpen }: QuestionsWidgetProp
         aria-controls="ask-dialog"
         onClick={() => setOpen(true)}
       >
-        <ChatCircleTextIcon size={20} aria-hidden="true" />
+        <EyeTracker decorative shape="Ball" size={22} eyeScale={1.7} follow={40} within="#root" idle={touch} />
         <span>Questions?</span>
       </button>
       <dialog
