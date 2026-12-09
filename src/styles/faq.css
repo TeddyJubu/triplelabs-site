@@ -6,7 +6,12 @@
   --acc05-open: var(--ink);
   --acc05-quiet: #55584f;
   --acc05-indent: clamp(2.75rem, 1.6rem + 3.2vw, 5.5rem);
-  --acc05-size: clamp(1.5625rem, 1.075rem + 2vw, 2.875rem);
+  --acc05-size: clamp(1.375rem, 0.911rem + 1.905vw, 2.625rem);
+  --acc05-weight: 400;
+  --acc05-ascent: 1.025em;
+  --acc05-descent: 0.275em;
+  --acc05-cap: 0.698em;
+  --acc05-foot: 0.067em;
   --acc05-leading: 1.04;
   --acc05-gap: clamp(5px, 0.2rem + 0.6vw, 9px);
 }
@@ -23,19 +28,19 @@
   margin: 0;
 }
 .acc05-trigger {
-  --acc05-baseline: calc(var(--acc05-leading) * 0.5em + (1.006em - 0.274em) / 2);
-  --acc05-cut: calc(0.702em * 0.12);
+  --acc05-baseline: round(down, var(--acc05-leading) * 0.5em + (var(--acc05-ascent) - var(--acc05-descent)) / 2, 1px);
+  --acc05-cut: clamp(0px, var(--acc05-foot) - 0.75px, var(--acc05-cap) * 0.1);
   --acc05-peek: calc(var(--acc05-baseline) - var(--acc05-cut));
   display: grid;
   grid-template-columns: var(--acc05-indent) minmax(0, 1fr);
   align-items: start;
   width: 100%;
   padding: calc(max(0.2em, 12px) + var(--acc05-gap)) 0 0;
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-size: var(--acc05-size);
-  font-weight: 400;
+  font-weight: var(--acc05-weight);
   line-height: var(--acc05-leading);
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
   text-align: left;
   text-transform: uppercase;
   text-decoration: none;
@@ -46,12 +51,12 @@
 }
 @media (hover: hover) {
   .acc05-trigger:hover {
-    --acc05-peek: calc(var(--acc05-baseline) - 0.702em * 0.05);
+    --acc05-peek: var(--acc05-baseline);
     color: var(--acc05-hover);
   }
 }
 .acc05-trigger:focus-visible {
-  --acc05-peek: calc(var(--acc05-baseline) - 0.702em * 0.05);
+  --acc05-peek: var(--acc05-baseline);
   color: var(--acc05-hover);
   outline: 2px solid var(--orange);
   outline-offset: 2px;
