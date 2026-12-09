@@ -16,7 +16,7 @@
   text-align: left;
   border: 1px solid #24332726;
   background: #faf9f480;
-  border-radius: 16px;
+  border-radius: var(--radius-button);
   cursor: pointer;
   transition:
     background 0.25s,
