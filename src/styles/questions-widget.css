@@ -50,6 +50,11 @@
 .ask-dialog::backdrop {
   background: #19251d18;
 }
+/* The widget closes at once, as it did as a native dialog. ui-sdk keeps a closing popup mounted until animations inside it
+   finish, so a hover transition on one of its buttons would otherwise hold it on screen. */
+.ask-dialog[data-ending-style] {
+  display: none;
+}
 .ask-dialog[data-open] {
   animation: ask-enter 0.2s ease both;
 }
