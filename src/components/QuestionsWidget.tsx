@@ -1,5 +1,6 @@
 import { XIcon } from '@phosphor-icons/react'
-import { useEffect, useRef, useState } from 'react'
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@ui-sdk/react/dialog'
+import { useState } from 'react'
 import { CONTACT_EMAIL, FAQS, MAILTO, QUESTIONS_WIDGET_FAQS } from '../content'
 import { EyeTracker } from './EyeTracker'
 
@@ -16,61 +17,19 @@ export function QuestionsWidget({ onStartBrief, briefOpen }: QuestionsWidgetProp
     setShownWithBrief(briefOpen)
     if (briefOpen) setOpen(false)
   }
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const launcherRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!open) {
-      dialog?.close()
-      return
-    }
-    const previousOverflow = document.body.style.overflow
-    dialog?.showModal()
-    document.body.style.overflow = 'hidden'
-    return () => {
-      dialog?.close()
-      document.body.style.overflow = previousOverflow
-    }
-  }, [open])
-
-  const close = () => setOpen(false)
-
   return (
-    <>
-      <button
-        ref={launcherRef}
-        type="button"
-        className="ask-launcher"
-        aria-haspopup="dialog"
-        aria-controls="ask-dialog"
-        onClick={() => setOpen(true)}
-      >
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger className="ask-launcher">
         <EyeTracker decorative shape="Ball" size={22} eyeScale={1.7} follow={40} within="#root" idle={touch} />
         <span>Questions?</span>
-      </button>
-      <dialog
-        ref={dialogRef}
-        id="ask-dialog"
-        className="ask-dialog"
-        aria-labelledby="ask-title"
-        onClose={() => {
-          if (!document.querySelector('dialog[open]')) launcherRef.current?.focus()
-        }}
-        onCancel={(event) => {
-          event.preventDefault()
-          close()
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) close()
-        }}
-      >
+      </DialogTrigger>
+      <DialogContent className="ask-dialog">
         <div className="ask-shell">
           <header className="ask-header">
-            <h2 id="ask-title">Questions for Triple Labs</h2>
-            <button type="button" className="ask-close" onClick={close} aria-label="Close questions">
+            <DialogTitle>Questions for Triple Labs</DialogTitle>
+            <DialogClose className="ask-close" aria-label="Close questions">
               <XIcon size={22} aria-hidden="true" />
-            </button>
+            </DialogClose>
           </header>
           <div className="ask-conversation">
             <div className="ask-welcome">
@@ -92,8 +51,7 @@ export function QuestionsWidget({ onStartBrief, briefOpen }: QuestionsWidgetProp
               type="button"
               className="button button-dark"
               onClick={() => {
-                dialogRef.current?.close()
-                close()
+                setOpen(false)
                 onStartBrief()
               }}
             >
@@ -101,7 +59,7 @@ export function QuestionsWidget({ onStartBrief, briefOpen }: QuestionsWidgetProp
             </button>
           </div>
         </div>
-      </dialog>
-    </>
+      </DialogContent>
+    </Dialog>
   )
 }
