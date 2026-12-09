@@ -83,7 +83,7 @@ export function ScrollRevealWords({ text, className }: { text: string; className
 
   return (
     <p ref={ref} className={className} data-scroll-reveal>
-      <span className="sr-only">{text}</span>
+      <span className="sr-only select-none">{text}</span>
       <span aria-hidden="true">
         {words.map((word, i) => (
           <Fragment key={i}>
