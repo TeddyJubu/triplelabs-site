@@ -28,7 +28,7 @@
   transform: translateY(-3px);
   border-color: #b94628;
 }
-.journey-step[data-state='active'] {
+.journey-step[data-selected] {
   background: transparent;
   border-color: #ee8b46;
 }
@@ -84,6 +84,35 @@
   gap: 40px;
   padding: 40px;
   min-height: 415px;
+}
+.journey-tabs {
+  position: relative;
+}
+/* The incoming panel fades in and slides from the side the selection moved toward; the outgoing one leaves the flow and fades. */
+.journey-panel {
+  transition:
+    opacity var(--duration-standard) var(--ease-enter),
+    translate var(--duration-spring) var(--ease-spring);
+}
+.journey-panel[data-starting-style] {
+  opacity: 0;
+  translate: 8px 0;
+}
+.journey-tabs:is([data-activation-direction='left'], [data-activation-direction='up']) .journey-panel[data-starting-style] {
+  translate: -8px 0;
+}
+.journey-detail > .journey-panel[data-ending-style] {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  translate: -6px 0;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-instant) var(--ease-standard),
+    translate var(--duration-instant) var(--ease-standard);
+}
+.journey-tabs:is([data-activation-direction='left'], [data-activation-direction='up']) .journey-panel[data-ending-style] {
+  translate: 6px 0;
 }
 .journey-panel:focus-visible {
   outline: 2px solid var(--orange);
@@ -215,6 +244,11 @@
 @media (prefers-reduced-motion: reduce) {
   .journey-step {
     transition: none;
+  }
+  .journey-panel,
+  .journey-detail > .journey-panel[data-ending-style] {
+    translate: none;
+    transition: opacity var(--duration-instant) linear;
   }
   .journey-step:hover {
     transform: none;
