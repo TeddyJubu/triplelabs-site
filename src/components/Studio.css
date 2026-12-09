@@ -38,6 +38,9 @@
   z-index: 0;
   background: var(--studio-night);
 }
+.studio-planet > section {
+  touch-action: pan-y pinch-zoom !important;
+}
 .studio-planet canvas {
   animation: studio-planet-in 900ms ease-out both;
 }

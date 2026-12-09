@@ -1627,6 +1627,13 @@ export default function AsteroidBeltPlanet({
       setFailed(true)
       return
     }
+    // Local patch (triplelabs): the scene renders into HalfFloat targets, which need a
+    // colour-buffer extension. Without one the frame stays blank, so show the sketch instead.
+    if (!renderer.extensions.has("EXT_color_buffer_half_float") && !renderer.extensions.has("EXT_color_buffer_float")) {
+      renderer.dispose()
+      setFailed(true)
+      return
+    }
     renderer.setPixelRatio(1)
     renderer.autoClear = true
     const built = buildScene(renderer, paramsRef.current, paramsRef)

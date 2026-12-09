@@ -1,7 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import type { BeltPlanetParams } from './ui/asteroid-belt-planet'
+import { lazy, Suspense, type ComponentType, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import type { AsteroidBeltPlanetProps, BeltPlanetParams } from './ui/asteroid-belt-planet'
 
-const AsteroidBeltPlanet = lazy(() => import('./ui/asteroid-belt-planet'))
+const AsteroidBeltPlanet = lazy<ComponentType<AsteroidBeltPlanetProps>>(() =>
+  import('./ui/asteroid-belt-planet').catch(() => ({ default: () => null })),
+)
 
 const PAPER = '#f5f4ee'
 const STUDIO_NIGHT = '#242723'
@@ -59,7 +61,12 @@ export function StudioPlanet() {
       { rootMargin: '900px 0px' },
     )
     observer.observe(el)
+    const ignoreTouch = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') event.stopPropagation()
+    }
+    el.addEventListener('pointerdown', ignoreTouch, { capture: true })
     return () => {
+      el.removeEventListener('pointerdown', ignoreTouch, { capture: true })
       observer.disconnect()
       if (idle) window.cancelIdleCallback(idle)
     }
