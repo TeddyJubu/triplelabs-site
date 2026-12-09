@@ -22,6 +22,14 @@
       "rules": {
         "no-control-regex": "off"
       }
+    },
+    {
+      "files": [
+        "src/components/EyeTracker.tsx"
+      ],
+      "rules": {
+        "react/refs": "off"
+      }
     }
   ]
 }
