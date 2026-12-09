@@ -1,33 +1,24 @@
 import { FAQS } from '../content'
-import { Accordion } from './arc/accordion/accordion'
+import { Accordion05 } from './ui/accordion-05'
 import { SplitText } from './bits/SplitText'
 
-const ITEMS = FAQS.map(([title, answer]) => ({ title, content: <p>{answer}</p> }))
+const ITEMS = FAQS.map(([title, content], index) => ({ id: String(index + 1).padStart(2, '0'), title, content }))
 
 export function FAQ() {
   return (
     <section id="faq" className="section shell faq-section">
-      <div className="reveal">
+      <div className="section-heading reveal">
         <span className="eyebrow">05 / A FEW GOOD QUESTIONS</span>
-        <SplitText>
-          Before we
-          <br />
-          <span className="serif">begin.</span>
-        </SplitText>
-        <p>Straight answers.</p>
+        <div>
+          <SplitText>
+            Before we
+            <br />
+            <span className="serif">begin.</span>
+          </SplitText>
+          <p>Straight answers.</p>
+        </div>
       </div>
-      <Accordion
-        bare
-        items={ITEMS}
-        className="faq-list reveal"
-        itemClassName="faq-item"
-        iconClassName="faq-chevron"
-        icon={
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M4 6.5L8 9.5L12 6.5" />
-          </svg>
-        }
-      />
+      <Accordion05 items={ITEMS} defaultValue={ITEMS[0]?.id} className="faq-list reveal" />
     </section>
   )
 }
