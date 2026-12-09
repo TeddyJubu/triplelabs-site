@@ -1,0 +1,78 @@
+/* The panel, its padding, the eyebrow and the close button wear the site's .modal, .modal-inner, .eyebrow and .icon-button
+   classes, so these rules only reset the top-layer box and animate the layers through ui-sdk's starting and ending states. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #18201690;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  transition: opacity var(--duration-standard) var(--ease-enter);
+}
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+.backdrop[data-ending-style] {
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+/* Centered with auto margins, like a native modal dialog, so transform stays free for the entrance. */
+.content {
+  position: fixed;
+  z-index: 51;
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+  overflow: auto;
+  transition:
+    opacity var(--duration-fast) var(--ease-enter),
+    translate var(--duration-spring) var(--ease-spring),
+    scale var(--duration-spring) var(--ease-spring);
+}
+.content::backdrop {
+  background: none;
+}
+.content[data-starting-style] {
+  opacity: 0;
+  translate: 0 8px;
+  scale: 0.96;
+}
+.content[data-ending-style] {
+  opacity: 0;
+  translate: 0 4px;
+  scale: 0.98;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    translate var(--duration-fast) var(--ease-standard),
+    scale var(--duration-fast) var(--ease-standard);
+}
+.content:focus {
+  outline: none;
+}
+/* While the layers leave, clicks pass through to the page. */
+.backdrop[data-ending-style],
+.content[data-ending-style] {
+  pointer-events: none;
+}
+.inner {
+  position: relative;
+}
+.title {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.swap {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .content[data-ending-style] {
+    translate: none;
+    scale: none;
+    transition: opacity var(--duration-instant) linear;
+  }
+  .backdrop,
+  .backdrop[data-ending-style] {
+    transition: opacity var(--duration-instant) linear;
+  }
+}
