@@ -1,6 +1,6 @@
 import { ArrowUpRightIcon, ListIcon, XIcon } from '@phosphor-icons/react'
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from '@ui-sdk/react/navigation-menu'
-import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { NAV_LINKS } from '../content'
@@ -151,6 +151,11 @@ export function Header({ onStartBrief }: { onStartBrief: () => void }) {
                 Start a project <ArrowUpRightIcon />
               </button>
             </motion.div>
+            {/* Focus stays inside the open sheet, so the sheet carries its own close button for keyboard users. It shows only
+                while it has keyboard focus; pointer and touch users close the sheet with the X in the bar or a tap outside. */}
+            <PopoverClose className={`${styles.sheetRow} ${styles.sheetClose}`}>
+              Close menu <XIcon />
+            </PopoverClose>
           </nav>
         </PopoverContent>
       </Popover>
