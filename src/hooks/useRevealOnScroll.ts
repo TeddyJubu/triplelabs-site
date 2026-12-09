@@ -13,7 +13,7 @@ export function useRevealOnScroll() {
             order++
             return
           }
-          if (child.querySelector(':scope > [data-split-text]')) {
+          if (child.hasAttribute('data-stagger-children') || child.querySelector(':scope > [data-split-text]')) {
             Array.from(child.children).forEach((nested) => {
               if (getComputedStyle(nested).display === 'inline') (nested as HTMLElement).style.display = 'inline-block'
             })
