@@ -1,31 +1,73 @@
-import { ArrowUpRightIcon } from '@phosphor-icons/react'
-import { CONTACT_EMAIL, MAILTO } from '../content'
-import { BrandLogo } from './BrandLogo'
+import RidgelineDitherFooter, { type RidgelineColumn } from '@/components/ui/ridgeline-dither-footer'
+import { CONTACT_EMAIL, MAILTO, SERVICE_BANDS } from '../content'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
 const YEAR = new Date().getFullYear()
 
+const COLUMNS: RidgelineColumn[] = [
+  {
+    title: 'Services',
+    links: SERVICE_BANDS.map((band) => ({ label: band.label, href: '#services' })),
+  },
+  {
+    title: 'Studio',
+    links: [
+      { label: 'How we work', href: '#process' },
+      { label: 'The studio', href: '#studio' },
+      { label: 'People', href: '#team' },
+      { label: 'FAQ', href: '#faq' },
+    ],
+  },
+  {
+    title: 'Contact',
+    links: [
+      { label: 'Start a brief', href: '#contact' },
+      { label: CONTACT_EMAIL, href: MAILTO },
+      { label: 'Back to top', href: '#top' },
+    ],
+  },
+]
+
+const PALETTE = {
+  paper: '#dfe8d8',
+  ink: '#242723',
+  muted: '#62655b',
+  line: '#75887729',
+  tones: ['#dfe8d8', '#c8d6c0', '#b7c9aa', '#536136', '#242723', '#3a4231', '#2c3127'],
+}
+
 export function Footer() {
+  const reducedMotion = usePrefersReducedMotion()
+
   return (
-    <footer className="site-footer shell">
-      <div className="footer-top">
-        <BrandLogo footer />
-        <p>
-          AI and software that take
-          <br />
-          the busywork off small teams.
-        </p>
-        <div className="footer-contact">
-          <a href={MAILTO}>{CONTACT_EMAIL}</a>
-          <a href="#contact">Start a brief</a>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <span>© {YEAR} Triple Labs</span>
-        <span>Independent studio. Dhaka & remote, working worldwide.</span>
-        <a href="#top">
-          Back to top <ArrowUpRightIcon size={14} />
-        </a>
-      </div>
-    </footer>
+    <RidgelineDitherFooter
+      className="tl-footer"
+      name="Triple Labs"
+      brandHref="#top"
+      logo={
+        <img
+          className="tl-footer-logo"
+          src="/images/triple-labs-horizontal.svg?v=4"
+          alt=""
+          width={292}
+          height={64}
+          decoding="async"
+        />
+      }
+      tagline="AI and software that take the busywork off small teams."
+      columns={COLUMNS}
+      socials={[]}
+      copyright={`© ${YEAR} Triple Labs. Independent studio — Dhaka & remote, working worldwide.`}
+      credit={null}
+      palette={PALETTE}
+      interactive={!reducedMotion}
+      altimeter={false}
+      seed={3}
+      fontFamily="var(--font-sans)"
+      monoFamily="var(--font-mono)"
+      maxWidth="var(--tl-footer-max)"
+      height="620px"
+      sceneMinHeight="300px"
+    />
   )
 }

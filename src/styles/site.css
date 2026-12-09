@@ -81,10 +81,6 @@ a:focus-visible {
   height: auto;
   display: block;
 }
-.brand-footer .brand-logo {
-  width: 176px;
-  height: auto;
-}
 .desktop-nav {
   align-items: center;
   gap: 35px;
@@ -92,12 +88,10 @@ a:focus-visible {
   font-weight: 550;
   display: flex;
 }
-.desktop-nav a,
-.footer-top > a {
+.desktop-nav a {
   transition: color 0.2s;
 }
-.desktop-nav a:hover,
-.footer-top > a:hover {
+.desktop-nav a:hover {
   color: var(--orange);
 }
 .header-cta {
@@ -1142,44 +1136,6 @@ a:focus-visible {
     transform: none;
   }
 }
-.site-footer {
-  padding-top: 48px;
-}
-.footer-top {
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
-  gap: 20px;
-  padding-bottom: 45px;
-  display: grid;
-}
-.footer-top p {
-  color: var(--muted);
-  justify-self: center;
-  font-size: 11px;
-  line-height: 1.9;
-}
-.footer-top > a:last-child {
-  justify-self: end;
-  align-items: center;
-  gap: 13px;
-  font-size: 11px;
-  display: flex;
-}
-.footer-bottom {
-  border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
-  color: #70766a;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block: 20px;
-  font-size: 8px;
-  display: flex;
-}
-.footer-bottom a {
-  align-items: center;
-  gap: 10px;
-  display: flex;
-}
 .skip-link {
   background: var(--ink);
   color: #fff;
@@ -1405,10 +1361,6 @@ a:focus-visible {
   }
   .brand-logo {
     width: 140px;
-    height: auto;
-  }
-  .brand-footer .brand-logo {
-    width: 154px;
     height: auto;
   }
   .desktop-nav {
@@ -1666,28 +1618,6 @@ a:focus-visible {
   }
   .contact-button {
     width: 180px;
-  }
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    padding-bottom: 30px;
-  }
-  .footer-top p {
-    justify-self: end;
-    font-size: 10px;
-  }
-  .footer-top > a:last-child {
-    grid-column: 1/-1;
-    justify-self: start;
-  }
-  .footer-bottom {
-    flex-wrap: wrap;
-    row-gap: 14px;
-    font-size: 7px;
-  }
-  .footer-bottom > span:nth-child(2) {
-    order: 3;
-    width: 100%;
   }
   .modal-inner {
     padding: 38px 23px 28px;
@@ -3028,9 +2958,7 @@ body:before {
   .tags span {
     font-size: 12px;
   }
-  .hero-footnote,
-  .footer-top p,
-  .footer-bottom {
+  .hero-footnote {
     font-size: 12px;
     line-height: 1.6;
   }
@@ -3360,13 +3288,6 @@ body:before {
   opacity: 0.6;
   cursor: wait;
 }
-.footer-contact {
-  gap: 12px;
-  font-size: 1rem;
-  line-height: 1.5;
-  display: grid;
-}
-.footer-contact a,
 .contact-note a,
 .modal-description a {
   text-underline-offset: 4px;
@@ -3380,9 +3301,4 @@ body:before {
 }
 .desktop-nav {
   font-size: 0.875rem;
-}
-@media (max-width: 767px) {
-  .footer-contact {
-    grid-column: 1/-1;
-  }
 }

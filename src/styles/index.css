@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./fonts.css";
 @import "./site.css";
+@import "./footer.css";
 @import "./services.css";
 @import "./picker.css";
 @import "./blur-text.css";

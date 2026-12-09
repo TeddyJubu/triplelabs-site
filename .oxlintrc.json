@@ -30,6 +30,16 @@
       "rules": {
         "react/refs": "off"
       }
+    },
+    {
+      "files": [
+        "src/components/ui/ridgeline-dither-footer.tsx"
+      ],
+      "rules": {
+        "react/only-export-components": "off",
+        "react/purity": "off",
+        "react/refs": "off"
+      }
     }
   ]
 }
