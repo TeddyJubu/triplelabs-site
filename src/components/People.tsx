@@ -3,6 +3,13 @@ import { useRef } from 'react'
 import { SplitText } from './bits/SplitText'
 import { useTiltedCards } from './bits/useTiltedCards'
 
+const PORTRAIT_WIDTHS = [480, 960, 1400]
+const PORTRAIT_SIZES = '(max-width: 767px) calc(100vw - 72px), (max-width: 1023px) 27vw, 16vw'
+
+function portraitSrcSet(stem: string, format: 'avif' | 'webp') {
+  return PORTRAIT_WIDTHS.map((width) => `${stem}-${width}.${format} ${width}w`).join(', ')
+}
+
 export function People() {
   const gridRef = useRef<HTMLDivElement>(null)
   useTiltedCards(gridRef, '.team-card')
@@ -26,17 +33,20 @@ export function People() {
             <article key={member.name} className="team-card team-card--initials">
               {member.portrait ? (
                 <div className="team-portrait-frame">
-                  <img
-                    className="team-portrait team-portrait--tile"
-                    src={member.portrait}
-                    srcSet={`${member.portrait.replace('.webp', '-480.webp')} 480w, ${member.portrait} 900w`}
-                    sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 1023px) 30vw, 18vw"
-                    alt={`Illustrated portrait of ${member.name}`}
-                    width={900}
-                    height={900}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <picture>
+                    <source type="image/avif" srcSet={portraitSrcSet(member.portrait, 'avif')} sizes={PORTRAIT_SIZES} />
+                    <img
+                      className="team-portrait team-portrait--tile"
+                      src={`${member.portrait}-960.webp`}
+                      srcSet={portraitSrcSet(member.portrait, 'webp')}
+                      sizes={PORTRAIT_SIZES}
+                      alt={`Illustrated portrait of ${member.name}`}
+                      width={960}
+                      height={960}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               ) : (
                 <div className="team-initial" aria-hidden="true">
