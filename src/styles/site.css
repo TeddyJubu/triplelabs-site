@@ -2611,6 +2611,12 @@ body:before {
   bottom: 110px;
   left: 16px;
 }
+.team-portrait-frame picture {
+  display: contents;
+}
+.team-portrait-frame source {
+  display: none;
+}
 .team-portrait--tile {
   aspect-ratio: 1;
   z-index: 0;

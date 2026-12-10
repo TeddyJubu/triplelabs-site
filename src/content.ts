@@ -289,21 +289,21 @@ export const TEAM: TeamMember[] = [
     role: 'Product & delivery lead',
     line: 'Keeps scope tight and launches on time.',
     initial: 'J',
-    portrait: '/images/team-juthi.webp',
+    portrait: '/images/team-juthi',
   },
   {
     name: 'Teddy',
     role: 'Design & engineering',
     line: 'Designs it, builds it, and sweats the details.',
     initial: 'T',
-    portrait: '/images/team-teddy.webp',
+    portrait: '/images/team-teddy',
   },
   {
     name: 'Hossain',
     role: 'Growth & partnerships',
     line: 'Makes sure what we build gets found and used.',
     initial: 'H',
-    portrait: '/images/team-hossain.webp',
+    portrait: '/images/team-hossain',
   },
 ]
 
