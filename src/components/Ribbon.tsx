@@ -2,6 +2,14 @@ import { Button } from '@ui-sdk/react/button'
 import { useState } from 'react'
 import { TextLoop } from './TextLoop'
 
+const CAPABILITIES = [
+  { label: 'AI agents', icon: 'ai-agents' },
+  { label: 'Workflow automation', icon: 'workflow-automation' },
+  { label: 'Internal tools', icon: 'internal-tools' },
+  { label: 'Shopify ops', icon: 'shopify-ops' },
+  { label: 'Websites', icon: 'websites' },
+]
+
 export function Ribbon() {
   const [paused, setPaused] = useState(false)
 
@@ -45,8 +53,12 @@ export function Ribbon() {
         <div className="shell">
           <span>WE BUILD</span>
           <div>
-            AI agents <span aria-hidden="true">↗</span> Workflow automation <span aria-hidden="true">↗</span> Internal tools{' '}
-            <span aria-hidden="true">↗</span> Shopify ops <span aria-hidden="true">↗</span> Websites
+            {CAPABILITIES.map(({ label, icon }) => (
+              <span key={icon} className="capability">
+                <span className={`capability-icon capability-icon-${icon}`} aria-hidden="true" />
+                {label}
+              </span>
+            ))}
           </div>
         </div>
       </section>
