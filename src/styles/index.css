@@ -17,7 +17,7 @@
 
 @theme {
   --font-sans: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-serif: Lora, Georgia, "Times New Roman", serif;
+  --font-serif: "Geist Serif", "Geist Serif Fallback", Georgia, "Times New Roman", serif;
   --font-display: var(--font-serif);
   --font-wordmark: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

@@ -1,6 +1,6 @@
 # Geist Serif
 
-The /home-v2/ page sets its serif in Geist Serif by Vercel (https://vercel.com/font, https://github.com/vercel/geist-font). public/fonts/geist-serif-400.woff2 is GeistSerif-Regular.woff2 from the geist npm package, version 1.9.2, subset to the Latin range with fontTools (all OpenType features kept, including the stylistic sets ss01 to ss05). This file ships with the built site at /licenses/geist-serif.md.
+The site sets its serif in Geist Serif by Vercel (https://vercel.com/font, https://github.com/vercel/geist-font). public/fonts/geist-serif-400.woff2 is GeistSerif-Regular.woff2 from the geist npm package, version 1.9.2, subset to the Latin range with fontTools (all OpenType features kept, including the stylistic sets ss01 to ss05). This file ships with the built site at /licenses/geist-serif.md.
 
 Geist Serif is licensed under the SIL Open Font License, Version 1.1, as follows.
 
