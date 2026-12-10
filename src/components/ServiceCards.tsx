@@ -82,7 +82,7 @@ export function ServiceCards({ onStartBrief }: { onStartBrief: () => void }) {
                 </p>
               </div>
               <div className="service-band-icon">
-                <img src={band.image} alt={band.imageAlt} width={640} height={640} loading="lazy" decoding="async" />
+                <img src={band.image} alt={band.imageAlt} width={560} height={560} loading="lazy" decoding="async" />
               </div>
             </article>
           ))}

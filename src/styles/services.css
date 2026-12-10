@@ -319,7 +319,6 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
-  clip-path: inset(2% round 22%);
 }
 @media (max-width: 767px) {
   .service-band-icon {

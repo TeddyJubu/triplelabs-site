@@ -43,7 +43,7 @@ export const SERVICE_BANDS: ServiceBand[] = [
     label: 'AI assistants',
     tone: 'orange',
     image: '/images/service-icons/ai-assistants.webp',
-    imageAlt: 'Friendly waving robot with a sparkle for AI assistance',
+    imageAlt: 'Glowing orange robot with a star on its chest, for AI assistants',
     description:
       'We connect your AI to your documents, tools and data, with clear limits on what it can see and do.',
     example: '“What’s our returns policy?” You get the answer, with a link to the doc it came from.',
@@ -53,8 +53,8 @@ export const SERVICE_BANDS: ServiceBand[] = [
     title: 'Hand off the whole job, not just one step.',
     label: 'AI agents',
     tone: 'paper',
-    image: '/images/service-icons/multi-step-tasks.webp',
-    imageAlt: 'Three connected blocks with a smiling face for multi-step tasks',
+    image: '/images/service-icons/ai-agents.webp',
+    imageAlt: 'Hooded character working on a glowing tablet, for AI agents',
     description:
       'Agents that research, compare and prepare work across several steps, then bring it back for your sign-off.',
     example:
@@ -65,8 +65,8 @@ export const SERVICE_BANDS: ServiceBand[] = [
     title: 'Every reply drafted before you open the ticket.',
     label: 'Customer support',
     tone: 'yellow',
-    image: '/images/service-icons/customer-help.webp',
-    imageAlt: 'Smiling speech bubble wearing a headset for customer help',
+    image: '/images/service-icons/customer-support.webp',
+    imageAlt: 'Cheerful character in a headset waving from a laptop, for customer support',
     description:
       'We read the question, pull the order and your policies, and draft the answer. Your team checks it and hits send.',
     example: 'A return request comes in. The order, the rule and a ready reply are already waiting.',
@@ -76,8 +76,8 @@ export const SERVICE_BANDS: ServiceBand[] = [
     title: 'Never copy-paste the same thing twice.',
     label: 'Workflow automation',
     tone: 'ink',
-    image: '/images/service-icons/automation.webp',
-    imageAlt: 'Smiling lightning bolt with circular arrows for everyday automation',
+    image: '/images/service-icons/workflow-automation.webp',
+    imageAlt: 'Character with a tablet tapping through a play, check and mail flow, for workflow automation',
     description:
       'We wire the tools you already use together so data moves on its own, with AI only where it actually helps.',
     example: 'A form is submitted, the lead lands in your CRM, and a follow-up task is assigned.',
@@ -87,8 +87,8 @@ export const SERVICE_BANDS: ServiceBand[] = [
     title: 'Your store’s back office, in one view.',
     label: 'Shopify & ecommerce',
     tone: 'sage',
-    image: '/images/service-icons/online-shops.webp',
-    imageAlt: 'Smiling orange shopping bag for online shops',
+    image: '/images/service-icons/shopify-ecommerce.webp',
+    imageAlt: 'Lilac character with a Shopify bag and shopping cart cards, for Shopify and ecommerce',
     description: 'Orders, messages and stock issues together, built for Shopify and the tools around it.',
     example: 'A customer asks “where’s my order?”, and the message and the order sit side by side.',
     benefit: 'Your team always knows what needs attention next.',
@@ -98,7 +98,7 @@ export const SERVICE_BANDS: ServiceBand[] = [
     label: 'Research',
     tone: 'blue',
     image: '/images/service-icons/research.webp',
-    imageAlt: 'Friendly magnifying glass for research',
+    imageAlt: 'Purple character with a magnifying glass and a report, for research',
     description:
       'Research helpers that pull from sources you trust and turn them into a clear, linked report.',
     example: 'See what your competitors offer and charge, in one comparison table.',
@@ -108,8 +108,8 @@ export const SERVICE_BANDS: ServiceBand[] = [
     title: 'Software shaped around how you work.',
     label: 'Websites & internal tools',
     tone: 'peach',
-    image: '/images/service-icons/websites-tools.webp',
-    imageAlt: 'Smiling browser window and pointer for websites and tools',
+    image: '/images/service-icons/websites-internal-tools.webp',
+    imageAlt: 'Character coding on a laptop beside browser and terminal windows, for websites and internal tools',
     description: 'Websites your customers enjoy, and internal tools your team actually uses.',
     example:
       'Jobs scattered across WhatsApp and spreadsheets become one board with every job, its owner and its next step.',
