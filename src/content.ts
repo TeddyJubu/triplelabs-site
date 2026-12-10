@@ -320,7 +320,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
 ]
 
 export const NAV_LINKS: [href: string, label: string][] = [
-  ['/#services', 'Services'],
-  ['/#studio', 'Studio'],
-  ['/#faq', 'FAQ'],
+  ['#services', 'Services'],
+  ['#studio', 'Studio'],
+  ['#faq', 'FAQ'],
 ]
