@@ -13,18 +13,19 @@ npm run typecheck  # type-check only
 npm run lint       # oxlint
 ```
 
-`dist/` is a static site: host it on any static host (Cloudflare Pages, Netlify, Vercel, S3, nginx). The app has one route, `/`.
+`dist/` is a static site: host it on any static host (Cloudflare Pages, Netlify, Vercel, S3, nginx). The app has two pages: `/` and `/home-v2/`, the same homepage set in Geist Serif instead of Lora (noindex, not linked from the site).
 
 ## Structure
 
 - `index.html`: metadata, social cards, JSON-LD and the no-JS fallback.
+- `home-v2/index.html` and `src/home-v2.tsx`: the `/home-v2/` entry. It renders the same app, adds the `home-v2` class to `<html>` and loads `src/styles/home-v2.css`, which points the `--font-serif` token at Geist Serif.
 - `src/App.tsx`: page composition, the brief/notice/system-example modals and the WebMCP tools.
 - `src/components/`: one component per section (`Header`, `Hero`, `Ribbon`, `ServiceCards`, `Picker`, `SystemExamples` (hidden), `Process`, `Studio`, `People`, `FAQ`, `FinalCTA`, `Footer`, `QuestionsWidget`, `BriefModal`) plus the effects they use (`BlurText` with Motion, `TextLoop` with GSAP, `DitherVeil` with OGL/WebGL2, `CursorGrid` with canvas 2D).
 - Interactive behaviour (the modals, Questions widget, getting-started tabs, FAQ accordion, header nav and mobile menu, copy button) comes from [ui-sdk](https://ui-sdk.dev) (`@ui-sdk/react` and `@ui-sdk/core`, pinned to an exact beta); the site's own CSS styles every part.
 - `src/content.ts`: services, FAQs, team, process steps and contact details.
 - `src/lib/brief.ts`: brief validation and formatting. `src/lib/webmcp.ts`: tools registered with `document.modelContext` when the browser supports WebMCP.
 - `src/styles/`: Tailwind v4 entry (`index.css`) and the site's hand-written CSS, split by area.
-- `public/`: fonts (Lora, IBM Plex Mono, Instrument Serif, self-hosted), images, icons and the web manifest.
+- `public/`: fonts (Lora, IBM Plex Mono, Instrument Serif and, for `/home-v2/`, Geist Serif, all self-hosted), images, icons, licences and the web manifest.
 
 ## Project brief form
 

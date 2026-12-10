@@ -10,5 +10,11 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 650,
+    rollupOptions: {
+      input: {
+        index: fileURLToPath(new URL('./index.html', import.meta.url)),
+        homeV2: fileURLToPath(new URL('./home-v2/index.html', import.meta.url)),
+      },
+    },
   },
 })
