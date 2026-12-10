@@ -7,3 +7,4 @@ dist-ssr
 .vite
 coverage
 npm-debug.log*
+.wrangler

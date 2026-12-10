@@ -1,0 +1,11 @@
+{
+  "name": "triplelabs-site",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    { "pattern": "triplelabs.dev", "custom_domain": true },
+    { "pattern": "www.triplelabs.dev", "custom_domain": true }
+  ]
+}
