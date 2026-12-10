@@ -2562,13 +2562,16 @@ body:before {
   line-height: 1.5;
 }
 .team-card--initials {
+  --team-tile: #76dc99;
   color: #243327;
   background: #88e2a9;
 }
 .team-card--initials:nth-child(2) {
+  --team-tile: #f96e19;
   background: #fc853b;
 }
 .team-card--initials:nth-child(3) {
+  --team-tile: #9e77fa;
   background: #ad8dfc;
 }
 .team-card--initials:after {
@@ -2620,6 +2623,7 @@ body:before {
 .team-portrait--tile {
   aspect-ratio: 1;
   z-index: 0;
+  background-color: var(--team-tile);
   object-fit: contain;
   filter: none;
   clip-path: inset(3.5% round 20%);
