@@ -275,10 +275,10 @@
 .service-band-details > div:first-child h4 {
   font-family: var(--font-serif, var(--font-display));
   font-synthesis: none;
-  font-size: clamp(1.25rem, 1rem + 0.6vw, 1.375rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.375rem, 1.1rem + 0.66vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 .service-band-example h4,
 .service-band-benefit strong {
@@ -305,9 +305,9 @@
   padding-top: 24px;
   border-top: 1px solid currentColor;
   color: inherit;
-  font-family: var(--font-serif, var(--font-display));
+  font-family: var(--font-wordmark);
   font-synthesis: none;
-  font-size: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.35vw, 1.375rem);
   font-style: italic;
   line-height: 1.4;
   letter-spacing: 0;
