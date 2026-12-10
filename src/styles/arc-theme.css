@@ -1,5 +1,6 @@
 :root {
-  --font-display: Lora, Georgia, "Times New Roman", serif;
+  --font-serif: Lora, Georgia, "Times New Roman", serif;
+  --font-display: var(--font-serif);
   --font-body: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --background: var(--paper);
   --surface: #fdfdf8;
