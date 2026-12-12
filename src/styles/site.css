@@ -367,6 +367,7 @@ a:focus-visible {
   font-family: var(--font-mono);
   letter-spacing: 1px;
   color: var(--muted);
+  white-space: nowrap;
   font-size: 9px;
 }
 .capability-strip .shell > div {
@@ -377,9 +378,34 @@ a:focus-visible {
   font-weight: 500;
   display: flex;
 }
-.capability-strip .shell > div span {
-  color: var(--orange);
-  font-size: 20px;
+.capability {
+  white-space: nowrap;
+  align-items: center;
+  gap: 10px;
+  display: inline-flex;
+}
+.capability-icon {
+  background-color: var(--orange);
+  width: 22px;
+  height: 22px;
+  flex: none;
+  -webkit-mask: var(--capability-icon) center / contain no-repeat;
+  mask: var(--capability-icon) center / contain no-repeat;
+}
+.capability-icon-ai-agents {
+  --capability-icon: url('/icons/icons8/ai-agents.png');
+}
+.capability-icon-workflow-automation {
+  --capability-icon: url('/icons/icons8/workflow-automation.png');
+}
+.capability-icon-internal-tools {
+  --capability-icon: url('/icons/icons8/internal-tools.png');
+}
+.capability-icon-shopify-ops {
+  --capability-icon: url('/icons/icons8/shopify-ops.png');
+}
+.capability-icon-websites {
+  --capability-icon: url('/icons/icons8/websites.png');
 }
 .section {
   padding-block: 105px;
@@ -1260,7 +1286,8 @@ a:focus-visible {
     font-size: 6px;
   }
   .capability-strip .shell > div {
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
     font-size: 14px;
   }
   .service-row {
@@ -1402,13 +1429,17 @@ a:focus-visible {
   }
   .capability-strip .shell > div {
     letter-spacing: -0.3px;
-    justify-content: space-between;
-    gap: 6px;
+    justify-content: flex-start;
+    gap: 12px 18px;
     width: 100%;
     font-size: 11px;
   }
-  .capability-strip .shell > div span {
-    font-size: 14px;
+  .capability {
+    gap: 6px;
+  }
+  .capability-icon {
+    width: 16px;
+    height: 16px;
   }
   .section {
     padding-block: 65px;
