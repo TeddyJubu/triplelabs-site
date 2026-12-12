@@ -367,6 +367,7 @@ a:focus-visible {
   font-family: var(--font-mono);
   letter-spacing: 1px;
   color: var(--muted);
+  white-space: nowrap;
   font-size: 9px;
 }
 .capability-strip .shell > div {
@@ -378,6 +379,7 @@ a:focus-visible {
   display: flex;
 }
 .capability {
+  white-space: nowrap;
   align-items: center;
   gap: 10px;
   display: inline-flex;
@@ -1284,7 +1286,8 @@ a:focus-visible {
     font-size: 6px;
   }
   .capability-strip .shell > div {
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
     font-size: 14px;
   }
   .service-row {
@@ -1426,18 +1429,12 @@ a:focus-visible {
   }
   .capability-strip .shell > div {
     letter-spacing: -0.3px;
-    justify-content: space-between;
-    gap: 6px;
+    justify-content: flex-start;
+    gap: 12px 18px;
     width: 100%;
     font-size: 11px;
   }
-  .capability-strip .shell > div {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 12px 18px;
-  }
   .capability {
-    white-space: nowrap;
     gap: 6px;
   }
   .capability-icon {

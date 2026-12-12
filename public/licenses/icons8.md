@@ -10,4 +10,4 @@ The five icons in the "We build" strip (src/components/Ribbon.tsx, styled in src
 | public/icons/icons8/shopify-ops.png | Shopify | PIkrB3sbBDNs |
 | public/icons/icons8/websites.png | Domain | DuuipuI9mFC8 |
 
-Icons8's licence (https://icons8.com/license) allows free use with a link to https://icons8.com; a paid Icons8 plan removes the link requirement. The Shopify mark belongs to Shopify Inc. and is used here only to name the platform we work with.
+Triple Labs uses these icons under a paid Icons8 plan (https://icons8.com/license), so the site shows no link-back credit. The Shopify mark belongs to Shopify Inc. and is used here only to name the platform we work with.
