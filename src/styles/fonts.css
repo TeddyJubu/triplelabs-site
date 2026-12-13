@@ -48,3 +48,12 @@
   font-display: swap;
   src: url(/fonts/ibm-plex-mono-300.woff2) format("woff2");
 }
+/* SemiBold sits under its own family name and is used only by the footer wordmark: adding it to "IBM Plex Mono" itself would
+   turn every 550-weight label on the site (nav, buttons) semibold through font matching. */
+@font-face {
+  font-family: "IBM Plex Mono SemiBold";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/ibm-plex-mono-600.woff2) format("woff2");
+}
