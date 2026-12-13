@@ -13,7 +13,7 @@ npm run typecheck  # type-check only
 npm run lint       # oxlint
 ```
 
-`dist/` is a static site: host it on any static host (Cloudflare Pages, Netlify, Vercel, S3, nginx). `public/_redirects` sends the retired `/home-v2/` preview to `/` with a 301. `/v3/` is a temporary character study (noindex, not linked from the site): six takes on the hero bot on one page. `/v3/hero/` is the homepage with the whole cast wandering through the hero (`troupe.js`), talking in Playpen Sans, under a typed headline that rotates every 30 seconds (`TypedHeadline.tsx`); `/v3/hero/?bot=<id>` shows just one of them. Pen words stay on `/` only.
+`dist/` is a static site: host it on any static host (Cloudflare Pages, Netlify, Vercel, S3, nginx). `public/_redirects` sends the retired `/home-v2/` preview to `/` with a 301. `/v3/` is a temporary character study (noindex, not linked from the site): six takes on the hero bot on one page. The homepage (`data-hero-bot="troupe"` on `<html>` in `index.html`) has the whole cast wandering through the hero (`troupe.js`), talking in Playpen Sans, under a typed headline that rotates every 30 seconds (`TypedHeadline.tsx`); `/v3/hero/?bot=<id>` shows the homepage with just one of them. Without `data-hero-bot`, the hero falls back to the classic bot with its pen words and blur-in headline.
 
 ## Structure
 
