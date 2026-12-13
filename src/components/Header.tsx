@@ -10,7 +10,6 @@ import styles from './Header.module.css'
 /** Matches the site's mobile breakpoint; the stylesheet collapses the bar at the same width. */
 const COLLAPSED_QUERY = '(max-width: 767px)'
 const enter = [...motionTokens.ease.enter] as [number, number, number, number]
-const STATUS = 'Taking new projects'
 
 /** The three bars of the Triple Labs mark, drawn as vectors so the chip can tint them. */
 function LogoMark() {
@@ -78,10 +77,6 @@ export function Header({ onStartBrief }: { onStartBrief: () => void }) {
       <Popover modal open={menuOpen} onOpenChange={setMenuOpen}>
         <div className={`${styles.inner} shell`}>
           <div className={styles.bar}>
-            <p className={`${styles.pill} ${styles.status} glass-panel`}>
-              <span className={styles.statusDot} aria-hidden="true" />
-              {STATUS}
-            </p>
             <div className={`${styles.pill} ${styles.navPill} glass-panel`}>
               <a className={styles.mark} aria-label="Triple Labs home" href="/">
                 <LogoMark />
@@ -170,10 +165,6 @@ export function Header({ onStartBrief }: { onStartBrief: () => void }) {
                   <ArrowUpRightIcon />
                 </a>
               </motion.div>
-              <motion.p className={styles.sheetStatus} {...rowMotion(NAV_LINKS.length + 1)}>
-                <span className={styles.statusDot} aria-hidden="true" />
-                {STATUS}
-              </motion.p>
               {/* Focus stays inside the open sheet, so the sheet carries its own close button for keyboard users. It shows only
                   while it has keyboard focus; pointer and touch users close the sheet with the X in the bar or a tap outside. */}
               <PopoverClose className={`${styles.sheetRow} ${styles.sheetClose}`}>
