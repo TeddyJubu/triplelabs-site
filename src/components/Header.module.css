@@ -1,8 +1,9 @@
 /* Three floating glass islands over the page: the studio's status, the mark with the section links, and the ways to get in touch.
-   The header keeps its sticky slot in the flow so nothing below it moves; only the islands take the pointer. */
-.header { z-index: 20; }
+   The header keeps its sticky slot in the flow so nothing below it moves; only the islands and the menu take the pointer,
+   so the page stays clickable through the gaps between them. */
+.header { z-index: 20; pointer-events: none; }
 .inner { position: relative; }
-.bar { display: flex; height: 96px; align-items: center; justify-content: space-between; gap: 16px; pointer-events: none; }
+.bar { display: flex; height: 96px; align-items: center; justify-content: space-between; gap: 16px; }
 
 .pill { display: flex; flex-shrink: 0; align-items: center; height: 48px; margin: 0; border-radius: var(--radius-button); pointer-events: auto; }
 
@@ -52,11 +53,14 @@
   right: 20px;
   left: 20px;
   display: grid;
+  pointer-events: auto;
   grid-template-rows: 1fr;
   transition: grid-template-rows var(--duration-spring) var(--ease-spring), opacity var(--duration-spring) var(--ease-spring);
 }
 .sheet:is([data-starting-style], [data-ending-style]) { grid-template-rows: 0fr; opacity: 0; }
-.sheetInner { display: flex; min-height: 0; flex-direction: column; overflow: hidden; border-radius: 22px; padding: 4px 18px 14px; }
+.sheetInner { display: flex; min-height: 0; max-height: calc(100dvh - 80px); flex-direction: column; overflow: hidden; border-radius: 22px; }
+/* On a short screen the rows scroll inside the card while the page behind stays locked. */
+.sheetScroll { display: flex; min-height: 0; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 4px 18px 14px; }
 .sheetList { margin: 0; padding: 0; list-style: none; }
 .sheetRow { display: flex; width: 100%; align-items: center; justify-content: space-between; border: 0; border-bottom: 1px solid var(--line); padding: 17px 5px; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .sheetRow:focus-visible { outline-offset: -2px; border-radius: 10px; }

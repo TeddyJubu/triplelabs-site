@@ -133,51 +133,53 @@ export function Header({ onStartBrief }: { onStartBrief: () => void }) {
         <PopoverContent inline className={styles.sheet} aria-label="Menu">
           <AfterUnmount run={followHash} />
           <nav className={`${styles.sheetInner} glass-panel`} aria-label="Mobile navigation">
-            <ul className={styles.sheetList}>
-              {NAV_LINKS.map(([href, label], index) => (
-                <motion.li key={href} {...rowMotion(index)}>
-                  <a
-                    className={styles.sheetRow}
-                    href={href}
-                    onClick={(event) => {
-                      deferHash(event, href)
-                      setMenuOpen(false)
-                    }}
-                  >
-                    <span>{label}</span>
-                    <ArrowUpRightIcon />
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-            <motion.div className={styles.sheetActions} {...rowMotion(NAV_LINKS.length)}>
-              <button
-                type="button"
-                className={`${styles.action} ${styles.sheetRow}`}
-                onClick={() => {
-                  setMenuOpen(false)
-                  onStartBrief()
-                }}
-              >
-                Start a project <ArrowUpRightIcon />
-              </button>
-              <a className={styles.sheetRow} href={MAILTO} aria-label={`Email ${CONTACT_EMAIL}`}>
-                <span className={styles.sheetEmail}>
-                  <span className={styles.emailIcon} aria-hidden="true" />
-                  {CONTACT_EMAIL}
-                </span>
-                <ArrowUpRightIcon />
-              </a>
-            </motion.div>
-            <motion.p className={styles.sheetStatus} {...rowMotion(NAV_LINKS.length + 1)}>
-              <span className={styles.statusDot} aria-hidden="true" />
-              {STATUS}
-            </motion.p>
-            {/* Focus stays inside the open sheet, so the sheet carries its own close button for keyboard users. It shows only
-                while it has keyboard focus; pointer and touch users close the sheet with the X in the bar or a tap outside. */}
-            <PopoverClose className={`${styles.sheetRow} ${styles.sheetClose}`}>
-              Close menu <XIcon />
-            </PopoverClose>
+            <div className={styles.sheetScroll}>
+              <ul className={styles.sheetList}>
+                {NAV_LINKS.map(([href, label], index) => (
+                  <motion.li key={href} {...rowMotion(index)}>
+                    <a
+                      className={styles.sheetRow}
+                      href={href}
+                      onClick={(event) => {
+                        deferHash(event, href)
+                        setMenuOpen(false)
+                      }}
+                    >
+                      <span>{label}</span>
+                      <ArrowUpRightIcon />
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+              <motion.div className={styles.sheetActions} {...rowMotion(NAV_LINKS.length)}>
+                <button
+                  type="button"
+                  className={`${styles.action} ${styles.sheetRow}`}
+                  onClick={() => {
+                    setMenuOpen(false)
+                    onStartBrief()
+                  }}
+                >
+                  Start a project <ArrowUpRightIcon />
+                </button>
+                <a className={styles.sheetRow} href={MAILTO} aria-label={`Email ${CONTACT_EMAIL}`}>
+                  <span className={styles.sheetEmail}>
+                    <span className={styles.emailIcon} aria-hidden="true" />
+                    {CONTACT_EMAIL}
+                  </span>
+                  <ArrowUpRightIcon />
+                </a>
+              </motion.div>
+              <motion.p className={styles.sheetStatus} {...rowMotion(NAV_LINKS.length + 1)}>
+                <span className={styles.statusDot} aria-hidden="true" />
+                {STATUS}
+              </motion.p>
+              {/* Focus stays inside the open sheet, so the sheet carries its own close button for keyboard users. It shows only
+                  while it has keyboard focus; pointer and touch users close the sheet with the X in the bar or a tap outside. */}
+              <PopoverClose className={`${styles.sheetRow} ${styles.sheetClose}`}>
+                Close menu <XIcon />
+              </PopoverClose>
+            </div>
           </nav>
         </PopoverContent>
       </Popover>
