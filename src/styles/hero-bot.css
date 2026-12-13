@@ -1,0 +1,48 @@
+/* The hero artwork slot holds the fluffy three.js bot (src/components/hero-bot). */
+.hero-artwork--bot {
+  position: relative;
+}
+
+/* the canvas overhangs the slot so the antenna, arms and reactions are never cropped */
+.hero-bot {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+}
+.hero-bot canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* a still of the bot shows at first paint, then cross-fades to the live one */
+.hero-bot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/images/hero-bot-poster.webp") center / contain no-repeat;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-artwork.bot-live .hero-bot canvas {
+  opacity: 1;
+}
+.hero-artwork.bot-live .hero-bot::before {
+  opacity: 0;
+}
+
+.hero.bot-hover {
+  cursor: pointer;
+}
+
+/* handwritten jobs drift out from behind the bot (drawn by penWords.js) */
+.hero-pen {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* the overhang must not create sideways scrolling on narrow screens */
+.hero {
+  overflow-x: clip;
+}
