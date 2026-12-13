@@ -25,6 +25,10 @@
   background: url("/images/hero-bot-poster.webp") center / contain no-repeat;
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* a page trying another character from the cast (data-hero-bot on <html>) has no still of it */
+[data-hero-bot] .hero-bot::before {
+  display: none;
+}
 .hero-artwork.bot-live .hero-bot canvas {
   opacity: 1;
 }
@@ -36,6 +40,76 @@
   cursor: pointer;
 }
 
+/* the troupe (troupe.js): the whole cast comes and goes across the page, each in its own canvas */
+.hero-troupe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.troupe-actor {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+[data-hero-bot="troupe"] .hero {
+  overflow-x: visible;
+}
+[data-hero-bot="troupe"] #root {
+  overflow-x: clip;
+}
+
+/* what a character says, in handwriting inside a pen-drawn outline beside its head (placed by heroBot.js) */
+.bot-say {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: 40%;
+  padding: 0.55em 1em 0.6em;
+  color: var(--ink);
+  font: 400 14px/1.2 "Playpen Sans", var(--font-wordmark);
+  text-wrap: balance;
+  opacity: 0;
+  translate: -100% -100%;
+  scale: 0.7;
+  transform-origin: 100% 100%;
+  transition: opacity 0.18s ease, scale 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bot-say svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  z-index: -1;
+}
+.bot-say svg path:first-child {
+  fill: var(--bot-skin, transparent);
+}
+.bot-say svg path + path {
+  stroke-width: 1.1;
+  opacity: 0.5;
+}
+.bot-say.is-right {
+  translate: 0 -100%;
+  transform-origin: 0 100%;
+}
+.bot-say.is-on {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-say {
+    scale: 1;
+    transition: opacity 0.18s ease;
+  }
+}
+
 /* handwritten jobs drift out from behind the bot (drawn by penWords.js) */
 .hero-pen {
   position: absolute;
@@ -45,4 +119,53 @@
 /* the overhang must not create sideways scrolling on narrow screens */
 .hero {
   overflow-x: clip;
+}
+
+/* in the hero the bubbles sit under a very large headline, so they are set larger than on the cast page */
+@media (min-width: 720px) {
+  .hero .bot-say {
+    font-size: 16px;
+  }
+}
+
+/* the prototype headline spans about four fifths of the window and its two lines sit at mid height of the first screen */
+@media (min-width: 768px) {
+  [data-hero-bot] .hero.hero-centered {
+    --typed-size: clamp(68px, 9.6vw, 220px);
+    --typed-half: calc(var(--typed-size) * 1.03);
+    --hero-top: 96px;
+    padding-top: 0;
+  }
+  [data-hero-bot] .hero-centered .typed-headline {
+    width: 94vw;
+    max-width: none;
+    margin: max(16px, calc(50svh - var(--hero-top) - var(--typed-half))) calc(50% - 47vw) 20px;
+    font-size: var(--typed-size);
+  }
+  /* the characters stand in front of the headline with their bottom tenth below the fold of the first screen */
+  [data-hero-bot] .hero-centered .hero-artwork {
+    z-index: 1;
+    margin-top: min(0px, calc(50svh - 322px - var(--typed-half)));
+  }
+}
+
+/* the prototype headline is set in deep green; the highlighted phrase keeps the site's orange */
+.hero-centered h1.typed-headline {
+  color: #324739;
+}
+
+/* the prototype headline is typed out; the caret takes no room so the words never shift */
+.typed-caret {
+  display: inline-block;
+  width: 0;
+  height: 0.78em;
+  margin-right: -0.045em;
+  border-left: 0.045em solid var(--ink);
+  vertical-align: -0.06em;
+}
+.typed-caret.is-resting {
+  animation: typed-caret-blink 1.1s steps(1) infinite;
+}
+@keyframes typed-caret-blink {
+  50% { opacity: 0; }
 }
