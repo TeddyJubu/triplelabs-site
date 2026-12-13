@@ -45,14 +45,19 @@ export function Footer() {
       name="Triple Labs"
       brandHref="#top"
       logo={
-        <img
-          className="tl-footer-logo"
-          src="/images/triple-labs-horizontal.svg?v=4"
-          alt=""
-          width={292}
-          height={64}
-          decoding="async"
-        />
+        <span className="tl-footer-brand" aria-hidden="true">
+          <span className="tl-footer-chip">
+            <img src="/images/logo-mark.svg?v=5" alt="" width={26} height={26} decoding="async" />
+          </span>
+          <img
+            className="tl-footer-wordmark"
+            src="/images/triple-labs-wordmark.svg?v=5"
+            alt=""
+            width={1034}
+            height={218}
+            decoding="async"
+          />
+        </span>
       }
       tagline="AI and software that take the busywork off small teams."
       columns={COLUMNS}
