@@ -8,6 +8,8 @@
   --line: #dcded4;
   --orange: #b94628;
   --green-dark: #344b3c;
+  --beige: #e6d6ba;
+  --beige-deep: #d8c4a1;
   --radius-button: 9999px;
   background: #f5f4ee;
 }
@@ -2547,17 +2549,9 @@ body:before {
   line-height: 1.5;
 }
 .team-card--initials {
-  --team-tile: #76dc99;
+  --team-tile: var(--beige-deep);
   color: #243327;
-  background: #88e2a9;
-}
-.team-card--initials:nth-child(2) {
-  --team-tile: #f96e19;
-  background: #fc853b;
-}
-.team-card--initials:nth-child(3) {
-  --team-tile: #9e77fa;
-  background: #ad8dfc;
+  background: var(--beige);
 }
 .team-card--initials:after {
   background: 0 0;
