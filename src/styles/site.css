@@ -63,25 +63,11 @@ a:focus-visible {
 }
 .site-header {
   z-index: 20;
-  border-bottom: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  background: #f5f4eef5;
   position: sticky;
   top: 0;
 }
 .site-header > .shell {
   height: 96px;
-}
-.brand {
-  align-items: center;
-  display: inline-flex;
-}
-.brand-logo {
-  object-fit: contain;
-  width: 190px;
-  height: auto;
-  display: block;
 }
 .desktop-nav {
   align-items: center;
@@ -95,19 +81,6 @@ a:focus-visible {
 }
 .desktop-nav a:hover {
   color: var(--orange);
-}
-.header-cta {
-  border: 1px solid #9d9f96;
-  border-radius: var(--radius-button);
-  align-items: center;
-  gap: 28px;
-  padding: 11px 17px;
-  font-size: 13px;
-  transition: background 0.2s;
-  display: flex;
-}
-.header-cta:hover {
-  background: #e8e8de;
 }
 .mobile-toggle,
 .mobile-nav {
@@ -1333,19 +1306,8 @@ a:focus-visible {
   .site-header > .shell {
     height: 76px;
   }
-  .brand-logo {
-    width: 140px;
-    height: auto;
-  }
   .desktop-nav {
     display: none;
-  }
-  .header-cta {
-    gap: 16px;
-    margin-left: auto;
-    margin-right: 12px;
-    padding: 8px 11px;
-    font-size: 11px;
   }
   .mobile-toggle {
     display: inline-flex;
@@ -1604,9 +1566,6 @@ a:focus-visible {
   }
   .hero-actions .text-link {
     font-size: 9px;
-  }
-  .header-cta {
-    gap: 8px;
   }
   .project-visual {
     height: 255px;
@@ -2389,10 +2348,6 @@ body:before {
   bottom: 0;
   left: 0;
 }
-.site-header {
-  -webkit-backdrop-filter: blur(18px);
-  background: #f0f2e7c9;
-}
 .work-section,
 .studio-section,
 .contact-section {
@@ -2857,22 +2812,11 @@ body:before {
   }
 }
 @media (max-width: 767px) {
-  .header-cta {
-    flex-shrink: 0;
-    gap: 8px;
-    min-height: 44px;
-    margin-right: 8px;
-    padding: 10px 12px;
-    font-size: 14px;
-  }
   .mobile-toggle {
     flex-shrink: 0;
     width: 44px;
     min-width: 44px;
     height: 44px;
-  }
-  .site-header .brand {
-    flex-shrink: 0;
   }
   .hero-copy > p,
   .section-heading p,
@@ -2936,14 +2880,6 @@ body:before {
   }
 }
 @media (max-width: 380px) {
-  .header-cta {
-    gap: 6px;
-    margin-right: 4px;
-    padding-inline: 8px;
-  }
-  .header-cta > svg {
-    display: none;
-  }
   .process-grid {
     grid-template-columns: 1fr;
   }
@@ -3220,16 +3156,6 @@ body:before {
 }
 .project-photo .project-open {
   z-index: 2;
-}
-@media (max-width: 374px) {
-  .site-header .brand-logo {
-    width: 112px;
-  }
-  .header-cta {
-    gap: 5px;
-    margin-right: 8px;
-    padding-inline: 8px;
-  }
 }
 .brief-honeypot {
   clip-path: inset(50%);

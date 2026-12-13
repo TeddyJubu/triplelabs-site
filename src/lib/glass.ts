@@ -1,4 +1,4 @@
-const GLASS_SELECTOR = '.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher'
+const GLASS_SELECTOR = '.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher'
 
 export function trackGlassHighlight() {
   const pointer = window.matchMedia('(hover: hover) and (pointer: fine)')
