@@ -1,6 +1,6 @@
 /* Glass surface for the site's buttons.
    Variants: ink (.button-dark), rust (.button-orange) and clear (.ask-launcher).
-   The .glass-* classes let any other control opt in; .glass-panel is the still version of clear for surfaces that are not buttons. Only the surface changes: size, padding, radius and text stay with each button's own rules.
+   The .glass-* classes let any other control opt in; .glass-panel is a still frosted surface for things that are not buttons. Only the surface changes: size, padding, radius and text stay with each button's own rules.
    The selector list is mirrored in src/lib/glass.ts for the pointer-following highlight. */
 :root {
   --glass-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -120,17 +120,29 @@
   transition: opacity 0.45s var(--glass-ease);
 }
 
-/* A still island: denser than the clear button so ink text holds over dark and coloured sections, with a soft lip along its bottom edge. */
+/* Frosted glass for still surfaces: a light translucent tint that lets the page show through, heavily blurred and saturated,
+   with a fine top highlight and inner border, a soft shadow and the site's paper grain. The tint stays light enough that ink text
+   holds AA over the dark Studio section as well as the light ones. */
 .glass-panel {
-  --glass-fill: rgb(250 249 244 / 0.84);
-  --glass-deep: rgb(36 39 35 / 0.09);
+  --glass-frost: 20px;
+  --glass-saturate: 180%;
+  --glass-fill: rgb(246 245 239 / 0.62);
+  --glass-solid: #f3f2ec;
+  --glass-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0.06) 55%, transparent 100%);
+  --glass-depth: linear-gradient(180deg, transparent 60%, rgb(36 39 35 / 0.04) 100%);
+  --glass-rim: linear-gradient(170deg, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.35) 45%, rgb(36 39 35 / 0.14) 100%);
   box-shadow:
-    inset 1px 1px 0 var(--glass-highlight),
-    inset 0 8px 12px -8px var(--glass-inner),
-    inset 0 -2px 0 rgb(36 39 35 / 0.07),
-    inset 0 -10px 16px -10px var(--glass-deep),
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    inset 0 -1px 0 rgb(36 39 35 / 0.06),
     0 1px 2px rgb(36 39 35 / 0.08),
-    0 14px 32px -14px var(--glass-glow);
+    0 10px 30px -12px rgb(36 39 35 / 0.3);
+}
+
+.glass-panel::after {
+  background: url(/images/paper-grain.svg) 0 0 / 240px 240px;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
 }
 
 :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher):hover {
