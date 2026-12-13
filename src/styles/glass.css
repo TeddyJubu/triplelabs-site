@@ -1,6 +1,6 @@
 /* Glass surface for the site's buttons.
-   Variants: ink (.button-dark), rust (.button-orange) and clear (.header-cta, .ask-launcher).
-   The .glass-* classes let any other control opt in. Only the surface changes: size, padding, radius and text stay with each button's own rules.
+   Variants: ink (.button-dark), rust (.button-orange) and clear (.ask-launcher).
+   The .glass-* classes let any other control opt in; .glass-panel is the still version of clear for surfaces that are not buttons. Only the surface changes: size, padding, radius and text stay with each button's own rules.
    The selector list is mirrored in src/lib/glass.ts for the pointer-following highlight. */
 :root {
   --glass-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -43,7 +43,7 @@
 }
 
 .glass-clear,
-.header-cta,
+.glass-panel,
 .ask-launcher,
 .contact-button {
   --glass-fill: rgb(253 252 247 / 0.62);
@@ -65,11 +65,11 @@
   --glass-fill-hover: rgb(255 254 250 / 0.88);
 }
 
-:where(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta) {
+:where(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange) {
   position: relative;
 }
 
-:is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher) {
+:is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher) {
   border-color: transparent;
   background-color: var(--glass-fill);
   background-image: var(--glass-sheen), var(--glass-depth);
@@ -89,7 +89,7 @@
     background-color 0.45s var(--glass-ease);
 }
 
-:is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher)::before {
+:is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher)::before {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--glass-border, 1px));
@@ -108,7 +108,7 @@
   transition: opacity 0.45s var(--glass-ease);
 }
 
-:is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher)::after {
+:is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -120,13 +120,26 @@
   transition: opacity 0.45s var(--glass-ease);
 }
 
-:is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):hover {
+/* A still island: denser than the clear button so ink text holds over dark and coloured sections, with a soft lip along its bottom edge. */
+.glass-panel {
+  --glass-fill: rgb(250 249 244 / 0.84);
+  --glass-deep: rgb(36 39 35 / 0.09);
+  box-shadow:
+    inset 1px 1px 0 var(--glass-highlight),
+    inset 0 8px 12px -8px var(--glass-inner),
+    inset 0 -2px 0 rgb(36 39 35 / 0.07),
+    inset 0 -10px 16px -10px var(--glass-deep),
+    0 1px 2px rgb(36 39 35 / 0.08),
+    0 14px 32px -14px var(--glass-glow);
+}
+
+:is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher):hover {
   background-color: var(--glass-fill-hover);
   background-image: var(--glass-sheen), var(--glass-depth);
 }
 
 @media (hover: hover) {
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):hover {
+  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher):hover {
     box-shadow:
       inset 1px 1px 0 var(--glass-highlight),
       inset 0 8px 12px -8px var(--glass-inner),
@@ -134,18 +147,18 @@
       0 20px 44px -14px var(--glass-glow),
       0 8px 20px -8px var(--glass-glow-accent);
   }
-  :is(.glass-ink, .glass-rust, .glass-clear, .header-cta, .ask-launcher):hover {
+  :is(.glass-ink, .glass-rust, .glass-clear, .ask-launcher):hover {
     transform: translateY(-1px);
   }
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):hover::before {
+  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher):hover::before {
     opacity: 1;
   }
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):hover::after {
+  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher):hover::after {
     opacity: 1;
   }
 }
 
-:is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):active {
+:is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher):active {
   transform: translateY(1px) scale(0.985);
   box-shadow:
     inset 1px 1px 0 var(--glass-highlight),
@@ -156,15 +169,15 @@
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher),
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):hover {
+  :is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher),
+  :is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher):hover {
     background-color: var(--glass-solid);
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher),
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):hover {
+  :is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher),
+  :is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher):hover {
     background-color: var(--glass-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -172,18 +185,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):hover,
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):active {
+  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher):hover,
+  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher):active {
     transform: none;
   }
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher)::after {
+  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .ask-launcher)::after {
     display: none;
   }
 }
 
 @media (forced-colors: active) {
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher),
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher):hover {
+  :is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher),
+  :is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher):hover {
     border-color: ButtonText;
     background: ButtonFace;
     color: ButtonText;
@@ -191,8 +204,8 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher)::before,
-  :is(.glass-ink, .glass-rust, .glass-clear, .button-dark, .button-orange, .header-cta, .ask-launcher)::after {
+  :is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher)::before,
+  :is(.glass-ink, .glass-rust, .glass-clear, .glass-panel, .button-dark, .button-orange, .ask-launcher)::after {
     display: none;
   }
 }
