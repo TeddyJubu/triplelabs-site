@@ -1,32 +1,46 @@
 import { ArrowUpRightIcon, SparkleIcon } from '@phosphor-icons/react'
+import { useEffect, useRef } from 'react'
 import { BlurText } from './BlurText'
 import Magnet from './bits/Magnet'
 import { CursorGrid } from './CursorGrid'
-import { DitherVeil } from './DitherVeil'
 import { ScrollRevealWords } from './ScrollRevealWords'
 
 function HeroArtwork() {
+  const slotRef = useRef<HTMLDivElement>(null)
+  const botRef = useRef<HTMLDivElement>(null)
+
+  // the bot and its pen words load once the page has painted; the poster stays if WebGL is unavailable
+  useEffect(() => {
+    const slot = slotRef.current
+    const host = botRef.current
+    if (!slot || !host) return
+    let cancelled = false
+    const cleanups: Array<() => void> = []
+    const start = () => {
+      import('./hero-bot/heroBot.js')
+        .then(({ mountHeroBot }) => { if (!cancelled) cleanups.push(mountHeroBot(host)) })
+        .catch((error) => console.warn('Hero bot unavailable, keeping the still image', error))
+      import('./hero-bot/penWords.js')
+        .then(({ mountPenWords }) => { if (!cancelled) cleanups.push(mountPenWords(slot)) })
+        .catch((error) => console.warn('Hero pen words unavailable', error))
+    }
+    const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 1))
+    const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout
+    let handle = 0
+    const schedule = () => { handle = idle(start, { timeout: 1500 }) }
+    if (document.readyState === 'complete') schedule()
+    else window.addEventListener('load', schedule, { once: true })
+    return () => {
+      cancelled = true
+      window.removeEventListener('load', schedule)
+      cancelIdle(handle)
+      cleanups.forEach((cleanup) => cleanup())
+    }
+  }, [])
+
   return (
-    <div className="hero-artwork">
-      <img
-        src="/images/connected-systems-hero.webp"
-        alt="Interlocking sage glass loops connecting smaller nodes around a terracotta sphere"
-        width={1254}
-        height={1254}
-        fetchPriority="high"
-        decoding="async"
-      />
-      <DitherVeil
-        src="/images/connected-systems-hero.webp"
-        className="hero-dither"
-        pattern="bayer"
-        inkColor="#536136"
-        paperColor="#b7c9aa"
-        levels={4}
-        pixelSize={2}
-        revealRadius={90}
-        wander
-      />
+    <div className="hero-artwork hero-artwork--bot" ref={slotRef}>
+      <div className="hero-bot" ref={botRef} aria-hidden="true" />
     </div>
   )
 }
