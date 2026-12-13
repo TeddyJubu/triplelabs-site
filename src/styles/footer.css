@@ -1,18 +1,46 @@
 .tl-footer {
   --tl-footer-max: calc(min(1280px, 100% - 112px) + 2 * var(--rdf-pad));
 }
-.tl-footer .tl-footer-logo {
-  display: block;
-  width: 176px;
-  height: auto;
+/* The header's mark: the orange trefoil on a round ink chip, with "triple labs." set in IBM Plex Mono beside it at the old logo's height. */
+.tl-footer .tl-footer-brand {
+  --tl-footer-chip: 39px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-.tl-footer .rdf-logo > span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+.tl-footer .tl-footer-chip {
+  display: grid;
+  flex: none;
+  width: var(--tl-footer-chip);
+  height: var(--tl-footer-chip);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -2px 3px rgb(0 0 0 / 0.35),
+    0 2px 6px -2px rgb(36 39 35 / 0.45);
+}
+.tl-footer .tl-footer-chip img {
+  display: block;
+  width: 68%;
+  height: 68%;
+}
+.tl-footer .tl-footer-wordmark {
+  font-family: "IBM Plex Mono SemiBold", var(--font-mono);
+  font-size: calc(var(--tl-footer-chip) * 0.64);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
   white-space: nowrap;
+  color: var(--ink);
+}
+.tl-footer .tl-footer-period {
+  color: var(--orange);
+}
+/* The wordmark is the link's text, so the footer component's own name label stays out of the way. */
+.tl-footer .rdf-logo > span:not(.tl-footer-brand) {
+  display: none;
 }
 .tl-footer .rdf-tag {
   max-width: 24ch;
@@ -58,8 +86,8 @@
   .tl-footer {
     --tl-footer-max: calc(100% - 40px + 2 * var(--rdf-pad));
   }
-  .tl-footer .tl-footer-logo {
-    width: 154px;
+  .tl-footer .tl-footer-brand {
+    --tl-footer-chip: 34px;
   }
   .tl-footer .rdf-tag {
     font-size: 19px;
