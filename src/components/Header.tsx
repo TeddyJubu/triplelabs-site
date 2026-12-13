@@ -11,13 +11,9 @@ import styles from './Header.module.css'
 const COLLAPSED_QUERY = '(max-width: 767px)'
 const enter = [...motionTokens.ease.enter] as [number, number, number, number]
 
-/** The three bars of the Triple Labs mark, drawn as vectors so the chip can tint them. */
+/** The green trefoil of the Triple Labs mark, sitting on the dark chip. */
 function LogoMark() {
-  return (
-    <svg className={styles.markGlyph} viewBox="0 0 458 526" aria-hidden="true" focusable="false">
-      <path d="M12 160 125 105v319L12 479zM172 65l115-55v450l-115 55zM332 220l114-55v270l-114 55z" />
-    </svg>
-  )
+  return <img className={styles.markGlyph} src="/images/logo-mark.svg?v=5" alt="" width={26} height={26} decoding="async" />
 }
 
 /** Runs once the sheet has left the page, so a deferred jump lands where the collapsed layout puts its target. */
