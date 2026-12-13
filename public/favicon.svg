@@ -1,1 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 640 640"><rect width="640" height="640" rx="112" fill="#f5f4ee"/><g fill="#242723" transform="translate(24 -5)"><path d="M90 225 193 174 193 463 90 511Z"/><path d="M234 138 337 87 337 495 234 545Z"/><path d="M379 278 482 227 482 473 379 523Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 146 720 720" width="512" height="512">
+  <defs>
+    <radialGradient id="lightOrangeShading" cx="50%" cy="48%" r="45%" fx="50%" fy="48%">
+      <stop offset="0%" stop-color="#D96B27" />
+      <stop offset="32%" stop-color="#EE853B" />
+      <stop offset="68%" stop-color="#FFA962" />
+      <stop offset="92%" stop-color="#F69247" />
+      <stop offset="100%" stop-color="#E2762E" />
+    </radialGradient>
+    <radialGradient id="topLobe" cx="50%" cy="29%" r="22%">
+      <stop offset="0%" stop-color="#FFC28A" stop-opacity="0.8" />
+      <stop offset="65%" stop-color="#F7984E" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#D96B27" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="leftLobe" cx="31%" cy="68%" r="22%">
+      <stop offset="0%" stop-color="#FFC28A" stop-opacity="0.8" />
+      <stop offset="65%" stop-color="#F7984E" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#D96B27" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="rightLobe" cx="69%" cy="68%" r="22%">
+      <stop offset="0%" stop-color="#FFC28A" stop-opacity="0.8" />
+      <stop offset="65%" stop-color="#F7984E" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#D96B27" stop-opacity="0" />
+    </radialGradient>
+    <path id="trefoilShape" d="
+      M 500 165
+      C 596 165, 666 226, 666 306
+      C 666 376, 608 424, 560 462
+      C 525 490, 526 530, 566 536
+      C 612 543, 668 504, 730 518
+      C 812 537, 862 622, 842 710
+      C 822 798, 735 848, 652 826
+      C 582 807, 562 732, 546 666
+      C 533 614, 518 590, 500 590
+      C 482 590, 467 614, 454 666
+      C 438 732, 418 807, 348 826
+      C 265 848, 178 798, 158 710
+      C 138 622, 188 537, 270 518
+      C 332 504, 388 543, 434 536
+      C 474 530, 475 490, 440 462
+      C 392 424, 334 376, 334 306
+      C 334 226, 404 165, 500 165
+      Z
+    " />
+  </defs>
+  <use href="#trefoilShape" fill="url(#lightOrangeShading)" />
+  <use href="#trefoilShape" fill="url(#topLobe)" />
+  <use href="#trefoilShape" fill="url(#leftLobe)" />
+  <use href="#trefoilShape" fill="url(#rightLobe)" />
+</svg>
