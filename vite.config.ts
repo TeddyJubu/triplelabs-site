@@ -10,5 +10,12 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 650,
+    rolldownOptions: {
+      input: {
+        index: fileURLToPath(new URL('./index.html', import.meta.url)),
+        v3: fileURLToPath(new URL('./v3/index.html', import.meta.url)),
+        v3Hero: fileURLToPath(new URL('./v3/hero/index.html', import.meta.url)),
+      },
+    },
   },
 })
