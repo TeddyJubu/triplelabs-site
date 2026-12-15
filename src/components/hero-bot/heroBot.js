@@ -689,6 +689,13 @@ function setPointer(e) { lastClient.x = e.clientX; lastClient.y = e.clientY; las
 const interactive = (el) => el instanceof Element && !!el.closest('a, button, input, textarea, select, label, summary, [role="button"]');
 
 on(window, 'pointermove', (e) => {
+  if (!raf) {                                   // not on screen: remember where the cursor is and skip the layout read and the raycast
+    lastClient.x = e.clientX; lastClient.y = e.clientY; lastClient.has = true;
+    pointer.lastMove = pointer.lastActive = now();
+    if (S.asleep) wake();
+    if (hovering) { hovering = false; hero.classList.toggle('bot-hover', false); }
+    return;
+  }
   const px = pointer.world.x, py = pointer.world.y, was = pointer.active;
   setPointer(e);
   if (!was || Math.hypot(pointer.world.x - px, pointer.world.y - py) > 0.004) {
@@ -698,7 +705,7 @@ on(window, 'pointermove', (e) => {
   const over = !interactive(e.target) && !!hitBot();
   if (over !== hovering) { hovering = over; hero.classList.toggle('bot-hover', over); }
 }, { passive: true });
-on(window, 'scroll', () => { if (lastClient.has) project(); }, { passive: true });
+on(window, 'scroll', () => { if (raf && lastClient.has) project(); }, { passive: true });
 on(window, 'pointerdown', (e) => {
   if (e.button > 0) return;
   setPointer(e);
@@ -869,8 +876,11 @@ function frame() {
   tip.addScaledVector(tipV, dt);
   tmp.copy(tip).sub(base).setLength(0.88 * s); tip.copy(base).add(tmp);
   ctrl.set(0, 0.52, 0).applyQuaternion(qW).multiplyScalar(s).add(base);
-  antenna.geometry.dispose();
-  antenna.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(base, ctrl, tip), 18, 0.026 * s, 6);
+  const wire = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(base, ctrl, tip), 18, 0.026 * s, 6);
+  if (antenna.geometry.index) {                    // same topology every frame: refill the buffers already on the GPU
+    for (const name of ['position', 'normal']) { antenna.geometry.attributes[name].array.set(wire.attributes[name].array); antenna.geometry.attributes[name].needsUpdate = true; }
+    wire.dispose();
+  } else { antenna.geometry.dispose(); antenna.geometry = wire; }
   S.ballFlash = Math.max(0, S.ballFlash - dt * 1.8);
   const glow = (S.asleep ? 0.25 + Math.sin(t * 1.4) * 0.12 : 1 + Math.sin(t * 3.1) * 0.06) + S.ballFlash * 1.6;
   ball.position.copy(tip); ball.scale.setScalar(s * (1 + S.ballFlash * 0.25));
@@ -937,11 +947,13 @@ function frame() {
 }
 
 /* ---------- only render while the hero is on screen and the tab is visible ---------- */
-let raf = 0, onScreen = true, live = false;
+let raf = 0, onScreen = true, live = false, compiled = false;
 function sync() {
-  if (onScreen && !document.hidden) { if (!raf) { last = now(); raf = requestAnimationFrame(frame); } }
+  if (onScreen && !document.hidden && compiled) { if (!raf) { last = now(); if (lastClient.has) project(); raf = requestAnimationFrame(frame); } }
   else if (raf) { cancelAnimationFrame(raf); raf = 0; }
 }
+// build the shaders off the main thread before the first frame, so the first render does not stall the page
+renderer.compileAsync(scene, camera).catch(() => {}).then(() => { compiled = true; if (!signal.signal.aborted) sync(); });
 const viewObs = new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; sync(); }, { rootMargin: '120px' });
 viewObs.observe(host);
 on(document, 'visibilitychange', sync);

@@ -96,10 +96,11 @@ export function TextLoop({
   const trailRef = useRef<SVGTextPathElement>(null)
   const tweenRef = useRef<gsap.core.Tween | null>(null)
   const pausedRef = useRef(paused)
+  const inViewRef = useRef(true)
 
   useLayoutEffect(() => {
     pausedRef.current = paused
-    tweenRef.current?.paused(paused)
+    tweenRef.current?.paused(paused || !inViewRef.current)
   }, [paused])
 
   const [metrics, setMetrics] = useState({ length: 0, reps: 1 })
@@ -167,21 +168,40 @@ export function TextLoop({
       onUpdate: () => place(state.offset),
     })
     tweenRef.current = tween
-    tween.paused(pausedRef.current)
+    tween.paused(pausedRef.current || !inViewRef.current)
 
     const root = rootRef.current
-    const pause = () => tween.pause()
+    let hovering = false
+    const sync = () => tween.paused(pausedRef.current || hovering || !inViewRef.current)
+    const pause = () => {
+      hovering = true
+      sync()
+    }
     const resume = () => {
-      if (!pausedRef.current) tween.resume()
+      hovering = false
+      sync()
     }
     if (pauseOnHover && root) {
       root.addEventListener('pointerenter', pause)
       root.addEventListener('pointerleave', resume)
     }
+    const observer =
+      root && typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(([entry]) => {
+            inViewRef.current = entry.isIntersecting
+            sync()
+          })
+        : null
+    if (root) observer?.observe(root)
 
     let lastY = window.scrollY
     let lastTime = performance.now()
     const onScroll = () => {
+      if (!inViewRef.current) {
+        lastY = window.scrollY
+        lastTime = performance.now()
+        return
+      }
       const now = performance.now()
       const velocity = (Math.abs(window.scrollY - lastY) / Math.max(16, now - lastTime)) * 1000
       lastY = window.scrollY
@@ -200,6 +220,7 @@ export function TextLoop({
     if (scrollVelocity > 0) window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
+      observer?.disconnect()
       window.removeEventListener('scroll', onScroll)
       gsap.killTweensOf(tween)
       tween.kill()
