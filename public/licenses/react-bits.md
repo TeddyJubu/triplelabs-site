@@ -1,6 +1,6 @@
 # React Bits
 
-The components in src/components/bits are adapted from React Bits (https://reactbits.dev, source at https://github.com/DavidHDev/react-bits): SplitText, ScrollStack, TiltedCard, Magnet and Noise. They were copied from the TypeScript + CSS variants and restyled to the Triple Labs palette, type and easing. The BlurText, TextLoop, CursorGrid and DitherVeil components in src/components also come from React Bits. This file ships with the built site at /licenses/react-bits.md.
+The components in src/components/bits are adapted from React Bits (https://reactbits.dev, source at https://github.com/DavidHDev/react-bits): SplitText, ScrollStack, TiltedCard, Magnet and Noise. They were copied from the TypeScript + CSS variants and restyled to the Triple Labs palette, type and easing. The BlurText, TextLoop and CursorGrid components in src/components also come from React Bits. This file ships with the built site at /licenses/react-bits.md.
 
 React Bits is licensed as follows. Using the components inside an application or website, as here, is permitted; redistributing the components themselves is not.
 

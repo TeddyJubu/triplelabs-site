@@ -26,8 +26,8 @@ export interface BriefDraft {
 
 export interface SiteActions {
   navigate(section: string): { status: 'navigated'; section: string; url: string }
-  startBrief(): { status: BriefStatus; sent: false }
-  prepareBrief(brief: Brief): BriefDraft
+  startBrief(): Promise<{ status: BriefStatus; sent: false }>
+  prepareBrief(brief: Brief): Promise<BriefDraft>
 }
 
 interface ToolOptions {

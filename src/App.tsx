@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon } from '@phosphor-icons/react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { BriefModal, type BriefController } from './components/BriefModal'
+import type { BriefController } from './components/BriefModal'
 import { Noise } from './components/bits/Noise'
 import { FAQ } from './components/FAQ'
 import { FinalCTA } from './components/FinalCTA'
@@ -17,8 +17,21 @@ import { ServiceCards } from './components/ServiceCards'
 import { Studio } from './components/Studio'
 import { SystemExamples } from './components/SystemExamples'
 import { CONTACT_EMAIL, MAILTO, type SystemExample } from './content'
+import { onFirstInteraction } from './hooks/useNearViewport'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 import { useWebMcpTools, type BriefDraft } from './lib/webmcp'
+
+type BriefModalModule = typeof import('./components/BriefModal')
+
+// The enquiry form loads on the visitor's first interaction, or when it is first opened.
+let briefModalLoad: Promise<BriefModalModule> | undefined
+function loadBriefModal() {
+  briefModalLoad ??= import('./components/BriefModal').catch((error) => {
+    briefModalLoad = undefined
+    throw error
+  })
+  return briefModalLoad
+}
 
 function clearSubmittedParam() {
   window.history.replaceState(null, '', window.location.pathname + window.location.hash)
@@ -31,9 +44,19 @@ export default function App() {
   const [briefOpen, setBriefOpen] = useState(false)
   const [briefSession, setBriefSession] = useState(0)
   const [example, setExample] = useState<SystemExample | null>(null)
+  const [briefModule, setBriefModule] = useState<BriefModalModule | null>(null)
   const briefController = useRef<BriefController>(null)
 
   useRevealOnScroll()
+
+  function ensureBriefModal() {
+    return loadBriefModal().then((module) => {
+      setBriefModule(module)
+      return module
+    })
+  }
+
+  useEffect(() => onFirstInteraction(() => void ensureBriefModal().catch(() => {})), [])
 
   function startBrief() {
     setExample(null)
@@ -44,6 +67,17 @@ export default function App() {
   function openBrief() {
     if (!briefOpen) setBriefSession((session) => session + 1)
     setBriefOpen(true)
+    if (!briefModule)
+      ensureBriefModal().catch((error) => {
+        console.warn('Enquiry form unavailable', error)
+        setBriefOpen(false)
+      })
+  }
+
+  async function readyBriefModal() {
+    if (briefModule) return
+    const module = await ensureBriefModal()
+    flushSync(() => setBriefModule(module))
   }
 
   function closeSubmitted() {
@@ -61,11 +95,13 @@ export default function App() {
       target.scrollIntoView({ behavior: 'instant', block: 'start' })
       return { status: 'navigated', section, url: window.location.href }
     },
-    startBrief() {
+    async startBrief() {
+      await readyBriefModal()
       flushSync(startBrief)
       return { status: briefController.current?.status() ?? 'editing', sent: false }
     },
-    prepareBrief(brief) {
+    async prepareBrief(brief) {
+      await readyBriefModal()
       flushSync(startBrief)
       let draft: BriefDraft | undefined
       flushSync(() => {
@@ -96,12 +132,14 @@ export default function App() {
       </main>
       <Footer />
       <QuestionsWidget onStartBrief={startBrief} briefOpen={briefOpen} />
-      <BriefModal
-        key={briefSession}
-        open={briefOpen}
-        controller={briefController}
-        onClose={() => setBriefOpen(false)}
-      />
+      {briefModule && (
+        <briefModule.BriefModal
+          key={briefSession}
+          open={briefOpen}
+          controller={briefController}
+          onClose={() => setBriefOpen(false)}
+        />
+      )}
       <Modal open={submitted} title="Check your submission." onClose={closeSubmitted}>
         <p className="modal-description">
           If you completed FormSubmit’s verification, your enquiry has been submitted to the provider. This page
