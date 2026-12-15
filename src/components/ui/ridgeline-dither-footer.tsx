@@ -529,6 +529,13 @@ export default function RidgelineDitherFooter({
     let fh = 1
     let ceil = 0
     let fadeTo = 1
+    // The ridges under the mist only change while they rise in or when the parallax shifts a column. Each pixel's
+    // tone before the mist is kept, keyed by every layer's shift and reveal, so an idle frame only redoes the mist.
+    let baseTone = new Float64Array(0)
+    let baseLayer = new Int8Array(0)
+    let front = new Int8Array(0)
+    let baseKey = new Float64Array(0)
+    let baseValid = false
 
     let raf = 0
     let visible = true
@@ -581,6 +588,11 @@ export default function RidgelineDitherFooter({
       fw = (cols >> 1) + 2
       fh = (rows >> 1) + 2
       fog = new Float32Array(fw * fh)
+      baseTone = new Float64Array(cols * rows)
+      baseLayer = new Int8Array(cols * rows)
+      front = new Int8Array(cols)
+      baseKey = new Float64Array(layers * 2)
+      baseValid = false
       awake = true
     }
 
@@ -603,16 +615,91 @@ export default function RidgelineDitherFooter({
       windX += (windV * dt) / 1000
       const fogT = (reduced ? 0 : (now / 1000) * 0.045 * Math.max(0, o.drift)) + windX
 
-      // The mist: a wide, slow fractal field at half resolution.
+      // The mist: a wide, slow fractal field at half resolution. This is rdfNoise and rdfFbm written out, keeping each
+      // octave's four lattice hashes until its cell changes; the values are the same as calling them.
       const sx = 9 / cols
       const sy = 4.4 / rows
+      const span = 0.74 - 0.3
+      let wX = NaN, wY = NaN, wa = 0, wb = 0, wc = 0, wd = 0
+      let aX = NaN, aY = NaN, aa = 0, ab = 0, ac = 0, ad = 0
+      let bX = NaN, bY = NaN, ba = 0, bb = 0, bc = 0, bd = 0
+      let cX = NaN, cY = NaN, ca = 0, cb = 0, cc = 0, cd = 0
       for (let gy = 0; gy < fh; gy++) {
         const ny = gy * sy
+        const wy = ny * 0.8
         for (let gx = 0; gx < fw; gx++) {
           const nx = gx * sx + fogT
-          const warp = rdfNoise(nx * 0.45 - fogT * 0.6, ny * 0.8, 77) * 0.6
-          const v = rdfFbm(nx + warp, ny + warp * 0.4, 31, 3)
-          fog[gy * fw + gx] = rdfSmooth(0.3, 0.74, v)
+          let x = nx * 0.45 - fogT * 0.6
+          let y = wy
+          let xi = Math.floor(x)
+          let yi = Math.floor(y)
+          let xf = x - xi
+          let yf = y - yi
+          let u = xf * xf * (3 - 2 * xf)
+          let v = yf * yf * (3 - 2 * yf)
+          if (xi !== wX || yi !== wY) {
+            wX = xi
+            wY = yi
+            wa = rdfHash(xi, yi, 77)
+            wb = rdfHash(xi + 1, yi, 77)
+            wc = rdfHash(xi, yi + 1, 77)
+            wd = rdfHash(xi + 1, yi + 1, 77)
+          }
+          const warp = (wa + (wb - wa) * u + (wc - wa) * v + (wa - wb - wc + wd) * u * v) * 0.6
+          x = nx + warp
+          y = ny + warp * 0.4
+          xi = Math.floor(x)
+          yi = Math.floor(y)
+          xf = x - xi
+          yf = y - yi
+          u = xf * xf * (3 - 2 * xf)
+          v = yf * yf * (3 - 2 * yf)
+          if (xi !== aX || yi !== aY) {
+            aX = xi
+            aY = yi
+            aa = rdfHash(xi, yi, 31)
+            ab = rdfHash(xi + 1, yi, 31)
+            ac = rdfHash(xi, yi + 1, 31)
+            ad = rdfHash(xi + 1, yi + 1, 31)
+          }
+          let sum = (aa + (ab - aa) * u + (ac - aa) * v + (aa - ab - ac + ad) * u * v) * 0.5
+          x *= 2.03
+          y *= 2.03
+          xi = Math.floor(x)
+          yi = Math.floor(y)
+          xf = x - xi
+          yf = y - yi
+          u = xf * xf * (3 - 2 * xf)
+          v = yf * yf * (3 - 2 * yf)
+          if (xi !== bX || yi !== bY) {
+            bX = xi
+            bY = yi
+            ba = rdfHash(xi, yi, 62)
+            bb = rdfHash(xi + 1, yi, 62)
+            bc = rdfHash(xi, yi + 1, 62)
+            bd = rdfHash(xi + 1, yi + 1, 62)
+          }
+          sum += (ba + (bb - ba) * u + (bc - ba) * v + (ba - bb - bc + bd) * u * v) * 0.25
+          x *= 2.03
+          y *= 2.03
+          xi = Math.floor(x)
+          yi = Math.floor(y)
+          xf = x - xi
+          yf = y - yi
+          u = xf * xf * (3 - 2 * xf)
+          v = yf * yf * (3 - 2 * yf)
+          if (xi !== cX || yi !== cY) {
+            cX = xi
+            cY = yi
+            ca = rdfHash(xi, yi, 93)
+            cb = rdfHash(xi + 1, yi, 93)
+            cc = rdfHash(xi, yi + 1, 93)
+            cd = rdfHash(xi + 1, yi + 1, 93)
+          }
+          sum += (ca + (cb - ca) * u + (cc - ca) * v + (ca - cb - cc + cd) * u * v) * 0.125
+          let t = (sum / 0.875 - 0.3) / span
+          t = t < 0 ? 0 : t > 1 ? 1 : t
+          fog[gy * fw + gx] = t * t * (3 - 2 * t)
         }
       }
 
@@ -642,38 +729,70 @@ export default function RidgelineDitherFooter({
       const r = Math.max(1, o.radius / p)
       const r2 = r * r
 
+      let fresh = baseValid
+      for (let i = 0; i < layers; i++) {
+        const shift = Math.round(pe * (0.25 + k[i]) * 0.75 * (margin - 3))
+        if (baseKey[i * 2] !== shift || baseKey[i * 2 + 1] !== rev[i]) fresh = false
+        baseKey[i * 2] = shift
+        baseKey[i * 2 + 1] = rev[i]
+      }
+      if (!fresh) {
+        // The frontmost ridge a column has reached only moves forward going down the rows.
+        front.fill(-1)
+        const sky0 = rows * 0.15
+        const sky1 = rows * 0.6
+        for (let y = 0; y < rows; y++) {
+          const sky = 0.05 * rdfSmooth(sky0, sky1, y)
+          const row = y * cols
+          for (let x = 0; x < cols; x++) {
+            let L = front[x]
+            for (let i = layers - 1; i > L; i--) {
+              if (y >= colTop[i * cols + x]) {
+                L = i
+                break
+              }
+            }
+            front[x] = L
+            let tone = sky
+            if (L >= 0) {
+              const j = L * cols + x
+              const kk = k[L]
+              const top = colTop[j]
+              const d = y - top
+              const depth = colPool[j]
+              const crest = 1 - rdfSmooth(0, depth, d) * (0.88 - 0.45 * kk)
+              tone = toneBase[L] * crest
+              const sl = colSlope[j] * 0.06
+              tone += (sl < -0.2 ? -0.2 : sl > 0.2 ? 0.2 : sl) * (1 - rdfSmooth(0, depth * 0.5, d))
+              tone += (rdfHash(x + Math.round(top * 7), d | 0, L) - 0.5) * 0.07 * kk
+              tone *= rev[L]
+            }
+            baseTone[row + x] = tone
+            baseLayer[row + x] = L
+          }
+        }
+        baseValid = true
+      }
+
+      const mkL = new Float64Array(layers + 1)
+      mkL[0] = 0.3
+      for (let i = 0; i < layers; i++) mkL[i + 1] = 0.95 - 0.5 * k[i]
+      const clearing = clear > 0.01
+      const liftM = lift * 0.55
+      const ink = 1 - lift
+      const deepest = nTones - 1
       for (let y = 0; y < rows; y++) {
         const fade = rdfSmooth(0, fadeTo, y)
         const frow = (y >> 1) * fw
         const by = (y & 7) * 8
         const dyc = (y - ey) * 1.5
+        const row = y * cols
+        const near = clearing && (dyc * dyc) / r2 < 4
         for (let x = 0; x < cols; x++) {
-          let L = -1
-          for (let i = layers - 1; i >= 0; i--) {
-            if (y >= colTop[i * cols + x]) {
-              L = i
-              break
-            }
-          }
-          let tone = 0
-          let mk = 0.3
-          if (L >= 0) {
-            const kk = k[L]
-            const d = y - colTop[L * cols + x]
-            const depth = colPool[L * cols + x]
-            const crest = 1 - rdfSmooth(0, depth, d) * (0.88 - 0.45 * kk)
-            tone = toneBase[L] * crest
-            const sl = colSlope[L * cols + x] * 0.06
-            tone += (sl < -0.2 ? -0.2 : sl > 0.2 ? 0.2 : sl) * (1 - rdfSmooth(0, depth * 0.5, d))
-            tone += (rdfHash(x + Math.round(colTop[L * cols + x] * 7), d | 0, L) - 0.5) * 0.07 * kk
-            tone *= rev[L]
-            mk = 0.95 - 0.5 * kk
-          } else {
-            tone = 0.05 * rdfSmooth(rows * 0.15, rows * 0.6, y)
-          }
-
-          let m = fog[frow + (x >> 1)] * mistK * mk
-          if (clear > 0.01) {
+          const L = baseLayer[row + x]
+          let tone = baseTone[row + x]
+          let m = fog[frow + (x >> 1)] * mistK * mkL[L + 1]
+          if (near) {
             const dx = x - ex
             const q = (dx * dx + dyc * dyc) / r2
             if (q < 4) {
@@ -684,11 +803,12 @@ export default function RidgelineDitherFooter({
           }
           // Just under full tone, so even the deepest slope keeps its texture.
           if (tone > 0.93) tone = 0.93
-          m += lift * 0.55
+          m += liftM
           if (m > 1) m = 1
-          tone = (tone * (1 - m) + 0.09 * m * (1 - lift)) * fade
-
-          buf[y * cols + x] = pal[rdfDither(tone, nTones, RDF_BAYER[by + (x & 7)])]
+          tone = (tone * (1 - m) + 0.09 * m * ink) * fade
+          const t = tone < 0 ? 0 : tone > 1 ? 1 : tone
+          const v = Math.floor(t * deepest + RDF_BAYER[by + (x & 7)])
+          buf[row + x] = pal[v > deepest ? deepest : v]
         }
       }
       ctx.putImageData(img, 0, 0)
@@ -734,11 +854,8 @@ export default function RidgelineDitherFooter({
     const loop = (now: number) => {
       raf = 0
       if (!visible) return
-      // Nothing to show until the reveal starts; just wait for it.
-      if (revealAt.current === null) {
-        raf = requestAnimationFrame(loop)
-        return
-      }
+      // Nothing to show until the reveal starts; the observer below wakes the loop when it does.
+      if (revealAt.current === null) return
       // Full rate while revealing or under the pointer; the idle drift is slow
       // enough that every other frame reads the same.
       if (busy() || now - lastDraw > 32) {
@@ -796,13 +913,18 @@ export default function RidgelineDitherFooter({
       wake()
     })
     ro.observe(scene)
-    const io = new IntersectionObserver((entries) => {
-      visible = entries[0] ? entries[0].isIntersecting : true
-      if (visible) {
-        lastTick = performance.now()
-        wake()
-      }
-    })
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1]
+        visible = entry ? entry.isIntersecting : true
+        if (entry && entry.intersectionRatio >= 0.2 && revealAt.current === null) revealAt.current = reduced ? -Infinity : performance.now()
+        if (visible) {
+          lastTick = performance.now()
+          wake()
+        }
+      },
+      { threshold: [0, 0.2] },
+    )
     io.observe(root)
 
     return () => {

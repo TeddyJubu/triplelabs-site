@@ -173,7 +173,7 @@ export function mountTroupe(slot, mount, cast) {
   }
 
   /* ---------- the show ---------- */
-  let raf = 0, last = now();
+  let raf = 0, last = now(), onScreen = true, viewObs = null;
   function frame() {
     raf = requestAnimationFrame(frame);
     const t = now(), raw = t - last, dt = Math.min(0.05, raw);
@@ -215,16 +215,26 @@ export function mountTroupe(slot, mount, cast) {
       if (near) near.bot.call();
     }, { passive: true, signal: signal.signal });
     addEventListener('resize', measure, { passive: true, signal: signal.signal });
-    document.addEventListener('visibilitychange', () => {
-      cancelAnimationFrame(raf);
-      if (!document.hidden) { const away = now() - last; cues.forEach((c) => (c.at += away)); nextEntrance += away; last = now(); raf = requestAnimationFrame(frame); }
-    }, { signal: signal.signal });
+    // the show only runs while the hero is on screen and the tab is visible; time away is skipped, so it picks up where it left off
+    const sync = () => {
+      const run = onScreen && !document.hidden;
+      if (run && !raf) {
+        const away = now() - last;
+        cues.forEach((c) => (c.at += away)); nextEntrance += away; residentSince += away;
+        actors.forEach((a) => (a.until += away));
+        last = now(); raf = requestAnimationFrame(frame);
+      } else if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+    document.addEventListener('visibilitychange', sync, { signal: signal.signal });
+    viewObs = new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; sync(); }, { rootMargin: '120px' });
+    viewObs.observe(hero);
     raf = requestAnimationFrame(frame);
     setTimeout(warmUp, 1200);
   }
 
   return () => {
     signal.abort();
+    viewObs?.disconnect();
     cancelAnimationFrame(raf);
     actors.forEach((a) => a.stop?.());
     stage.remove();

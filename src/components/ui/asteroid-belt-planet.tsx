@@ -874,10 +874,19 @@ type Scene = {
   rockCircle: (w: number, h: number) => { x: number; y: number; r: number } | null
   /** Break CSS points (sampled glyphs) into grains that drift back into the belt. */
   burstScreen: (pts: number[], hitX: number, hitY: number, w: number, h: number) => void
+  /** Build every shader the scene draws with, without blocking the page where the browser can. */
+  compile: () => Promise<unknown>
 }
 
-function buildScene(renderer: THREE.WebGLRenderer, P: BeltPlanetParams, paramsRef: { current: BeltPlanetParams }): Scene {
-  const disposables: { dispose: () => void }[] = []
+// Local patch (triplelabs): the scene is built in steps, yielding between the heavy parts, so the caller can spread
+// the work over idle time instead of one long task. Everything created goes into `disposables` as it is made, so a
+// build abandoned halfway can still be released.
+function* buildScene(
+  renderer: THREE.WebGLRenderer,
+  P: BeltPlanetParams,
+  paramsRef: { current: BeltPlanetParams },
+  disposables: { dispose: () => void }[],
+): Generator<void, Scene, void> {
   const keep = <T extends { dispose: () => void }>(x: T) => {
     disposables.push(x)
     return x
@@ -960,6 +969,8 @@ function buildScene(renderer: THREE.WebGLRenderer, P: BeltPlanetParams, paramsRe
   const planet = new THREE.Mesh(planetGeo, planetMat)
   axis.add(planet)
   scene.add(axis)
+
+  yield
 
   // ---- belt frame -------------------------------------------------------------
   const belt = new THREE.Group()
@@ -1045,6 +1056,7 @@ function buildScene(renderer: THREE.WebGLRenderer, P: BeltPlanetParams, paramsRe
   }
 
   const pxU = { value: 500 }
+  yield
 
   // ---- dust -------------------------------------------------------------------
   const dustCount = Math.round(42000 * P.dust)
@@ -1074,6 +1086,8 @@ function buildScene(renderer: THREE.WebGLRenderer, P: BeltPlanetParams, paramsRe
     pts.frustumCulled = false
     belt.add(pts)
   }
+
+  yield
 
   // ---- haze: three thin sheets through the belt ---------------------------------
   const hazeGeo = keep(new THREE.RingGeometry(P.beltInner * 0.95, P.beltOuter * 1.04, 256, 16))
@@ -1118,6 +1132,8 @@ function buildScene(renderer: THREE.WebGLRenderer, P: BeltPlanetParams, paramsRe
     pts.frustumCulled = false
     scene.add(pts)
   }
+
+  yield
 
   // ---- post ----------------------------------------------------------------------
   const sceneTarget = keep(new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }))
@@ -1558,6 +1574,14 @@ function buildScene(renderer: THREE.WebGLRenderer, P: BeltPlanetParams, paramsRe
     renderer.render(postScene, orthoCam)
   }
 
+  const compile = () => {
+    // The scene pass renders into a float target, so its programs are built with that target bound, as they are drawn.
+    renderer.setRenderTarget(sceneTarget)
+    const pass = renderer.compileAsync(scene, camera)
+    renderer.setRenderTarget(null)
+    return Promise.all([pass, renderer.compileAsync(postScene, orthoCam)])
+  }
+
   return {
     render,
     grab,
@@ -1566,6 +1590,7 @@ function buildScene(renderer: THREE.WebGLRenderer, P: BeltPlanetParams, paramsRe
     step,
     rockCircle,
     burstScreen,
+    compile,
     dispose: () => {
       if (free) {
         free.mesh.dispose()
@@ -1636,7 +1661,11 @@ export default function AsteroidBeltPlanet({
     }
     renderer.setPixelRatio(1)
     renderer.autoClear = true
-    const built = buildScene(renderer, paramsRef.current, paramsRef)
+    const disposables: { dispose: () => void }[] = []
+    const steps = buildScene(renderer, paramsRef.current, paramsRef, disposables)
+    let built: Scene | null = null
+    let ready = false
+    let disposed = false
     const still = fixedTime !== undefined || reduced
 
     // ---- sizing, from the element rather than the window -----------------------
@@ -1670,7 +1699,7 @@ export default function AsteroidBeltPlanet({
     const broken = new Map<HTMLElement, number>()
 
     const draw = () => {
-      built.render({ time: timeRef.current ?? time, width, height, dpr, par, quality, tiltOffset })
+      if (ready && built) built.render({ time: timeRef.current ?? time, width, height, dpr, par, quality, tiltOffset })
     }
     repaintRef.current = () => {
       if (still) draw()
@@ -1686,7 +1715,7 @@ export default function AsteroidBeltPlanet({
     const onMove = (e: PointerEvent) => {
       if (!interactive) return
       if (drag && e.pointerId === drag.id) {
-        if (drag.rock) {
+        if (drag.rock && built) {
           const r = root.getBoundingClientRect()
           const now = performance.now()
           built.drag(e.clientX - r.left, e.clientY - r.top, cssW, cssH, (now - drag.t) / 1000)
@@ -1708,7 +1737,7 @@ export default function AsteroidBeltPlanet({
       if (!drag) target = null
     }
     const onDown = (e: PointerEvent) => {
-      if (!interactive || still || e.button > 0) return
+      if (!interactive || still || !built || e.button > 0) return
       // Local patch (triplelabs): touch keeps scrolling and zooming; only mouse and pen drag rocks.
       if (e.pointerType === "touch") return
       const el = e.target as Element | null
@@ -1723,7 +1752,7 @@ export default function AsteroidBeltPlanet({
     }
     const onUp = (e: PointerEvent) => {
       if (!drag || e.pointerId !== drag.id) return
-      if (drag.rock) built.release()
+      if (drag.rock) built?.release()
       drag = null
       root.style.cursor = ""
       if (root.hasPointerCapture(e.pointerId)) root.releasePointerCapture(e.pointerId)
@@ -1747,7 +1776,7 @@ export default function AsteroidBeltPlanet({
 
     // ---- only spend the GPU while it is on screen and the tab is visible -----------
     let onScreen = true
-    const running = () => onScreen && !document.hidden && !still
+    const running = () => ready && onScreen && !document.hidden && !still
     const wake = () => {
       if (running() && !raf) {
         last = performance.now()
@@ -1772,7 +1801,8 @@ export default function AsteroidBeltPlanet({
     let sampled = 0
     const frame = (now: number) => {
       raf = 0
-      if (!running()) return
+      const world = built
+      if (!running() || !world) return
       const raw = now - last
       const dt = Math.min(raw / 1000, 0.05)
       last = now
@@ -1780,8 +1810,8 @@ export default function AsteroidBeltPlanet({
       time += dt * (paramsRef.current.speed + fling)
       fling = approach(fling, 0, dt, drag ? 0.6 : 0.8)
       if (!drag) tiltOffset = approach(tiltOffset, 0, dt, 0.9)
-      built.step(dt, cssW, cssH)
-      const hit = shatter ? built.rockCircle(cssW, cssH) : null
+      world.step(dt, cssW, cssH)
+      const hit = shatter ? world.rockCircle(cssW, cssH) : null
       if (hit) {
         const r = root.getBoundingClientRect()
         root.querySelectorAll("[data-shatter]").forEach((node) => {
@@ -1791,7 +1821,7 @@ export default function AsteroidBeltPlanet({
           const nx = Math.max(b.left - r.left, Math.min(hit.x, b.right - r.left))
           const ny = Math.max(b.top - r.top, Math.min(hit.y, b.bottom - r.top))
           if (Math.hypot(nx - hit.x, ny - hit.y) > hit.r) return
-          built.burstScreen(glyphPoints(el, r, 4500), hit.x, hit.y, cssW, cssH)
+          world.burstScreen(glyphPoints(el, r, 4500), hit.x, hit.y, cssW, cssH)
           el.style.visibility = "hidden"
           broken.set(el, clock)
         })
@@ -1823,10 +1853,38 @@ export default function AsteroidBeltPlanet({
       raf = requestAnimationFrame(frame)
     }
 
-    if (still) draw()
-    else raf = requestAnimationFrame(frame)
+    // Local patch (triplelabs): build the scene a step at a time in idle moments, then compile its shaders off the
+    // main thread where the browser can, and only then start drawing, so the planet never stalls the page.
+    const requestIdle =
+      window.requestIdleCallback ?? ((fn: IdleRequestCallback) => window.setTimeout(() => fn({ didTimeout: true, timeRemaining: () => 0 }), 16))
+    const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout
+    let idle = 0
+    const pump = (deadline: IdleDeadline) => {
+      idle = 0
+      if (disposed) return
+      let step = steps.next()
+      while (!step.done && deadline.timeRemaining() > 12) step = steps.next()
+      if (!step.done) {
+        idle = requestIdle(pump, { timeout: 100 })
+        return
+      }
+      const scene = step.value
+      built = scene
+      scene
+        .compile()
+        .catch(() => {})
+        .then(() => {
+          if (disposed) return
+          ready = true
+          if (still) draw()
+          else wake()
+        })
+    }
+    idle = requestIdle(pump, { timeout: 100 })
 
     return () => {
+      disposed = true
+      cancelIdle(idle)
       cancelAnimationFrame(raf)
       repaintRef.current = () => {}
       observer.disconnect()
@@ -1841,7 +1899,8 @@ export default function AsteroidBeltPlanet({
       canvas.removeEventListener("webglcontextlost", onLost)
       canvas.removeEventListener("webglcontextrestored", onRestored)
       broken.forEach((_, el) => (el.style.visibility = ""))
-      built.dispose()
+      if (built) built.dispose()
+      else for (const d of disposables) d.dispose()
       renderer.dispose()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
