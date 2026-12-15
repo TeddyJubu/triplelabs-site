@@ -10,7 +10,8 @@
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "bench": "node bench/run.mjs",
-    "bench:compare": "node bench/compare.mjs"
+    "bench:compare": "node bench/compare.mjs",
+    "bench:merge": "node bench/merge.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

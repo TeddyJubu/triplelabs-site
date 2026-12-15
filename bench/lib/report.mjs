@@ -33,6 +33,11 @@ export const METRICS = [
   { key: 'runtime.scrollLongTasks', label: 'Long tasks while scrolling', unit: '', group: 'Runtime' },
   { key: 'runtime.heapAfterScrollMB', label: 'JS heap after full scroll (post-GC)', unit: 'MB', group: 'Runtime', digits: 1 },
   { key: 'runtime.totalLongTasks', label: 'Long tasks, whole session', unit: '', group: 'Runtime' },
+  { key: 'runtime.sessionKB', label: 'Transferred over load + full scroll, total', unit: 'KB', group: 'Runtime' },
+  { key: 'runtime.sessionJsKB', label: 'Transferred over load + full scroll, JS', unit: 'KB', group: 'Runtime' },
+  { key: 'runtime.sessionImageKB', label: 'Transferred over load + full scroll, images', unit: 'KB', group: 'Runtime' },
+  { key: 'runtime.sessionFontKB', label: 'Transferred over load + full scroll, fonts', unit: 'KB', group: 'Runtime' },
+  { key: 'runtime.sessionRequests', label: 'Requests over load + full scroll', unit: '', group: 'Runtime' },
 ];
 
 export function get(obj, path) {

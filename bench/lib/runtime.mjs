@@ -88,6 +88,30 @@ async function longTaskCount(page, fromMs, toMs) {
   );
 }
 
+function trackTransfer(cdp) {
+  const types = new Map();
+  const done = [];
+  cdp.on('Network.requestWillBeSent', (e) => types.set(e.requestId, e.type));
+  cdp.on('Network.responseReceived', (e) => types.set(e.requestId, e.type));
+  cdp.on('Network.loadingFinished', (e) => done.push([e.requestId, e.encodedDataLength]));
+  return {
+    summary() {
+      const byType = {};
+      const total = { bytes: 0, requests: 0 };
+      for (const [id, bytes] of done) {
+        const type = String(types.get(id) ?? 'Other').toLowerCase();
+        const key = type === 'xhr' || type === 'fetch' ? 'fetch' : type;
+        byType[key] ??= { bytes: 0, requests: 0 };
+        byType[key].bytes += bytes;
+        byType[key].requests += 1;
+        total.bytes += bytes;
+        total.requests += 1;
+      }
+      return { total, byType };
+    },
+  };
+}
+
 const nowMs = (page) => page.evaluate(() => performance.now());
 
 async function autoScroll(page, viewport, { speedPxPerSec, maxSeconds }) {
@@ -143,6 +167,7 @@ export async function measureRuntime(browser, url, profile, opts) {
     const cdp = await page.createCDPSession();
     await cdp.send('Network.enable');
     await cdp.send('Network.clearBrowserCache');
+    const net = trackTransfer(cdp);
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: false });
     await page.setUserAgent(rt.userAgent);
     await page.setViewport(rt.viewport);
@@ -182,6 +207,7 @@ export async function measureRuntime(browser, url, profile, opts) {
     await sleep(1000);
     const heapAfterScroll = await heap(cdp);
 
+    const transfer = net.summary();
     const fps = (frames, seconds) => (frames && seconds > 0 ? frames.drawFrames / seconds : null);
     return {
       metrics: {
@@ -201,6 +227,11 @@ export async function measureRuntime(browser, url, profile, opts) {
         scrollLongTasks,
         heapAfterScrollMB: heapAfterScroll.usedMB,
         totalLongTasks: await longTaskCount(page, 0, Number.MAX_SAFE_INTEGER),
+        sessionKB: transfer.total.bytes / 1024,
+        sessionJsKB: (transfer.byType.script?.bytes ?? 0) / 1024,
+        sessionImageKB: (transfer.byType.image?.bytes ?? 0) / 1024,
+        sessionFontKB: (transfer.byType.font?.bytes ?? 0) / 1024,
+        sessionRequests: transfer.total.requests,
       },
       detail: {
         rest: { ...restCpu, frames: rest.frames },
@@ -208,6 +239,7 @@ export async function measureRuntime(browser, url, profile, opts) {
         heapAfterLoad,
         heapAfterScroll,
         domNodes: atSettle.Nodes,
+        transfer,
       },
     };
   } finally {

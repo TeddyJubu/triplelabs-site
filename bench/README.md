@@ -11,6 +11,9 @@ npm run bench -- --url https://triplelabs.dev/ --mode browserbase --label prod
 
 # Before/after table from two result files
 npm run bench:compare -- bench/results/base.json bench/results/head.json out.md
+
+# Combine shards run in parallel (e.g. several BrowserBase sessions) into one result
+npm run bench:merge -- bench/results/m1.json bench/results/m2.json --out bench/results/prod
 ```
 
 Options: `--runs 5`, `--profiles mobile,desktop`, `--skip-load`, `--skip-runtime`, `--rest-seconds 10`, `--scroll-speed 1000` (px/s), `--out DIR`. `CHROME_PATH` picks the local Chrome; `BROWSERBASE_REGION` picks the BrowserBase region (default us-west-2). Each run uses a fresh browser (local) or a fresh BrowserBase session, so every load is cold.
@@ -31,7 +34,7 @@ One deviation from stock Lighthouse: `cpuQuietThresholdMs: 0` and `pauseAfterLoa
 1. Load, wait for network idle, then 3 s settle. Record main-thread task time so far, long tasks so far, and the JS heap after a forced GC.
 2. 10 s at rest at the top of the page: main-thread CPU %, script time, frames drawn, rAF callbacks per second, long tasks.
 3. Auto-scroll to the bottom with mouse-wheel events at ~1000 px/s (falls back to `scrollBy` if wheel scrolling stalls): the same counters, plus how long the scroll took.
-4. JS heap after a forced GC, and the total long-task count for the session.
+4. JS heap after a forced GC, the total long-task count for the session, and bytes and requests transferred over the whole session (load plus full scroll, so lazy chunks and images count). Bytes are `encodedDataLength` from CDP `Network.loadingFinished`.
 
 How the runtime numbers are taken:
 
