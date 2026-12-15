@@ -1,6 +1,20 @@
 import { Button } from '@ui-sdk/react/button'
-import { useState } from 'react'
-import { TextLoop } from './TextLoop'
+import { lazy, Suspense, useState, type ComponentProps, type ComponentType, type Ref } from 'react'
+import { useNearViewport } from '../hooks/useNearViewport'
+
+const LOOP_TEXT = 'Human thinking. Working systems.'
+const LOOP_CLASS = 'text-loop studio-text-ribbon'
+
+function LoopPlaceholder({ ref }: { ref?: Ref<HTMLDivElement> }) {
+  return <div ref={ref} className={LOOP_CLASS} role="img" aria-label={LOOP_TEXT} />
+}
+
+const TextLoop = lazy<ComponentType<ComponentProps<typeof import('./TextLoop').TextLoop>>>(() =>
+  import('./TextLoop').then(
+    ({ TextLoop }) => ({ default: TextLoop }),
+    () => ({ default: () => <LoopPlaceholder /> }),
+  ),
+)
 
 const CAPABILITIES = [
   { label: 'AI agents', icon: 'ai-agents' },
@@ -12,6 +26,7 @@ const CAPABILITIES = [
 
 export function Ribbon() {
   const [paused, setPaused] = useState(false)
+  const [loopRef, loopNear] = useNearViewport<HTMLDivElement>()
 
   return (
     <>
@@ -29,25 +44,31 @@ export function Ribbon() {
             {paused ? 'Play' : 'Pause'}
           </Button>
         </div>
-        <TextLoop
-          text="Human thinking. Working systems."
-          shape="wave"
-          speed={45}
-          separator="✦"
-          curviness={38}
-          fontSize={38}
-          fontWeight={650}
-          letterSpacing={1}
-          uppercase={false}
-          color="#f5f4ee"
-          ribbon
-          ribbonColor="#344b3c"
-          ribbonWidth={76}
-          pauseOnHover={false}
-          paused={paused}
-          scrollVelocity={1}
-          className="studio-text-ribbon"
-        />
+        {loopNear ? (
+          <Suspense fallback={<LoopPlaceholder />}>
+            <TextLoop
+              text={LOOP_TEXT}
+              shape="wave"
+              speed={45}
+              separator="✦"
+              curviness={38}
+              fontSize={38}
+              fontWeight={650}
+              letterSpacing={1}
+              uppercase={false}
+              color="#f5f4ee"
+              ribbon
+              ribbonColor="#344b3c"
+              ribbonWidth={76}
+              pauseOnHover={false}
+              paused={paused}
+              scrollVelocity={1}
+              className="studio-text-ribbon"
+            />
+          </Suspense>
+        ) : (
+          <LoopPlaceholder ref={loopRef} />
+        )}
       </section>
       <section className="capability-strip" aria-label="Our disciplines">
         <div className="shell">

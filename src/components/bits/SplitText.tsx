@@ -2,13 +2,21 @@
 // Masked line rise for section headings. Accepts markup (line breaks, serif spans) instead of a plain string,
 // reveals once when it scrolls into view, then reverts the split so the heading at rest is the original DOM.
 // The content is expected to be static: GSAP takes over the child nodes while the heading is split.
-import { gsap } from 'gsap'
-import { SplitText as GSAPSplitText } from 'gsap/SplitText'
+import type { SplitText as GSAPSplitText } from 'gsap/SplitText'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { whenNearViewport } from '../../hooks/useNearViewport'
 import { houseEase } from '../../lib/ease'
 import './SplitText.css'
 
-gsap.registerPlugin(GSAPSplitText)
+// GSAP and its SplitText plugin load once the first heading nears the viewport, keeping them out of the entry bundle.
+let gsapLoad: Promise<{ gsap: typeof import('gsap').gsap; SplitText: typeof GSAPSplitText }> | undefined
+function loadGsap() {
+  gsapLoad ??= Promise.all([import('gsap'), import('gsap/SplitText')]).then(([{ gsap }, { SplitText }]) => {
+    gsap.registerPlugin(SplitText)
+    return { gsap, SplitText }
+  })
+  return gsapLoad
+}
 
 type HeadingTag = 'h1' | 'h2' | 'h3' | 'p'
 
@@ -45,6 +53,7 @@ export function SplitText({
     let tween: gsap.core.Tween | null = null
     let observer: IntersectionObserver | null = null
     let cancelled = false
+    let lib: Awaited<ReturnType<typeof loadGsap>>
     const copy = el.cloneNode(true) as HTMLElement
     copy.querySelectorAll('br').forEach((br) => br.replaceWith(' '))
     const label = (copy.textContent ?? '').replace(/\s+/g, ' ').trim()
@@ -70,6 +79,7 @@ export function SplitText({
     }
 
     const start = () => {
+      const { gsap, SplitText: GSAPSplitText } = lib
       split = new GSAPSplitText(el, {
         type: 'lines',
         mask: 'lines',
@@ -101,11 +111,22 @@ export function SplitText({
       observer.observe(el)
     }
 
-    if (document.fonts?.status === 'loaded') run()
-    else document.fonts.ready.then(run)
+    const stopNear = whenNearViewport(el, () => {
+      const fonts = document.fonts?.status === 'loaded' ? undefined : document.fonts.ready
+      Promise.all([loadGsap(), fonts]).then(
+        ([loaded]) => {
+          lib = loaded
+          run()
+        },
+        () => {
+          if (!cancelled) el.dataset.splitState = 'done'
+        },
+      )
+    })
 
     return () => {
       cancelled = true
+      stopNear()
       observer?.disconnect()
       tween?.kill()
       split?.revert()
