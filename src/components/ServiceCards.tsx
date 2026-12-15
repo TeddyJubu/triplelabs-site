@@ -6,6 +6,13 @@ import { Picker } from './Picker'
 import { useScrollStack } from './bits/useScrollStack'
 import { SplitText } from './bits/SplitText'
 
+const ICON_SIZES = '(max-width: 767px) 200px, 280px'
+
+function iconSrcSet(src: string) {
+  const stem = src.replace(/\.webp$/, '')
+  return `${stem}-280.webp 280w, ${stem}-400.webp 400w, ${src} 560w`
+}
+
 function useStickyStack() {
   const ref = useRef<HTMLDivElement>(null)
 
@@ -82,7 +89,16 @@ export function ServiceCards({ onStartBrief }: { onStartBrief: () => void }) {
                 </p>
               </div>
               <div className="service-band-icon">
-                <img src={band.image} alt={band.imageAlt} width={560} height={560} loading="lazy" decoding="async" />
+                <img
+                  src={band.image}
+                  srcSet={iconSrcSet(band.image)}
+                  sizes={ICON_SIZES}
+                  alt={band.imageAlt}
+                  width={560}
+                  height={560}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </article>
           ))}

@@ -140,7 +140,7 @@
 }
 
 .glass-panel::after {
-  background: url(/images/paper-grain.svg) 0 0 / 240px 240px;
+  background: url(../assets/paper-grain.svg) 0 0 / 240px 240px;
   opacity: 0.16;
   mix-blend-mode: soft-light;
 }

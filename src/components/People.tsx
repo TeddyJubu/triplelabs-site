@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { SplitText } from './bits/SplitText'
 import { useTiltedCards } from './bits/useTiltedCards'
 
-const PORTRAIT_WIDTHS = [480, 960, 1400]
+const PORTRAIT_WIDTHS = [480, 640, 960, 1400]
 const PORTRAIT_SIZES = '(max-width: 767px) calc(100vw - 72px), (max-width: 1023px) 27vw, 16vw'
 
 function portraitSrcSet(stem: string, format: 'avif' | 'webp') {
