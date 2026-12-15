@@ -952,8 +952,11 @@ function sync() {
   if (onScreen && !document.hidden && compiled) { if (!raf) { last = now(); if (lastClient.has) project(); raf = requestAnimationFrame(frame); } }
   else if (raf) { cancelAnimationFrame(raf); raf = 0; }
 }
-// build the shaders off the main thread before the first frame, so the first render does not stall the page
-renderer.compileAsync(scene, camera).catch(() => {}).then(() => { compiled = true; if (!signal.signal.aborted) sync(); });
+// build the shaders off the main thread before the first frame, in a task of their own, so neither the mount nor the first render stalls the page
+const compileIdle = (window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1)))(() => {
+  if (signal.signal.aborted) return;
+  renderer.compileAsync(scene, camera).catch(() => {}).then(() => { compiled = true; if (!signal.signal.aborted) sync(); });
+}, { timeout: 300 });
 const viewObs = new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; sync(); }, { rootMargin: '120px' });
 viewObs.observe(host);
 on(document, 'visibilitychange', sync);
@@ -983,6 +986,7 @@ return stop;
 
 function teardown() {
   signal.abort();
+  (window.cancelIdleCallback ?? clearTimeout)(compileIdle);
   resizeObs.disconnect();
   viewObs.disconnect();
   if (raf) cancelAnimationFrame(raf);
