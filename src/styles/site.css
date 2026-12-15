@@ -369,19 +369,19 @@ a:focus-visible {
   mask: var(--capability-icon) center / contain no-repeat;
 }
 .capability-icon-ai-agents {
-  --capability-icon: url('/icons/icons8/ai-agents.png');
+  --capability-icon: url('../assets/icons8/ai-agents.png');
 }
 .capability-icon-workflow-automation {
-  --capability-icon: url('/icons/icons8/workflow-automation.png');
+  --capability-icon: url('../assets/icons8/workflow-automation.png');
 }
 .capability-icon-internal-tools {
-  --capability-icon: url('/icons/icons8/internal-tools.png');
+  --capability-icon: url('../assets/icons8/internal-tools.png');
 }
 .capability-icon-shopify-ops {
-  --capability-icon: url('/icons/icons8/shopify-ops.png');
+  --capability-icon: url('../assets/icons8/shopify-ops.png');
 }
 .capability-icon-websites {
-  --capability-icon: url('/icons/icons8/websites.png');
+  --capability-icon: url('../assets/icons8/websites.png');
 }
 .section {
   padding-block: 105px;
@@ -3119,7 +3119,7 @@ body:before {
   pointer-events: none;
   opacity: 0.22;
   mix-blend-mode: soft-light;
-  background: url(/images/paper-grain.svg);
+  background: url(../assets/paper-grain.svg);
   position: absolute;
   top: 0;
   right: 0;
@@ -3141,7 +3141,7 @@ body:before {
   border-radius: inherit;
   opacity: 0.22;
   mix-blend-mode: soft-light;
-  background: url(/images/paper-grain.svg);
+  background: url(../assets/paper-grain.svg);
   position: absolute;
   top: 0;
   right: 0;

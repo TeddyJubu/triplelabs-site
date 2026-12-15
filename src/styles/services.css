@@ -179,7 +179,7 @@
   z-index: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: url(/images/paper-grain.svg) repeat;
+  background: url(../assets/paper-grain.svg) repeat;
   opacity: 0.22;
   mix-blend-mode: soft-light;
 }

@@ -26,7 +26,7 @@
 .email { display: inline-flex; align-items: center; gap: 9px; border-radius: var(--radius-button); font-size: 13px; font-weight: 500; white-space: nowrap; transition: color .2s; }
 .email:hover { color: var(--orange); }
 .email:focus-visible { outline-offset: 5px; }
-.emailIcon { flex: none; width: 16px; height: 16px; background-color: var(--green-dark); -webkit-mask: url('/icons/icons8/email.png') center / contain no-repeat; mask: url('/icons/icons8/email.png') center / contain no-repeat; }
+.emailIcon { flex: none; width: 16px; height: 16px; background-color: var(--green-dark); -webkit-mask: url('../assets/icons8/email.png') center / contain no-repeat; mask: url('../assets/icons8/email.png') center / contain no-repeat; }
 .email:hover .emailIcon { background-color: currentColor; }
 .cta { display: inline-flex; align-items: center; gap: 10px; border: 0; height: 38px; border-radius: var(--radius-button); padding: 0 14px 0 16px; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; }
 .cta:focus-visible { outline-offset: 3px; }

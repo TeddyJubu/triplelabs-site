@@ -11,6 +11,7 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 650,
     modulePreload: { polyfill: false },
+    assetsInlineLimit: (file) => (/\.(woff2|png)$/.test(file) ? false : undefined),
     rolldownOptions: {
       input: {
         index: fileURLToPath(new URL('./index.html', import.meta.url)),
