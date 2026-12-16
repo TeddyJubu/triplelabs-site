@@ -12,6 +12,7 @@ const { values: args } = parseArgs({
   options: {
     url: { type: 'string', default: 'http://localhost:4173/' },
     mode: { type: 'string', default: 'local' },
+    throttling: { type: 'string', default: 'simulate' },
     runs: { type: 'string', default: '5' },
     profiles: { type: 'string', default: 'mobile,desktop' },
     label: { type: 'string' },
@@ -25,7 +26,7 @@ const { values: args } = parseArgs({
 });
 
 if (args.help) {
-  console.log(`Usage: npm run bench -- [--url URL] [--mode local|browserbase] [--runs 5]
+  console.log(`Usage: npm run bench -- [--url URL] [--mode local|browserbase] [--throttling simulate|devtools] [--runs 5]
   [--profiles mobile,desktop] [--label name] [--out bench/results]
   [--skip-load] [--skip-runtime] [--rest-seconds 10] [--scroll-speed 1000]`);
   process.exit(0);
@@ -35,6 +36,7 @@ const runs = Number(args.runs);
 const profileNames = args.profiles.split(',').map((s) => s.trim()).filter(Boolean);
 for (const p of profileNames) if (!PROFILES[p]) throw new Error(`Unknown profile ${p}`);
 if (!['local', 'browserbase'].includes(args.mode)) throw new Error(`Unknown mode ${args.mode}`);
+if (!['simulate', 'devtools'].includes(args.throttling)) throw new Error(`Unknown throttling ${args.throttling}`);
 const label = args.label ?? `${new URL(args.url).host}-${args.mode}`;
 
 async function servedAssets(url) {
@@ -55,7 +57,7 @@ async function oneRun(profile, run) {
   try {
     record.browserVersion = await handle.browser.version().catch(() => null);
     if (!args['skip-load']) {
-      const load = await measureLoad(handle.page, args.url, profile);
+      const load = await measureLoad(handle.page, args.url, profile, args.throttling);
       record.load = load.metrics;
       record.resources = load.resources;
       record.mainThreadBreakdown = load.mainThreadBreakdown;
@@ -80,6 +82,7 @@ const result = {
     label,
     url: args.url,
     mode: args.mode,
+    throttling: args.throttling,
     region: args.mode === 'browserbase' ? process.env.BROWSERBASE_REGION ?? 'default (us-west-2)' : null,
     runs,
     profiles: profileNames,

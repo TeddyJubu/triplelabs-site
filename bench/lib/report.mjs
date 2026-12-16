@@ -100,7 +100,7 @@ export function renderMarkdown(result) {
     for (const f of failed) lines.push(`  - run ${f.run} failed: ${f.error}`);
   }
   lines.push('');
-  lines.push('Load metrics use Lighthouse simulated throttling (mobile: Moto G Power, 4x CPU, slow 4G; desktop: 40 ms RTT, 10 Mbps, 1x CPU). Runtime metrics come from a separate cold page load with the same viewport and CPU throttle (no network throttle): CPU% is renderer main-thread busy time over wall time from CDP Performance.getMetrics (TaskDuration), so under 4x throttle it reads about 4x the unthrottled value; frames are compositor DrawFrame events from a trace; heap is JSHeapUsedSize after a forced GC.', '');
+  lines.push(`Load metrics use Lighthouse ${meta.throttling === 'devtools' ? 'DevTools (applied) throttling' : 'simulated throttling'} (mobile: Moto G Power, 4x CPU, slow 4G; desktop: 40 ms RTT, 10 Mbps, 1x CPU).` + ' Runtime metrics come from a separate cold page load with the same viewport and CPU throttle (no network throttle): CPU% is renderer main-thread busy time over wall time from CDP Performance.getMetrics (TaskDuration), so under 4x throttle it reads about 4x the unthrottled value; frames are compositor DrawFrame events from a trace; heap is JSHeapUsedSize after a forced GC.', '');
   for (const group of ['Load', 'Resources', 'Runtime']) {
     lines.push(`## ${group}`, '');
     const header = ['Metric', ...profiles.flatMap((p) => [`${p} median`, `${p} p75`, `${p} min–max`])];

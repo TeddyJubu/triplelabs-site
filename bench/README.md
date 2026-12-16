@@ -16,7 +16,7 @@ npm run bench:compare -- bench/results/base.json bench/results/head.json out.md
 npm run bench:merge -- bench/results/m1.json bench/results/m2.json --out bench/results/prod
 ```
 
-Options: `--runs 5`, `--profiles mobile,desktop`, `--skip-load`, `--skip-runtime`, `--rest-seconds 10`, `--scroll-speed 1000` (px/s), `--out DIR`. `CHROME_PATH` picks the local Chrome; `BROWSERBASE_REGION` picks the BrowserBase region (default us-west-2). Each run uses a fresh browser (local) or a fresh BrowserBase session, so every load is cold.
+Options: `--throttling simulate|devtools` (default simulate), `--runs 5`, `--profiles mobile,desktop`, `--skip-load`, `--skip-runtime`, `--rest-seconds 10`, `--scroll-speed 1000` (px/s), `--out DIR`. `CHROME_PATH` picks the local Chrome; `BROWSERBASE_REGION` picks the BrowserBase region (default us-west-2). Each run uses a fresh browser (local) or a fresh BrowserBase session, so every load is cold.
 
 ## What each run measures
 
@@ -24,6 +24,8 @@ Options: `--runs 5`, `--profiles mobile,desktop`, `--skip-load`, `--skip-runtime
 
 - mobile: Moto G Power emulation (412×823 @1.75x), 4x CPU slowdown, slow 4G (150 ms RTT, 1.6 Mbps)
 - desktop: 1350×940 @1x, 1x CPU, 40 ms RTT, 10 Mbps
+
+`--throttling devtools` applies the same CPU and network throttling for real (Lighthouse `throttlingMethod: devtools`) instead of simulating it. Use it for FCP and LCP on this site. Lantern's simulated FCP is bimodal here, at about 0.9 s or about 2.3 s on mobile. It counts `main.js` as render-blocking whenever the module happens to finish evaluating before the first paint, and that race flips with bundle size. On Dec 16 the simulated mobile FCP read +157% for c5f4e2e vs 54fe2c2, while the applied-throttling FCP was 14% faster (3,456 → 2,963 ms).
 
 One deviation from stock Lighthouse: `cpuQuietThresholdMs: 0` and `pauseAfterLoadMs: 5000`. The page runs WebGL and rAF loops that never let the main thread go quiet; on BrowserBase hardware stock Lighthouse waits the full 45 s and then aborts with `PAGE_HUNG`. A fixed 5 s window after load keeps the trace length the same across runs, builds and machines.
 

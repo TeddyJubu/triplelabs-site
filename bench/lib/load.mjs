@@ -2,12 +2,13 @@ import lighthouse from 'lighthouse';
 
 const RESOURCE_TYPES = ['total', 'script', 'stylesheet', 'image', 'font', 'document', 'media', 'other', 'third-party'];
 
-export async function measureLoad(page, url, profile) {
+export async function measureLoad(page, url, profile, throttlingMethod = 'simulate') {
   const flags = { logLevel: 'error', output: 'json' };
   const config = {
     extends: 'lighthouse:default',
     settings: {
       ...profile.lighthouse,
+      throttlingMethod,
       onlyCategories: ['performance'],
       disableFullPageScreenshot: true,
       cpuQuietThresholdMs: 0,
