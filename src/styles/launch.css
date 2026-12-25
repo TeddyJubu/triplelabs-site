@@ -1,13 +1,7 @@
 /* Launch: keep the original editorial typography and playful bot, but put the offer and
    project action above the fold. The static headline is readable from the first paint. */
 [data-hero-bot] .hero.hero-centered.launch-hero {
-  padding-block: clamp(18px, 3vh, 44px) 14px;
-}
-.launch-hero .hero-eyebrow {
-  color: var(--green-dark);
-  font-size: 11px;
-  letter-spacing: 1.2px;
-  line-height: 1.5;
+  padding-block: clamp(34px, 5vh, 56px) clamp(30px, 4vw, 62px);
 }
 .hero.hero-centered.launch-hero h1 {
   color: var(--green-dark);
@@ -40,14 +34,9 @@
   font-weight: 500;
 }
 .launch-hero .launch-work-link:hover { background: rgb(255 255 255 / .55); }
-.hero.hero-centered.launch-hero .hero-footnote {
-  margin-top: 14px;
-  font-size: 11px;
-  color: #505b4e;
-}
 [data-hero-bot] .hero.hero-centered.launch-hero .hero-artwork {
   width: clamp(190px, 20vw, 280px);
-  margin: 8px auto 0;
+  margin: 24px auto 0;
   z-index: 1;
 }
 [data-hero-bot="troupe"] .launch-hero .hero-artwork:not(.bot-live) > .hero-bot::before {
@@ -57,7 +46,7 @@
 .launch-hero .hero-troupe { pointer-events: none; }
 
 .selected-work {
-  padding-block: clamp(54px, 7vw, 92px);
+  padding-block: var(--launch-section-space);
 }
 .selected-work-intro {
   display: flex;
@@ -65,7 +54,7 @@
   align-items: end;
   justify-content: space-between;
   gap: 18px 40px;
-  margin-bottom: 28px;
+  margin-bottom: 36px;
 }
 .selected-work-intro h2 {
   font-size: clamp(45px, 5.5vw, 74px);
@@ -121,16 +110,45 @@
   .selected-work-card h3 { margin-top: 14px; }
 }
 @media (max-width: 767px) {
-  [data-hero-bot] .hero.hero-centered.launch-hero { padding-block: 16px 12px; }
+  [data-hero-bot] .hero.hero-centered.launch-hero { padding-block: 22px 32px; }
   .hero.hero-centered.launch-hero h1 { font-size: clamp(43px, 11.5vw, 62px); line-height: 1.01; margin: 14px auto 16px; }
-  .launch-hero .hero-eyebrow { font-size: 9px; letter-spacing: .65px; }
   .hero.hero-centered.launch-hero .hero-lower > p { font-size: 17px; max-width: 32em; line-height: 1.5; }
   .hero.hero-centered.launch-hero .hero-actions { margin-top: 18px; gap: 10px; }
   .launch-hero .hero-actions .button { width: auto; min-height: 44px; padding-inline: 15px; font-size: 12px; gap: 9px; white-space: normal; }
-  .hero.hero-centered.launch-hero .hero-footnote { font-size: 10px; line-height: 1.4; }
-  [data-hero-bot] .hero.hero-centered.launch-hero .hero-artwork { width: min(66%, 215px); margin-top: 5px; }
+  [data-hero-bot] .hero.hero-centered.launch-hero .hero-artwork { width: min(66%, 215px); margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .selected-work-card { transition: none; }
   .selected-work-card:hover { transform: none; }
+}
+
+/* A consistent editorial rhythm: enough space around each major section, without
+   adding gaps within the service bands or changing the responsive content order. */
+:root {
+  --launch-section-space: clamp(78px, 8.3vw, 128px);
+}
+.hero-text-loop {
+  padding-block: clamp(30px, 3.5vw, 54px) clamp(30px, 3.5vw, 54px);
+}
+#services.services-page,
+#process.process-section,
+#studio.studio-section,
+#team.team-section,
+#faq.faq-section,
+#contact.contact-section {
+  padding-block: var(--launch-section-space);
+}
+#services .services-intro {
+  padding-bottom: clamp(48px, 5vw, 76px);
+}
+#services .services-start {
+  padding-top: clamp(80px, 9vw, 136px);
+}
+.tl-footer .rdf-top {
+  padding-top: clamp(60px, 6vw, 90px);
+}
+@media (max-width: 767px) {
+  :root { --launch-section-space: clamp(58px, 10vw, 78px); }
+  .hero-text-loop { padding-block: 28px; }
+  .selected-work-intro { margin-bottom: 28px; }
 }

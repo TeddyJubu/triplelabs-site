@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, SparkleIcon } from '@phosphor-icons/react'
+import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { useEffect, useRef } from 'react'
 import Magnet from './bits/Magnet'
 import { CursorGrid } from './CursorGrid'
@@ -60,9 +60,6 @@ export function Hero({ onStartBrief }: { onStartBrief: () => void }) {
     <section className="hero hero-centered launch-hero shell" id="top">
       <CursorGrid />
       <div className="hero-copy" data-reveal-whole>
-        <div className="eyebrow hero-eyebrow">
-          <span className="orange-dot" /> AI · AUTOMATION · SOFTWARE, FOR SMALL TEAMS
-        </div>
         <h1>Let AI handle the <span className="blur-text-accent">boring parts</span> of your business.</h1>
         <div className="hero-lower">
           <p>We build AI agents, connect your tools and automate the repetitive work, so your team can focus on what matters.</p>
@@ -75,9 +72,6 @@ export function Hero({ onStartBrief }: { onStartBrief: () => void }) {
             <a className="button button-outline launch-work-link" href="#work">
               See our work <ArrowUpRightIcon size={19} />
             </a>
-          </div>
-          <div className="hero-footnote">
-            <SparkleIcon className="tiny-cross" size={15} /> Takes two minutes. We reply within one business day.
           </div>
         </div>
         <HeroArtwork />

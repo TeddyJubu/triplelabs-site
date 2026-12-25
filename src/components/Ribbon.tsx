@@ -16,14 +16,6 @@ const TextLoop = lazy<ComponentType<ComponentProps<typeof import('./TextLoop').T
   ),
 )
 
-const CAPABILITIES = [
-  { label: 'AI agents', icon: 'ai-agents' },
-  { label: 'Workflow automation', icon: 'workflow-automation' },
-  { label: 'Internal tools', icon: 'internal-tools' },
-  { label: 'Shopify ops', icon: 'shopify-ops' },
-  { label: 'Websites', icon: 'websites' },
-]
-
 export function Ribbon() {
   const [paused, setPaused] = useState(false)
   const [loopRef, loopNear] = useNearViewport<HTMLDivElement>()
@@ -69,19 +61,6 @@ export function Ribbon() {
         ) : (
           <LoopPlaceholder ref={loopRef} />
         )}
-      </section>
-      <section className="capability-strip" aria-label="Our disciplines">
-        <div className="shell">
-          <span>WE BUILD</span>
-          <div>
-            {CAPABILITIES.map(({ label, icon }) => (
-              <span key={icon} className="capability">
-                <span className={`capability-icon capability-icon-${icon}`} aria-hidden="true" />
-                {label}
-              </span>
-            ))}
-          </div>
-        </div>
       </section>
     </>
   )
