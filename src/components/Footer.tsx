@@ -20,6 +20,7 @@ const COLUMNS: RidgelineColumn[] = [
   {
     title: 'Studio',
     links: [
+      { label: 'Selected work', href: '#work' },
       { label: 'How we work', href: '#process' },
       { label: 'The studio', href: '#studio' },
       { label: 'People', href: '#team' },

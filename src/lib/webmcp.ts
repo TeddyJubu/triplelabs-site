@@ -13,7 +13,7 @@ import {
 } from '../content'
 import { validateBrief, type Brief } from './brief'
 
-export const SECTIONS = ['top', 'services', 'process', 'studio', 'team', 'faq', 'contact']
+export const SECTIONS = ['top', 'work', 'services', 'process', 'studio', 'team', 'faq', 'contact']
 const TOPICS = ['overview', 'services', 'team', 'faqs']
 
 export type BriefStatus = 'editing' | 'review' | 'sending'
@@ -132,7 +132,7 @@ function createTools(actions: SiteActions): WebMcpTool[] {
       name: 'navigate_triple_labs',
       title: 'Go to a Triple Labs section',
       description:
-        'Move the visible page to its introduction, services, process, studio, team, FAQs or contact section. Use when the visitor wants to see a section of the website.',
+        'Move the visible page to its introduction, selected work, services, process, studio, team, FAQs or contact section. Use when the visitor wants to see a section of the website.',
       inputSchema: {
         type: 'object',
         properties: { section: { type: 'string', enum: [...SECTIONS] } },

@@ -15,6 +15,7 @@
 @import "./arc-theme.css";
 @import "./glass.css";
 @import "./faq.css";
+@import "./launch.css";
 
 @theme {
   --font-sans: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

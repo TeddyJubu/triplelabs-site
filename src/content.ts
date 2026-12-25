@@ -233,7 +233,7 @@ export type Faq = [question: string, answer: string]
 export const FAQS: Faq[] = [
   [
     'Do you have your own products?',
-    'Yes, a few are in development. Building our own products keeps us sharp on yours.',
+    'Yes. Explore our public projects in Selected work, including our research dashboard and photo editor. Building our own products keeps us sharp on yours.',
   ],
   [
     'Who do you work with?',
@@ -320,6 +320,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
 ]
 
 export const NAV_LINKS: [href: string, label: string][] = [
+  ['#work', 'Work'],
   ['#services', 'Services'],
   ['#studio', 'Studio'],
   ['#faq', 'FAQ'],

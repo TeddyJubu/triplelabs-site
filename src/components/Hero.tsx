@@ -1,16 +1,7 @@
 import { ArrowUpRightIcon, SparkleIcon } from '@phosphor-icons/react'
 import { useEffect, useRef } from 'react'
-import { BlurText } from './BlurText'
 import Magnet from './bits/Magnet'
 import { CursorGrid } from './CursorGrid'
-import { ScrollRevealWords } from './ScrollRevealWords'
-import { TypedHeadline, type Headline } from './TypedHeadline'
-
-const HEADLINES: Headline[] = [
-  { text: 'Let AI handle the boring parts of your business.', accent: 'boring parts' },
-  { text: 'Your team has better things to do than copy and paste.', accent: 'better things' },
-  { text: 'Hire software for the jobs nobody wants to do.', accent: 'jobs nobody wants' },
-]
 
 function HeroArtwork() {
   const slotRef = useRef<HTMLDivElement>(null)
@@ -65,42 +56,31 @@ function HeroArtwork() {
 }
 
 export function Hero({ onStartBrief }: { onStartBrief: () => void }) {
-  const typed = typeof document !== 'undefined' && Boolean(document.documentElement.dataset.heroBot)
   return (
-    <section className="hero hero-centered shell" id="top">
+    <section className="hero hero-centered launch-hero shell" id="top">
       <CursorGrid />
-      <div className="hero-copy">
-        {!typed && (
-          <div className="eyebrow hero-eyebrow">
-            <span className="orange-dot" /> AI · AUTOMATION · SOFTWARE, FOR SMALL TEAMS
-          </div>
-        )}
-        {typed ? (
-          <TypedHeadline headlines={HEADLINES} />
-        ) : (
-          <BlurText
-            as="h1"
-            text="Let AI handle the boring parts of your business."
-            accentText="boring parts"
-            delay={100}
-            animateBy="words"
-            direction="top"
-          />
-        )}
-        <HeroArtwork />
-        <div className="hero-lower" data-stagger-children>
-          <ScrollRevealWords text="We connect your tools, automate the repetitive work, and build the software you’ve been missing, so your team spends its day on work that matters. Start with one problem." />
+      <div className="hero-copy" data-reveal-whole>
+        <div className="eyebrow hero-eyebrow">
+          <span className="orange-dot" /> AI · AUTOMATION · SOFTWARE, FOR SMALL TEAMS
+        </div>
+        <h1>Let AI handle the <span className="blur-text-accent">boring parts</span> of your business.</h1>
+        <div className="hero-lower">
+          <p>We build AI agents, connect your tools and automate the repetitive work, so your team can focus on what matters.</p>
           <div className="hero-actions">
-            <Magnet padding={70} magnetStrength={7} maxOffset={7}>
-              <button className="button button-dark" onClick={onStartBrief}>
+            <Magnet padding={40} magnetStrength={7} maxOffset={7}>
+              <button type="button" className="button button-dark" onClick={onStartBrief}>
                 Tell us what’s slowing you down <ArrowUpRightIcon size={19} />
               </button>
             </Magnet>
+            <a className="button button-outline launch-work-link" href="#work">
+              See our work <ArrowUpRightIcon size={19} />
+            </a>
           </div>
           <div className="hero-footnote">
             <SparkleIcon className="tiny-cross" size={15} /> Takes two minutes. We reply within one business day.
           </div>
         </div>
+        <HeroArtwork />
       </div>
     </section>
   )

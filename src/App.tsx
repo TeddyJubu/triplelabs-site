@@ -1,4 +1,3 @@
-import { ArrowUpRightIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { BriefController } from './components/BriefModal'
@@ -15,8 +14,8 @@ import { QuestionsWidget } from './components/QuestionsWidget'
 import { Ribbon } from './components/Ribbon'
 import { ServiceCards } from './components/ServiceCards'
 import { Studio } from './components/Studio'
-import { SystemExamples } from './components/SystemExamples'
-import { CONTACT_EMAIL, MAILTO, type SystemExample } from './content'
+import { SelectedWork } from './components/SelectedWork'
+import { CONTACT_EMAIL, MAILTO } from './content'
 import { onFirstInteraction } from './hooks/useNearViewport'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 import { useWebMcpTools, type BriefDraft } from './lib/webmcp'
@@ -43,7 +42,6 @@ export default function App() {
   )
   const [briefOpen, setBriefOpen] = useState(false)
   const [briefSession, setBriefSession] = useState(0)
-  const [example, setExample] = useState<SystemExample | null>(null)
   const [briefModule, setBriefModule] = useState<BriefModalModule | null>(null)
   const briefController = useRef<BriefController>(null)
 
@@ -59,7 +57,6 @@ export default function App() {
   useEffect(() => onFirstInteraction(() => void ensureBriefModal().catch(() => {})), [])
 
   function startBrief() {
-    setExample(null)
     setSubmitted(false)
     openBrief()
   }
@@ -122,8 +119,8 @@ export default function App() {
       <main id="main">
         <Hero onStartBrief={startBrief} />
         <Ribbon />
+        <SelectedWork />
         <ServiceCards onStartBrief={startBrief} />
-        <SystemExamples onExplore={setExample} />
         <Process />
         <Studio />
         <People />
@@ -149,32 +146,7 @@ export default function App() {
           Back to Triple Labs
         </button>
       </Modal>
-      {example && (
-        <Modal open title={example.detail} onClose={() => setExample(null)}>
-          <p className="modal-description">{example.body}</p>
-          <ol className="project-steps">
-            {example.steps.map((step, index) => (
-              <li key={step}>
-                <span>0{index + 1}</span>
-                {step}
-              </li>
-            ))}
-          </ol>
-          <p className="form-note">
-            An illustrative system overview, not a client case study. The scope and integrations are tailored to
-            each project.
-          </p>
-          <button
-            className="button button-dark mt-6"
-            onClick={() => {
-              setExample(null)
-              openBrief()
-            }}
-          >
-            Build a system like this <ArrowUpRightIcon />
-          </button>
-        </Modal>
-      )}
+
     </>
   )
 }
